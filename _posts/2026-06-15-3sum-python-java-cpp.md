@@ -6,6 +6,27 @@ excerpt: "The same 3Sum solution written in Python, Java and C++, compared on le
 
 I wrote the same **3Sum** solution in Python, Java and C++ and compared them side by side. The logic is the same in all three, so the differences come only from the language: how much you type, how the syntax looks, and how fast and heavy the result is.
 
+## The problem: 3Sum
+
+This is LeetCode 15, 3Sum. You get an integer array `nums`. Return every triplet of values `nums[i]`, `nums[j]`, `nums[k]` that adds up to 0, where the three positions `i`, `j` and `k` are all different. The answer must not contain duplicate triplets, and the order of the triplets (or of the numbers inside them) does not matter.
+
+**Examples**
+
+- `nums = [-1,0,1,2,-1,-4]` gives `[[-1,-1,2],[-1,0,1]]`. Both triplets sum to 0, and the two different `-1` values are used in different positions.
+- `nums = [0,1,1]` gives `[]`, because the only possible triplet sums to 2, not 0.
+
+**Constraints:** `3 <= nums.length <= 3000`, and each value is between `-10^5` and `10^5`.
+
+**The idea.** Trying every triplet would take O(n³), which is too slow for 3000 numbers. Instead:
+
+1. **Sort** the array.
+2. **Fix** one number at position `i`, and skip it if it equals the previous one, so the same triplet is not found twice.
+3. Place a **left pointer** just after `i` and a **right pointer** at the end, and look at the sum of the three numbers.
+4. If the sum is **too small**, move the left pointer right. If it is **too big**, move the right pointer left.
+5. If the sum is **0**, record the triplet, move both pointers inward, and skip over repeated values.
+
+Sorting is what makes step 4 work: it tells you which pointer to move. Each fixed number costs one pass of the two pointers, so the total time is **O(n²)**, with **O(1)** extra space apart from the output.
+
 ## The algorithm (same in every language)
 
 | | All three |

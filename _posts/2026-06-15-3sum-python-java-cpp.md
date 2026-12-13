@@ -14,6 +14,7 @@ This is LeetCode 15, 3Sum. You get an integer array `nums`. Return every triplet
 
 - `nums = [-1,0,1,2,-1,-4]` gives `[[-1,-1,2],[-1,0,1]]`. Both triplets sum to 0, and the two different `-1` values are used in different positions.
 - `nums = [0,1,1]` gives `[]`, because the only possible triplet sums to 2, not 0.
+- `nums = [0,0,0]` gives `[[0,0,0]]`, the only possible triplet, and it sums to 0.
 
 **Constraints:** `3 <= nums.length <= 3000`, and each value is between `-10^5` and `10^5`.
 

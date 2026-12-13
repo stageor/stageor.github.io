@@ -1,12 +1,17 @@
 ---
-title: "3Sum in Python, Java and C++: code size, syntax and speed compared"
+title: "Python vs Java vs C++ on two LeetCode problems: code size, syntax and speed"
 tags: [python, java, cpp, algorithms]
-excerpt: "The same 3Sum solution written in Python, Java and C++, compared on length, syntax, speed and memory, with the algorithm and Big-O identical in all three."
+excerpt: "3Sum compared in Python, Java and C++ for code size and syntax, then Container With Most Water compared for speed and memory, with the algorithm and Big-O identical in each language."
 ---
 
-I wrote the same **3Sum** solution in Python, Java and C++ and compared them side by side. The logic is the same in all three, so the differences come only from the language: how much you type, how the syntax looks, and how fast and heavy the result is.
+I compared Python, Java and C++ using two LeetCode problems, keeping the algorithm the same in every language so the differences come only from the language itself.
 
-## The problem: 3Sum
+- **3Sum** is used for **code size and syntax**: how much you type and how the code looks.
+- **Container With Most Water** is used for **speed and memory**: how fast and how heavy the result is.
+
+The two problems are kept in separate sections below, so no number is mixed between them.
+
+## Problem 1: 3Sum
 
 This is LeetCode 15, 3Sum. You get an integer array `nums`. Return every triplet of values `nums[i]`, `nums[j]`, `nums[k]` that adds up to 0, where the three positions `i`, `j` and `k` are all different. The answer must not contain duplicate triplets, and the order of the triplets (or of the numbers inside them) does not matter.
 
@@ -28,7 +33,7 @@ This is LeetCode 15, 3Sum. You get an integer array `nums`. Return every triplet
 
 Sorting is what makes step 4 work: it tells you which pointer to move. Each fixed number costs one pass of the two pointers, so the total time is **O(n²)**, with **O(1)** extra space apart from the output.
 
-## The algorithm (same in every language)
+## 3Sum: the algorithm (same in every language)
 
 | | All three |
 |---|---|
@@ -36,7 +41,7 @@ Sorting is what makes step 4 work: it tells you which pointer to move. Each fixe
 | Time complexity | **O(n²)** |
 | Extra space | **O(1)** (not counting the output) |
 
-## Code size (measured)
+## 3Sum: code size (measured)
 
 | Measure | Python | Java | C++ |
 |---|---|---|---|
@@ -48,7 +53,7 @@ Sorting is what makes step 4 work: it tells you which pointer to move. Each fixe
 
 Python is the shortest on every measure. Java and C++ are close to each other, about 89% alike, while Python is about 68% similar to either.
 
-## Syntax, side by side
+## 3Sum: syntax, side by side
 
 | What | Python | Java | C++ |
 |---|---|---|---|
@@ -76,9 +81,9 @@ Python is the shortest on every measure. Java and C++ are close to each other, a
 
 The big difference is that Python leaves the types out and uses indentation instead of braces and semicolons. Java and C++ spell out every type, which is where most of the extra length comes from.
 
-## The problem behind the speed numbers: Container With Most Water
+## Problem 2: Container With Most Water
 
-The speed and memory numbers below come from a second problem, LeetCode 11, Container With Most Water. I used it because its algorithm is a clean O(n) two-pointer pass.
+This is LeetCode 11. I used it for the speed and memory comparison because its algorithm is a clean O(n) two-pointer pass, identical in all three languages.
 
 **The problem.** You get an array `height` where each value is the height of a vertical line, drawn at positions 0, 1, 2 and so on. Pick any two lines. Together with the x-axis they form a container, and the water it holds is the shorter of the two heights times the distance between them. Return the largest amount of water any container can hold. The container cannot be slanted.
 
@@ -115,16 +120,16 @@ class Solution(object):
         return most_water_found
 ```
 
-## Speed and memory
+## Container With Most Water: speed and memory
 
-These numbers were measured on Container With Most Water, with the same O(n) algorithm in all three languages.
+Measured on Container With Most Water (not 3Sum), with the same O(n) algorithm in all three languages.
 
 | | Python | Java | C++ |
 |---|---|---|---|
 | Runtime | 85 ms | 5 ms | **2 ms** |
 | Memory | **20.52 MB** | 76.65 MB | 62.70 MB |
-| Speed vs Python | 1x | ~17x faster | ~40x faster |
+| Speed vs Python | 1x | ~17x faster | ~43x faster |
 
 ## In one line
 
-Python is the **shortest to write**, C++ is the **fastest to run**, and Java sits **in between**, looking about 89% like C++. The logic and the Big-O are identical across all three, so the choice comes down to what you want to optimise: writing time, running time, or memory.
+Python is the **shortest to write** (3Sum), C++ is the **fastest to run** (Container With Most Water), and Java sits **in between**, looking about 89% like C++. The logic and the Big-O are identical across all three languages, so the choice comes down to what you want to optimise: writing time, running time, or memory.

@@ -578,3 +578,12 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 560px) {
   .post-body table { display: block; overflow-x: auto; }
 }
+
+/* IIBA directory button under the profile photo */
+.iiba-btn {
+  justify-content: center;
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 0.6rem 1.1rem;
+  max-width: 100%;
+}

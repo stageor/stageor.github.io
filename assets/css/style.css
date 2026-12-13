@@ -561,3 +561,20 @@ a:focus-visible, button:focus-visible {
 .snippets code { background: none; padding: 0; }
 .game-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
 @media (max-width: 900px) { .snippets { grid-template-columns: 1fr; } }
+
+/* Tables inside posts */
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.4em 0;
+  font-size: 0.95rem;
+}
+.post-body th, .post-body td {
+  text-align: left;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--rule);
+}
+.post-body th { font-weight: 600; color: var(--ink-soft); font-size: 0.85rem; }
+@media (max-width: 560px) {
+  .post-body table { display: block; overflow-x: auto; }
+}

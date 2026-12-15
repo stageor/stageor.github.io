@@ -2,10 +2,21 @@
 layout: default
 title: Home
 ---
-<section class="hero-home wrap" id="about">
-  <div class="hero-text">
-    <h1>Stanley George</h1>
-    <p class="role">IT Business Analyst &middot; AI Product Owner &middot; MSc AI/ML</p>
+<section class="block wrap" id="about">
+  <div class="prose">
+    <div class="avatar-col">
+      <img class="avatar img-fade" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Stanley George" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
+      <div class="badges">
+        <a class="badge-link" href="https://badges.iiba.org/e5d0e6e9-5bb7-4fcc-b856-1aa85c855b16" target="_blank" rel="noopener">
+          <img class="badge img-fade" src="https://templates.images.credential.net/17371266009445970288825153759337.png" alt="2 Year IIBA Member badge" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
+        </a>
+        <a class="badge-link" href="https://badges.iiba.org/6d98a640-8366-4fb2-867b-da7473d07dba" target="_blank" rel="noopener">
+          <img class="badge img-fade" src="https://templates.images.credential.net/16479649662606926579343907222918.png" alt="IIBA Member badge" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
+        </a>
+      </div>
+      <a class="btn btn-dark iiba-btn" href="https://directory.iiba.org/profile/967cd0a2-6d1e-48c1-943e-f813ccc0e965?page=1&amp;order=credentials.issued_on%20DESC&amp;search_term=stanley" target="_blank" rel="noopener">View him on IIBA&reg; Directory</a>
+    </div>
+    <div class="prose-text">
     <p>
       I'm an IT Business Analyst and AI Product Owner with over a decade of experience in
       requirements engineering, systems analysis, product delivery, and digital transformation
@@ -14,22 +25,6 @@ title: Home
       a Graduate Teaching Assistant for the undergraduate Python programming and Scientific Computations
       module.
     </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#projects">View Projects</a>
-      <a class="btn btn-ghost" href="{{ '/blog/' | relative_url }}">Read the Blog</a>
-    </div>
-  </div>
-  <div class="hero-photo">
-    <img class="img-fade" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="Stanley George" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
-  </div>
-</section>
-
-<section class="block wrap" id="about-me">
-  <div class="block-head">
-    <h2>About me</h2>
-  </div>
-  <div class="about-grid">
-    <div class="about-text">
     <p>
       Throughout my career, I've worked at the intersection of business, technology, and data,
       translating complex business requirements into practical technical specifications and
@@ -56,22 +51,10 @@ title: Home
       <a class="underline" href="https://orcid.org/0009-0004-4740-4763">ORCID</a>
     </div>
     </div>
-    <div class="credentials-card">
-      <h3>IIBA membership</h3>
-      <div class="badges">
-        <a class="badge-link" href="https://badges.iiba.org/e5d0e6e9-5bb7-4fcc-b856-1aa85c855b16" target="_blank" rel="noopener">
-          <img class="badge img-fade" src="https://templates.images.credential.net/17371266009445970288825153759337.png" alt="2 Year IIBA Member badge" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
-        </a>
-        <a class="badge-link" href="https://badges.iiba.org/6d98a640-8366-4fb2-867b-da7473d07dba" target="_blank" rel="noopener">
-          <img class="badge img-fade" src="https://templates.images.credential.net/16479649662606926579343907222918.png" alt="IIBA Member badge" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
-        </a>
-      </div>
-      <a class="btn btn-dark iiba-btn" href="https://directory.iiba.org/profile/967cd0a2-6d1e-48c1-943e-f813ccc0e965?page=1&amp;order=credentials.issued_on%20DESC&amp;search_term=stanley" target="_blank" rel="noopener">View him on IIBA&reg; Directory</a>
-    </div>
   </div>
 </section>
 
-<section class="block wrap" id="stack">
+<section class="block wrap" id="stack" style="border-top: 1px solid var(--rule);">
   <div class="block-head">
     <h2>Stacks I Use</h2>
   </div>
@@ -114,7 +97,7 @@ title: Home
   </ul>
 </section>
 
-<section class="block wrap" id="projects">
+<section class="block wrap" id="projects" style="border-top: 1px solid var(--rule);">
   <div class="block-head">
     <h2>Projects</h2>
   </div>
@@ -252,21 +235,4 @@ public static double Score(double weight,
       <div class="links"><a class="underline" href="https://github.com/stageor">View code</a></div>
     </div>
   </div>
-</section>
-
-<section class="block wrap" id="latest">
-  <div class="block-head">
-    <h2>Latest Blog Posts</h2>
-  </div>
-  <div class="entry-grid">
-    {% for post in site.posts limit:3 %}
-    <a class="entry-card" href="{{ post.url | relative_url }}">
-      <div class="meta">{{ post.date | date: "%b %Y" }}</div>
-      <h3>{{ post.title }}</h3>
-      <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
-      {% if post.tags.size > 0 %}<span class="tag">{{ post.tags | first }}</span>{% endif %}
-    </a>
-    {% endfor %}
-  </div>
-  <div class="center-cta"><a class="btn btn-primary" href="{{ '/blog/' | relative_url }}">View Blog</a></div>
 </section>

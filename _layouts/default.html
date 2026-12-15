@@ -2,36 +2,21 @@
 <html lang="en">
 <head>
 {% include head.html %}
-<script>
-  (function () {
-    try {
-      if (localStorage.getItem("site-theme") === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    } catch (e) {}
-  })();
-</script>
 </head>
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 <noscript><style>.img-fade{opacity:1 !important;}</style></noscript>
-<div class="shell">
-{% include sidebar.html %}
-<div class="main">
+{% include header.html %}
 {{ content }}
 {% include footer.html %}
-</div>
-</div>
 <script>
   (function () {
-    var toggle = document.getElementById("themeToggle");
-    if (!toggle) return;
-    toggle.checked = document.documentElement.getAttribute("data-theme") === "dark";
-    toggle.addEventListener("change", function () {
-      var dark = toggle.checked;
-      if (dark) { document.documentElement.setAttribute("data-theme", "dark"); }
-      else { document.documentElement.removeAttribute("data-theme"); }
-      try { localStorage.setItem("site-theme", dark ? "dark" : "light"); } catch (e) {}
-    });
+    var header = document.querySelector(".site-header");
+    if (!header) return;
+    var onScroll = function () {
+      header.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
   })();
 </script>
 </body>

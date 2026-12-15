@@ -587,3 +587,32 @@ a:focus-visible, button:focus-visible {
   padding: 0.6rem 1.1rem;
   max-width: 100%;
 }
+
+/* UL Global Student Ambassador */
+.ambassador {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 2.2rem;
+  align-items: center;
+}
+.ambassador-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px var(--rule), 0 8px 24px rgba(20, 23, 28, 0.12);
+}
+.ambassador figcaption p { font-size: 1.02rem; }
+.ambassador .ambassador-title {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+.ambassador .ambassador-note { font-size: 0.9rem; margin: 0; }
+@media (max-width: 860px) {
+  .ambassador { grid-template-columns: 1fr; gap: 1.2rem; }
+}

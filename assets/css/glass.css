@@ -220,3 +220,5 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 .book-meta strong { font-size: 1.15rem; font-weight: 600; color: var(--ink); }
 .book-meta span { font-size: 0.95rem; color: var(--ink-soft); }
 @media (max-width: 860px) { .edu-split { grid-template-columns: 1fr; gap: 1.6rem; } }
+
+.edu-col .book-card + .book-card { margin-top: 1rem; }

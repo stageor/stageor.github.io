@@ -428,7 +428,7 @@ section.block { padding: 5.5rem 0; }
 --------------------------------------------------------- */
 .post-head {
   padding: 5rem 0 2.5rem;
-  max-width: 44rem;
+  max-width: min(var(--max-wide), calc((100vw + 44rem) / 2));
   margin: 0 auto;
 }
 .post-head .eyebrow {
@@ -446,7 +446,7 @@ section.block { padding: 5.5rem 0; }
 }
 
 .post-body {
-  max-width: 44rem;
+  max-width: min(var(--max-wide), calc((100vw + 44rem) / 2));
   margin: 0 auto;
   padding: 0 0 5rem;
   font-size: 1.1rem;

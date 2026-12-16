@@ -49,7 +49,7 @@ nav#nav a:hover{background:var(--grid)}
 .nav-sub > div{overflow:hidden}
 .nav-group.open .nav-sub{grid-template-rows:1fr}
 .nav-sub a{padding-left:16px;font-size:12.5px}
-main{flex:1;min-width:0;padding:28px 20px 80px;max-width:980px;margin:0 auto}
+main{flex:1;min-width:0;padding:28px 20px 80px;max-width:min(1500px,calc((100vw + 980px) / 2));margin:0 auto}
 header.top{padding:10px 4px 36px;border-bottom:1px solid var(--border);margin-bottom:28px}
 header.top .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 header.top h1{font-size:clamp(28px,4vw,42px);margin-top:6px}
@@ -73,7 +73,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
 }
 
 /* ---- home: the module picker ---- */
-.home{max-width:1020px;margin:0 auto;padding:30px 20px 70px}
+.home{max-width:min(1500px,calc((100vw + 1020px) / 2));margin:0 auto;padding:30px 20px 70px}
 .home-hero{border-bottom:1px solid var(--border);padding-bottom:26px;margin-bottom:30px}
 .home-hero .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .home-hero h1{font-size:clamp(30px,5vw,46px);margin-top:8px}
@@ -96,7 +96,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
 .card{cursor:pointer}
 .card:hover{border-color:var(--accent)}
 .card-open-hint{font-size:11px;color:var(--accent);margin-top:10px;font-family:"IBM Plex Mono",monospace;letter-spacing:.03em}
-.notes-view{padding:0 20px 80px;max-width:840px;margin:0 auto}
+.notes-view{padding:0 20px 80px;max-width:min(1500px,calc((100vw + 840px) / 2));margin:0 auto}
 .notes-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);margin-bottom:24px;flex-wrap:wrap}
 .notes-back{font:inherit;font-size:13px;background:var(--surface);border:1px solid var(--border);color:var(--fg);padding:7px 12px;border-radius:8px;cursor:pointer}
 .notes-back:hover{background:var(--grid)}
@@ -159,7 +159,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
 .mod-rank.r3{border-color:var(--accent);color:var(--accent)}
 
 /* ---- the plan page ---- */
-.plan-view{max-width:860px;margin:0 auto;padding:0 20px 80px}
+.plan-view{max-width:min(1500px,calc((100vw + 860px) / 2));margin:0 auto;padding:0 20px 80px}
 .plan-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:14px 0;
  display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--border);margin-bottom:24px;flex-wrap:wrap}
 .plan-hero h1{font-size:clamp(26px,4vw,38px);margin:10px 0 10px}

@@ -227,17 +227,33 @@ title: Home
 </section>
 
 <section class="block wrap" id="education" style="border-top: 1px solid var(--rule);">
-  <div class="block-head">
-    <h2>Education</h2>
+  <div class="edu-split">
+    <div class="edu-col">
+      <div class="block-head">
+        <h2>Education</h2>
+      </div>
+      <ul class="edu-list">
+        <li class="edu-row">
+          <span class="edu-logo"><img src="{{ '/assets/images/logos/ul.png' | relative_url }}" alt="University of Limerick logo" loading="lazy"></span>
+          <a class="edu-name" href="https://www.ul.ie" target="_blank" rel="noopener">University of Limerick</a>
+        </li>
+        <li class="edu-row">
+          <span class="edu-logo"><img src="{{ '/assets/images/logos/manit.png' | relative_url }}" alt="MANIT Bhopal logo" loading="lazy"></span>
+          <a class="edu-name" href="https://www.manit.ac.in" target="_blank" rel="noopener">National Institute of Technology, Bhopal</a>
+        </li>
+      </ul>
+    </div>
+    <div class="edu-col">
+      <div class="block-head">
+        <h2>A book I recommend</h2>
+      </div>
+      <div class="book-card">
+        <img class="book-cover" src="{{ '/assets/images/never-finished.jpg' | relative_url }}" alt="Never Finished by David Goggins" loading="lazy">
+        <div class="book-meta">
+          <strong>Never Finished</strong>
+          <span>David Goggins</span>
+        </div>
+      </div>
+    </div>
   </div>
-  <ul class="edu-list">
-    <li class="edu-row">
-      <span class="edu-logo"><img src="{{ '/assets/images/logos/ul.png' | relative_url }}" alt="University of Limerick logo" loading="lazy"></span>
-      <a class="edu-name" href="https://www.ul.ie" target="_blank" rel="noopener">University of Limerick</a>
-    </li>
-    <li class="edu-row">
-      <span class="edu-logo"><img src="{{ '/assets/images/logos/manit.png' | relative_url }}" alt="MANIT Bhopal logo" loading="lazy"></span>
-      <a class="edu-name" href="https://www.manit.ac.in" target="_blank" rel="noopener">National Institute of Technology, Bhopal</a>
-    </li>
-  </ul>
 </section>

@@ -199,14 +199,12 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 .plogo.chip.wide { width: 48px; border-radius: 15px; padding: 5px 6px; }
 @media (max-width: 560px) { .plink { font-size: 0.92rem; } }
 
-/* education logos */
-.edu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; max-width: 46rem; }
-.edu-card { margin: 0; padding: 1.2rem; text-align: center; background: var(--glass); border: 1px solid var(--glass-edge);
+/* education: stacked rows, small logo then linked name */
+.edu-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; max-width: 46rem; }
+.edu-row { display: flex; align-items: center; gap: 1.2rem; padding: 0.9rem 1.2rem; background: var(--glass); border: 1px solid var(--glass-edge);
   border-radius: var(--radius); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: 0 1px 0 rgba(255,255,255,0.12) inset, 0 18px 44px rgba(0,0,0,0.28); }
-.edu-logo { background: #fff; border-radius: 12px; height: 11rem; display: flex; align-items: center; justify-content: center; padding: 0.9rem; }
+.edu-logo { background: #fff; border-radius: 10px; width: 5.5rem; height: 5.5rem; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; padding: 0.5rem; }
 .edu-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-.edu-card figcaption { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.2rem; }
-.edu-card figcaption strong { font-weight: 600; color: var(--ink); }
-.edu-card figcaption span { font-size: 0.92rem; color: var(--ink-soft); }
-@media (max-width: 560px) { .edu-grid { grid-template-columns: 1fr; } }
+.edu-name { font-size: 1.15rem; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--glass-edge); }
+.edu-name:hover { border-bottom-color: var(--ink); }

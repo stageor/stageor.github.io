@@ -17087,7 +17087,7 @@ function showOverview(code){
    h.push('<a class="kx-ltitle" href="#'+esc(code.toLowerCase())+'-kw-'+esc(l.id)+'" data-kxopen="'+esc(l.id)+'">'
      +'<span>'+esc(l.title)+'</span>'
      +'<span class="kx-count">('+l.terms.length+')</span>'
-     +'<span class="kx-go">open &rarr;</span></a>');
+     +'</a>');
    var tw=l.terms.map(function(t){
     var d=detailOf(l,t);
     var tip=d.mean||d.ctx||'';
@@ -18021,6 +18021,7 @@ var MOD = {CS6271:'#d9480f', CE4317:'#6741d9', CE6021:'#0b7285', EE6041:'#1864ab
  /* overview */
  +'.kx-chap{color:var(--m)!important;border-bottom:2px solid var(--m)!important;background:none!important}'
  +'.kx-ltitle{color:#1c1d24}'
+ +'.kx-ltitle{pointer-events:none!important;cursor:default!important;text-decoration:none!important}'
  +'.kx-ltitle:hover{color:var(--m)!important;background:color-mix(in srgb,var(--m) 8%,transparent)!important}'
  +'.kx-ltitle .kx-go{color:var(--m)!important}'
  /* keywords are plain words: dark text, thin grey underline, no fill */

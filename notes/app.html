@@ -233,69 +233,39 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
 
 <style>#homeView .home-hero{display:none !important;}</style>
 <style id="glassNotes">
-/* soft light behind the glass, like the blurred chrome in the mockup */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(34rem 30rem at 82% 16%, rgba(214, 228, 247, 0.34), transparent 70%),
-    radial-gradient(30rem 28rem at 8% 58%, rgba(190, 200, 225, 0.26), transparent 70%),
-    radial-gradient(40rem 30rem at 62% 96%, rgba(224, 197, 138, 0.20), transparent 72%),
-    radial-gradient(26rem 22rem at 28% 8%, rgba(170, 185, 215, 0.16), transparent 70%),
-    var(--bg);
-}
-
-/* a few polished chrome spheres, partly hidden behind the panels */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g%27%20cx=%2734%25%27%20cy=%2730%25%27%20r=%2772%25%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23fff%27/%3E%3Cstop%20offset=%27.1%27%20stop-color=%27%23dfe3ea%27/%3E%3Cstop%20offset=%27.42%27%20stop-color=%27%237a808a%27/%3E%3Cstop%20offset=%27.8%27%20stop-color=%27%232a2d33%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%2315171a%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2750%27%20cy=%2750%27%20r=%2749%27%20fill=%27url%28%23g%29%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g%27%20cx=%2734%25%27%20cy=%2730%25%27%20r=%2772%25%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23fff%27/%3E%3Cstop%20offset=%27.1%27%20stop-color=%27%23dfe3ea%27/%3E%3Cstop%20offset=%27.42%27%20stop-color=%27%237a808a%27/%3E%3Cstop%20offset=%27.8%27%20stop-color=%27%232a2d33%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%2315171a%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2750%27%20cy=%2750%27%20r=%2749%27%20fill=%27url%28%23g%29%27/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%20100%20100%27%3E%3Cdefs%3E%3CradialGradient%20id=%27g%27%20cx=%2734%25%27%20cy=%2730%25%27%20r=%2772%25%27%3E%3Cstop%20offset=%270%27%20stop-color=%27%23fff%27/%3E%3Cstop%20offset=%27.1%27%20stop-color=%27%23ecdcb8%27/%3E%3Cstop%20offset=%27.42%27%20stop-color=%27%238a7650%27/%3E%3Cstop%20offset=%27.8%27%20stop-color=%27%232e2819%27/%3E%3Cstop%20offset=%271%27%20stop-color=%27%2316130c%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle%20cx=%2750%27%20cy=%2750%27%20r=%2749%27%20fill=%27url%28%23g%29%27/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: 7.5rem 7.5rem, 11rem 11rem, 5rem 5rem;
-  background-position: 94% 38%, 3% 82%, 70% 6%;
-  opacity: 0.85;
-}
-
-
-/* notes: glass theme, same look as the rest of the site */
+/* notes: plain dark theme, flat panels, no glass effect */
 html:root:root:root{
  --bg:#0c0d0f;--surface:rgba(255,255,255,.07);--fg:#f3f4f6;--muted:#aab0b9;
  --accent:#d6e4f7;--accent2:#e0c58a;--border:rgba(255,255,255,.14);--grid:rgba(255,255,255,.09);
- --glass:rgba(255,255,255,.06);--glass-edge:rgba(255,255,255,.16);--glass-blur:blur(26px) saturate(150%);
+ --glass:#15171b;--glass-edge:rgba(255,255,255,.12);--glass-blur:none;
  color-scheme:dark!important}
 html{background:#0c0d0f!important}
 html body{background:transparent!important;color:#f3f4f6}
 html body #kxView{--m:#d6e4f7!important}
-nav#nav,.notes-bar,.plan-bar,.kx-bar{background:rgba(18,19,22,.82)!important;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-edge)!important}
+nav#nav,.notes-bar,.plan-bar,.kx-bar{background:#0c0d0f!important;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border-color:var(--glass-edge)!important}
 html body #kxView{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
- border:1px solid var(--glass-edge);border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 44px rgba(0,0,0,.28);
+ border:1px solid var(--glass-edge);border-radius:16px;box-shadow:none;
  margin:18px clamp(12px,3vw,48px) 60px!important;padding:0 clamp(16px,2.4vw,40px) 40px!important}
 html body #kxView .kx-bar{border-radius:16px 16px 0 0;margin-left:calc(-1*clamp(16px,2.4vw,40px));margin-right:calc(-1*clamp(16px,2.4vw,40px));padding-left:clamp(16px,2.4vw,40px);padding-right:clamp(16px,2.4vw,40px);border-bottom:1px solid var(--glass-edge)!important}
 html body #kxView h1,html body #kxView .kx-ltitle,html body #kxView .kx-kw:not(.kx-pat),html body #kxView .kx-term:not(.kx-pat),html body #kxView .kx-row .kx-term:not(.kx-pat){color:#f3f4f6!important}
 html body #kxView h1{border-bottom:1px solid var(--glass-edge)!important}
 html body #kxView .kx-chap{color:#d6e4f7!important;border-bottom:1px solid var(--glass-edge)!important}
 html body #kxView .kx-lesson{border-bottom:1px solid rgba(255,255,255,.10)!important}
-html body #kxView .kx-back,html body .back-modules,html body .notes-back,html body .nav-home{background:rgba(255,255,255,.08)!important;color:#f3f4f6!important;border:1px solid var(--glass-edge)!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+html body #kxView .kx-back,html body .back-modules,html body .notes-back,html body .nav-home{background:#1d2025!important;color:#f3f4f6!important;border:1px solid var(--glass-edge)!important;}
 html body #kxView .kx-back:hover,html body .back-modules:hover,html body .notes-back:hover,html body .nav-home:hover{background:rgba(255,255,255,.18)!important;color:#fff!important}
 html body #kxView .kx-kw.kx-pat,html body #kxView .kx-h.kx-pat,html body #kxView .kx-term.kx-pat{color:#e0c58a!important;background:rgba(224,197,138,.12)!important;border-color:rgba(224,197,138,.35)!important}
 html body #kxView .kx-row.kx-l2,html body #kxView .kx-row.kx-l3{border-left-color:rgba(255,255,255,.18)!important}
 html body #kxView .kx-f{background:rgba(255,255,255,.08)!important}
 .mod-card,.card,.plan-link,.plan-tier,.plan-week,.plan-assume,.plan-drop,.home-stats,.note-summary,.note-worked,.note-mini-anim,.table-wrap{
  background:var(--glass)!important;backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
- border:1px solid var(--glass-edge)!important;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 44px rgba(0,0,0,.28)}
+ border:1px solid var(--glass-edge)!important;box-shadow:none}
 .mod-label{background:transparent!important}
 html body .mod-label .mod-id{filter:brightness(1.9) saturate(1.1)}
 html body .mod-label h2,html body #homeView .home-hero h1{color:#f3f4f6!important}
 html body .mod-card{overflow:hidden}
 html body #homeView .home-hero{border-bottom:1px solid var(--glass-edge)!important}
-.mod-card:hover,.card:hover,.plan-link:hover{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.4)!important}
-.notes-body{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-edge);border-radius:16px;padding:1.6rem 2rem;box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 18px 44px rgba(0,0,0,.28)}
+.mod-card:hover,.card:hover,.plan-link:hover{background:#1d2025!important;border-color:rgba(255,255,255,.4)!important}
+.notes-body{background:var(--glass);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--glass-edge);border-radius:16px;padding:1.6rem 2rem;box-shadow:none}
 header.top h1,.notes-hero-text h1,.plan-hero h1,.home-hero h1{color:#f3f4f6}
 </style>
 

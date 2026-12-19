@@ -230,12 +230,10 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 .book-cover { width: min(100%, 8.5rem); }
 .book-meta { align-items: center; }
 
-/* graduate teaching assistant card (portrait photo) */
-.ambassador-portrait { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); align-items: start; }
-.ambassador-portrait .ambassador-photo { max-height: 34rem; object-fit: cover; object-position: center 25%; }
-.role-points { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-.role-points li { margin: 0.45rem 0; font-size: 1.02rem; line-height: 1.55; }
+/* graduate teaching assistant card (portrait photo, sized to match the ambassador card) */
+.ambassador-portrait { grid-template-columns: auto minmax(0, 1fr); align-items: center; }
+.ambassador-portrait .ambassador-photo { height: 30rem; width: auto; max-width: 100%; object-fit: cover; object-position: center 30%; }
 @media (max-width: 860px) {
   .ambassador-portrait { grid-template-columns: 1fr; }
-  .ambassador-portrait .ambassador-photo { max-height: 28rem; }
+  .ambassador-portrait .ambassador-photo { height: auto; width: 100%; max-height: 28rem; }
 }

@@ -319,3 +319,12 @@ p, .prose p, .page-body p, .post-body p { font-size: var(--fs-body); }
   .kw-words { font-size: 0.84rem; }
   .kw-sec-label { letter-spacing: 0.03em; }
 }
+
+/* CE4317 page: numbered sections with a dot, and nested sub-sections */
+.kw-sec-label .kw-sec-no { color: #d4af37; margin: 0; font-weight: 700; }
+details.kw-subsec { margin: 1.4rem 0 0 1.4rem; padding-left: 1rem; border-left: 1px solid var(--rule); }
+.kw-sub-label {
+  font-size: var(--fs-3); font-weight: 600; color: var(--ink); margin: 0;
+  padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); letter-spacing: 0.02em; line-height: 1.25;
+}
+details.kw-sec > summary:hover .kw-sub-label { color: var(--accent-2); }

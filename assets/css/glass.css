@@ -328,3 +328,31 @@ details.kw-subsec { margin: 1.4rem 0 0 1.4rem; padding-left: 1rem; border-left: 
   padding-bottom: 0.5rem; border-bottom: 1px solid var(--rule); letter-spacing: 0.02em; line-height: 1.25;
 }
 details.kw-sec > summary:hover .kw-sub-label { color: var(--accent-2); }
+
+/* Study Notes outline: nested, collapsible bullets */
+.outline { font-size: var(--fs-body); }
+.outline details.ol, .outline .ol-leaf { margin: 0; }
+.outline summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 0.55rem;
+  padding: 0.38rem 0; -webkit-tap-highlight-color: transparent;
+}
+.outline summary::-webkit-details-marker { display: none; }
+.outline .ol-leaf { display: flex; align-items: baseline; gap: 0.55rem; padding: 0.38rem 0; }
+.outline .ol-dot {
+  flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--ink-soft);
+  align-self: center; position: relative; top: 1px;
+}
+.outline details.ol > summary .ol-dot { background: var(--ink); box-shadow: 0 0 0 3px rgba(255,255,255,0.12); }
+.outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(212,175,55,0.35); background: #d4af37; }
+.outline .ol-num { color: #d4af37; font-size: 0.85em; font-weight: 600; flex: none; }
+.outline .ol-text { color: var(--ink); overflow-wrap: anywhere; }
+.outline .ol-link { text-decoration: none; }
+.outline .ol-link:hover, .outline summary:hover .ol-text { color: var(--accent-2); }
+.outline .ol-count { color: var(--ink-soft); font-size: var(--fs-small); }
+.outline .ol-open { margin-left: auto; font-size: var(--fs-small); color: var(--ink-soft); border: 1px solid var(--rule); border-radius: 999px; padding: 0.05rem 0.7rem; text-decoration: none; flex: none; }
+.outline .ol-open:hover { color: var(--ink); border-color: var(--ink-soft); }
+.outline .ol-kids { margin-left: 3px; padding-left: 1.3rem; border-left: 1px solid var(--rule); }
+.outline > details.ol > summary .ol-text { font-size: var(--fs-3); font-weight: 600; }
+.outline > details.ol > .ol-kids > details.ol > summary .ol-text { font-size: var(--fs-4); font-weight: 600; }
+.outline .ol-leaf .ol-text, .outline details.ol details.ol details.ol > summary .ol-text { font-size: var(--fs-body); }
+@media (max-width: 760px) { .outline .ol-kids { padding-left: 0.9rem; } .outline summary { flex-wrap: wrap; } .outline .ol-open { margin-left: 1.4rem; } }

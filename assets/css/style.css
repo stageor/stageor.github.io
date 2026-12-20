@@ -616,3 +616,30 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 860px) {
   .ambassador { grid-template-columns: 1fr; gap: 1.2rem; }
 }
+
+/* ---------------------------------------------------------
+   Keyword module pages (notes: Programming Bug cards)
+--------------------------------------------------------- */
+.kw-meta { font-size: 0.9rem; color: var(--ink-soft); margin: 0 0 1.4rem; }
+.kw-sec { margin-top: 2.2rem; }
+.kw-sec-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 0;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule);
+}
+.kw-topic { padding: 1rem 0; border-bottom: 1px solid var(--rule); }
+.kw-topic:last-child { border-bottom: 0; }
+.kw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; }
+.kw-head h3 { font-size: 1rem; font-weight: 600; margin: 0; color: var(--ink); }
+.kw-num { font-size: 0.82rem; font-weight: 600; color: var(--accent-2); }
+.kw-count { font-size: 0.8rem; color: var(--ink-soft); }
+.kw-words { margin: 0; font-size: 0.88rem; line-height: 2; color: var(--ink); }
+.kw { white-space: nowrap; }
+.kw.code { color: var(--accent-2); background: var(--accent-2-soft); border-radius: 4px; padding: 0.05em 0.45em; }
+.kw-sep { color: var(--ink-soft); margin: 0 0.3em 0 0.1em; }
+@media (max-width: 640px) { .kw { white-space: normal; } }

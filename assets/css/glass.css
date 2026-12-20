@@ -268,3 +268,18 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
   pre, code { overflow-wrap: anywhere; }
   pre { overflow-x: auto; }
 }
+
+/* mobile: panels that are themselves the .wrap (blog post, plain pages) get an outer gap */
+@media (max-width: 760px) {
+  .post-body.wrap, .page-body.wrap {
+    margin-left: 0.9rem;
+    margin-right: 0.9rem;
+    padding: 1.2rem;
+    max-width: calc(100% - 1.8rem);
+  }
+  .post-head.wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .post-body img, .page-body img { height: auto; }
+  .post-body, .page-body { overflow-wrap: anywhere; }
+  .post-body pre, .page-body pre { overflow-x: auto; max-width: 100%; }
+  .post-body table, .page-body table { display: block; overflow-x: auto; max-width: 100%; }
+}

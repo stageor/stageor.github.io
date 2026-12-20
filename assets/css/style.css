@@ -645,3 +645,37 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 640px) { .kw { white-space: normal; } }
 .kw-source { margin-top: 2.6rem; }
 .kw-source .kw-words { padding-top: 0.8rem; overflow-wrap: anywhere; }
+
+/* accordion: keyword sections and topics */
+details.kw-sec, details.kw-topic { display: block; }
+details.kw-sec > summary, details.kw-topic > summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+details.kw-sec > summary::-webkit-details-marker,
+details.kw-topic > summary::-webkit-details-marker { display: none; }
+details.kw-sec > summary { display: block; }
+details.kw-sec > summary .kw-sec-label { padding-right: 1.8rem; }
+details.kw-topic > summary.kw-head { padding-right: 1.8rem; }
+details.kw-sec > summary::after, details.kw-topic > summary::after {
+  content: "+";
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--accent-2);
+}
+details.kw-sec[open] > summary::after, details.kw-topic[open] > summary::after { content: "\2212"; }
+details.kw-sec > summary:hover .kw-sec-label,
+details.kw-topic > summary:hover h3 { color: var(--accent-2); }
+details.kw-sec > summary:focus-visible, details.kw-topic > summary:focus-visible { outline: 1px solid var(--accent-2); outline-offset: 3px; }
+details.kw-topic[open] > summary.kw-head { margin-bottom: 0.4rem; }
+details.kw-topic > summary.kw-head { margin-bottom: 0; }
+details.kw-topic { padding: 0.8rem 0; }
+details.kw-topic .kw-words { padding-top: 0.5rem; }
+details.kw-sec > summary + details.kw-topic { margin-top: 0.2rem; }

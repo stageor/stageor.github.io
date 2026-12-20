@@ -16,59 +16,59 @@ section: notes
   <p class="folder-back"><a href="{{ '/notes/programming-bugs/' | relative_url }}">&larr; Programming Bug</a></p>
   <p class="kw-meta">4 sections, 10 topics, 197 keywords</p>
 
-  <div class="kw-sec">
-    <h2 class="kw-sec-label">Foundations</h2>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">01.01</span><h3>What venv is</h3><span class="kw-count">(21)</span></div>
+  <details class="kw-sec">
+    <summary><h2 class="kw-sec-label">Foundations</h2></summary>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">01.01</span><h3>What venv is</h3><span class="kw-count">(21)</span></summary>
       <p class="kw-words"><span class="kw">venv</span><span class="kw-sep">,</span> <span class="kw">Virtual environment</span><span class="kw-sep">,</span> <span class="kw">Python standard library</span><span class="kw-sep">,</span> <span class="kw">Module</span><span class="kw-sep">,</span> <span class="kw">Isolated environment</span><span class="kw-sep">,</span> <span class="kw">Project specific packages</span><span class="kw-sep">,</span> <span class="kw">Separate from system Python</span><span class="kw-sep">,</span> <span class="kw">Per project folder</span><span class="kw-sep">,</span> <span class="kw">Dependency isolation</span><span class="kw-sep">,</span> <span class="kw">Version conflicts</span><span class="kw-sep">,</span> <span class="kw">Reproducibility</span><span class="kw-sep">,</span> <span class="kw">Same packages on every machine</span><span class="kw-sep">,</span> <span class="kw">Alternative to conda</span><span class="kw-sep">,</span> <span class="kw">Miniforge</span><span class="kw-sep">,</span> <span class="kw code">conda</span><span class="kw-sep">,</span> <span class="kw code">virtualenv</span><span class="kw-sep">,</span> <span class="kw code">pipenv</span><span class="kw-sep">,</span> <span class="kw code">poetry</span><span class="kw-sep">,</span> <span class="kw code">uv</span><span class="kw-sep">,</span> <span class="kw code">pyenv</span><span class="kw-sep">,</span> <span class="kw">Python 3.11</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">01.02</span><h3>What is inside an environment</h3><span class="kw-count">(19)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">01.02</span><h3>What is inside an environment</h3><span class="kw-count">(19)</span></summary>
       <p class="kw-words"><span class="kw">Environment folder</span><span class="kw-sep">,</span> <span class="kw code">.venv</span><span class="kw-sep">,</span> <span class="kw">Hidden folder</span><span class="kw-sep">,</span> <span class="kw code">bin</span><span class="kw-sep">,</span> <span class="kw code">bin/python</span><span class="kw-sep">,</span> <span class="kw code">bin/pip</span><span class="kw-sep">,</span> <span class="kw code">bin/activate</span><span class="kw-sep">,</span> <span class="kw code">lib</span><span class="kw-sep">,</span> <span class="kw code">site-packages</span><span class="kw-sep">,</span> <span class="kw code">include</span><span class="kw-sep">,</span> <span class="kw code">pyvenv.cfg</span><span class="kw-sep">,</span> <span class="kw">Home key</span><span class="kw-sep">,</span> <span class="kw">Python version recorded</span><span class="kw-sep">,</span> <span class="kw">Copy of the interpreter link</span><span class="kw-sep">,</span> <span class="kw">Symbolic link to Python</span><span class="kw-sep">,</span> <span class="kw">Installed packages</span><span class="kw-sep">,</span> <span class="kw">Size on disk</span><span class="kw-sep">,</span> <span class="kw">Not committed to Git</span><span class="kw-sep">,</span> <span class="kw">.gitignore entry for .venv</span></p>
-    </div>
-  </div>
+    </details>
+  </details>
 
-  <div class="kw-sec">
-    <h2 class="kw-sec-label">Creating and using</h2>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">02.01</span><h3>Creating</h3><span class="kw-count">(16)</span></div>
+  <details class="kw-sec">
+    <summary><h2 class="kw-sec-label">Creating and using</h2></summary>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">02.01</span><h3>Creating</h3><span class="kw-count">(16)</span></summary>
       <p class="kw-words"><span class="kw code">python3.11 -m venv .venv</span><span class="kw-sep">,</span> <span class="kw code">python3 -m venv</span><span class="kw-sep">,</span> <span class="kw">-m flag</span><span class="kw-sep">,</span> <span class="kw">Run a module</span><span class="kw-sep">,</span> <span class="kw">Environment name</span><span class="kw-sep">,</span> <span class="kw">venv</span><span class="kw-sep">,</span> <span class="kw">env</span><span class="kw-sep">,</span> <span class="kw code">.venv</span><span class="kw-sep">,</span> <span class="kw">Location in the project root</span><span class="kw-sep">,</span> <span class="kw code">--system-site-packages</span><span class="kw-sep">,</span> <span class="kw code">--clear</span><span class="kw-sep">,</span> <span class="kw code">--upgrade-deps</span><span class="kw-sep">,</span> <span class="kw code">--without-pip</span><span class="kw-sep">,</span> <span class="kw code">--prompt</span><span class="kw-sep">,</span> <span class="kw code">ensurepip</span><span class="kw-sep">,</span> <span class="kw">Fresh pip included</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">02.02</span><h3>Activating and deactivating</h3><span class="kw-count">(24)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">02.02</span><h3>Activating and deactivating</h3><span class="kw-count">(24)</span></summary>
       <p class="kw-words"><span class="kw">Activate</span><span class="kw-sep">,</span> <span class="kw code">source .venv/bin/activate</span><span class="kw-sep">,</span> <span class="kw">source</span><span class="kw-sep">,</span> <span class="kw">zsh activation</span><span class="kw-sep">,</span> <span class="kw code">activate.csh</span><span class="kw-sep">,</span> <span class="kw code">activate.fish</span><span class="kw-sep">,</span> <span class="kw code">Activate.ps1</span><span class="kw-sep">,</span> <span class="kw">Windows activation</span><span class="kw-sep">,</span> <span class="kw code">.venv\Scripts\activate</span><span class="kw-sep">,</span> <span class="kw">Prompt prefix</span><span class="kw-sep">,</span> <span class="kw">Name in brackets</span><span class="kw-sep">,</span> <span class="kw code">deactivate</span><span class="kw-sep">,</span> <span class="kw code">which python</span><span class="kw-sep">,</span> <span class="kw code">which pip</span><span class="kw-sep">,</span> <span class="kw code">python --version</span><span class="kw-sep">,</span> <span class="kw code">python -c &#x27;import sys; print(sys.prefix)&#x27;</span><span class="kw-sep">,</span> <span class="kw code">sys.prefix</span><span class="kw-sep">,</span> <span class="kw code">sys.base_prefix</span><span class="kw-sep">,</span> <span class="kw code">sys.executable</span><span class="kw-sep">,</span> <span class="kw code">VIRTUAL_ENV</span><span class="kw-sep">,</span> <span class="kw">Environment variable</span><span class="kw-sep">,</span> <span class="kw">PATH change</span><span class="kw-sep">,</span> <span class="kw">Shell state</span><span class="kw-sep">,</span> <span class="kw">Each new terminal tab</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">02.03</span><h3>Running without activating</h3><span class="kw-count">(16)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">02.03</span><h3>Running without activating</h3><span class="kw-count">(16)</span></summary>
       <p class="kw-words"><span class="kw code">.venv/bin/python script.py</span><span class="kw-sep">,</span> <span class="kw code">.venv/bin/pip install</span><span class="kw-sep">,</span> <span class="kw">Full path to the interpreter</span><span class="kw-sep">,</span> <span class="kw">Cron job</span><span class="kw-sep">,</span> <span class="kw">Scheduler</span><span class="kw-sep">,</span> <span class="kw">Shebang line</span><span class="kw-sep">,</span> <span class="kw code">#!/usr/bin/env python3</span><span class="kw-sep">,</span> <span class="kw">VS Code interpreter</span><span class="kw-sep">,</span> <span class="kw">Select Interpreter</span><span class="kw-sep">,</span> <span class="kw">Command Palette</span><span class="kw-sep">,</span> <span class="kw code">python.defaultInterpreterPath</span><span class="kw-sep">,</span> <span class="kw">Jupyter kernel</span><span class="kw-sep">,</span> <span class="kw code">ipykernel</span><span class="kw-sep">,</span> <span class="kw code">python -m ipykernel install</span><span class="kw-sep">,</span> <span class="kw">Kernel name</span><span class="kw-sep">,</span> <span class="kw">Notebook kernel picker</span></p>
-    </div>
-  </div>
+    </details>
+  </details>
 
-  <div class="kw-sec">
-    <h2 class="kw-sec-label">Packages in the environment</h2>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">03.01</span><h3>Installing and listing</h3><span class="kw-count">(27)</span></div>
+  <details class="kw-sec">
+    <summary><h2 class="kw-sec-label">Packages in the environment</h2></summary>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">03.01</span><h3>Installing and listing</h3><span class="kw-count">(27)</span></summary>
       <p class="kw-words"><span class="kw code">pip install</span><span class="kw-sep">,</span> <span class="kw code">pip install package==version</span><span class="kw-sep">,</span> <span class="kw code">pip install -r requirements.txt</span><span class="kw-sep">,</span> <span class="kw code">pip install --upgrade pip</span><span class="kw-sep">,</span> <span class="kw code">pip list</span><span class="kw-sep">,</span> <span class="kw code">pip show</span><span class="kw-sep">,</span> <span class="kw code">pip uninstall</span><span class="kw-sep">,</span> <span class="kw code">pip check</span><span class="kw-sep">,</span> <span class="kw code">pip freeze</span><span class="kw-sep">,</span> <span class="kw code">pip freeze &gt; requirements.txt</span><span class="kw-sep">,</span> <span class="kw">Pinned versions</span><span class="kw-sep">,</span> <span class="kw">Exact versions</span><span class="kw-sep">,</span> <span class="kw">Version specifiers</span><span class="kw-sep">,</span> <span class="kw code">==</span><span class="kw-sep">,</span> <span class="kw code">&gt;=</span><span class="kw-sep">,</span> <span class="kw code">~=</span><span class="kw-sep">,</span> <span class="kw">Dependencies of dependencies</span><span class="kw-sep">,</span> <span class="kw">Transitive dependency</span><span class="kw-sep">,</span> <span class="kw">Editable install</span><span class="kw-sep">,</span> <span class="kw code">pip install -e .</span><span class="kw-sep">,</span> <span class="kw code">pyproject.toml</span><span class="kw-sep">,</span> <span class="kw code">setup.py</span><span class="kw-sep">,</span> <span class="kw code">wheel</span><span class="kw-sep">,</span> <span class="kw">Binary wheel</span><span class="kw-sep">,</span> <span class="kw">Source distribution</span><span class="kw-sep">,</span> <span class="kw">arm64 wheels for Apple silicon</span><span class="kw-sep">,</span> <span class="kw">Build from source</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">03.02</span><h3>Requirements files</h3><span class="kw-count">(15)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">03.02</span><h3>Requirements files</h3><span class="kw-count">(15)</span></summary>
       <p class="kw-words"><span class="kw code">requirements.txt</span><span class="kw-sep">,</span> <span class="kw code">requirements-dev.txt</span><span class="kw-sep">,</span> <span class="kw">Core packages</span><span class="kw-sep">,</span> <span class="kw">Quality packages</span><span class="kw-sep">,</span> <span class="kw">Later packages</span><span class="kw-sep">,</span> <span class="kw">Comments in requirements</span><span class="kw-sep">,</span> <span class="kw">Constraint file</span><span class="kw-sep">,</span> <span class="kw code">constraints.txt</span><span class="kw-sep">,</span> <span class="kw code">pip-tools</span><span class="kw-sep">,</span> <span class="kw code">pip-compile</span><span class="kw-sep">,</span> <span class="kw">Lock file</span><span class="kw-sep">,</span> <span class="kw code">pip install --require-hashes</span><span class="kw-sep">,</span> <span class="kw">Python version file</span><span class="kw-sep">,</span> <span class="kw code">.python-version</span><span class="kw-sep">,</span> <span class="kw code">runtime.txt</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">03.03</span><h3>Packages for this project</h3><span class="kw-count">(20)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">03.03</span><h3>Packages for this project</h3><span class="kw-count">(20)</span></summary>
       <p class="kw-words"><span class="kw code">pandas</span><span class="kw-sep">,</span> <span class="kw code">numpy</span><span class="kw-sep">,</span> <span class="kw code">scipy</span><span class="kw-sep">,</span> <span class="kw code">scikit-learn</span><span class="kw-sep">,</span> <span class="kw code">pyarrow</span><span class="kw-sep">,</span> <span class="kw code">openpyxl</span><span class="kw-sep">,</span> <span class="kw code">pyyaml</span><span class="kw-sep">,</span> <span class="kw code">matplotlib</span><span class="kw-sep">,</span> <span class="kw code">tqdm</span><span class="kw-sep">,</span> <span class="kw code">pytest</span><span class="kw-sep">,</span> <span class="kw code">ruff</span><span class="kw-sep">,</span> <span class="kw code">nbstripout</span><span class="kw-sep">,</span> <span class="kw code">pre-commit</span><span class="kw-sep">,</span> <span class="kw code">statsmodels</span><span class="kw-sep">,</span> <span class="kw code">torch</span><span class="kw-sep">,</span> <span class="kw code">jupyter</span><span class="kw-sep">,</span> <span class="kw code">ipykernel</span><span class="kw-sep">,</span> <span class="kw">Core group</span><span class="kw-sep">,</span> <span class="kw">Quality group</span><span class="kw-sep">,</span> <span class="kw">Later group</span></p>
-    </div>
-  </div>
+    </details>
+  </details>
 
-  <div class="kw-sec">
-    <h2 class="kw-sec-label">venv in a project</h2>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">04.01</span><h3>Common problems</h3><span class="kw-count">(21)</span></div>
+  <details class="kw-sec">
+    <summary><h2 class="kw-sec-label">venv in a project</h2></summary>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">04.01</span><h3>Common problems</h3><span class="kw-count">(21)</span></summary>
       <p class="kw-words"><span class="kw">Wrong interpreter</span><span class="kw-sep">,</span> <span class="kw">Package not found</span><span class="kw-sep">,</span> <span class="kw code">ModuleNotFoundError</span><span class="kw-sep">,</span> <span class="kw code">No module named</span><span class="kw-sep">,</span> <span class="kw">Installed in the wrong environment</span><span class="kw-sep">,</span> <span class="kw">System Python</span><span class="kw-sep">,</span> <span class="kw">Homebrew Python</span><span class="kw-sep">,</span> <span class="kw">Externally managed environment</span><span class="kw-sep">,</span> <span class="kw">externally-managed-environment error</span><span class="kw-sep">,</span> <span class="kw">pip points elsewhere</span><span class="kw-sep">,</span> <span class="kw">which pip</span><span class="kw-sep">,</span> <span class="kw">Mixed Python versions</span><span class="kw-sep">,</span> <span class="kw">Broken environment after a Python upgrade</span><span class="kw-sep">,</span> <span class="kw">Moved folder breaks paths</span><span class="kw-sep">,</span> <span class="kw">Absolute paths in scripts</span><span class="kw-sep">,</span> <span class="kw">Permission errors</span><span class="kw-sep">,</span> <span class="kw code">sudo pip</span><span class="kw-sep">,</span> <span class="kw">Site packages</span><span class="kw-sep">,</span> <span class="kw">User site packages</span><span class="kw-sep">,</span> <span class="kw code">PYTHONPATH</span><span class="kw-sep">,</span> <span class="kw code">PYTHONNOUSERSITE</span></p>
-    </div>
-    <div class="kw-topic">
-      <div class="kw-head"><span class="kw-num">04.02</span><h3>Related tools</h3><span class="kw-count">(18)</span></div>
+    </details>
+    <details class="kw-topic">
+      <summary class="kw-head"><span class="kw-num">04.02</span><h3>Related tools</h3><span class="kw-count">(18)</span></summary>
       <p class="kw-words"><span class="kw">Homebrew</span><span class="kw-sep">,</span> <span class="kw code">brew install python@3.11</span><span class="kw-sep">,</span> <span class="kw code">pip</span><span class="kw-sep">,</span> <span class="kw code">pipx</span><span class="kw-sep">,</span> <span class="kw">Command line tools in their own environment</span><span class="kw-sep">,</span> <span class="kw code">conda activate</span><span class="kw-sep">,</span> <span class="kw code">environment.yml</span><span class="kw-sep">,</span> <span class="kw code">conda env export</span><span class="kw-sep">,</span> <span class="kw">Miniforge</span><span class="kw-sep">,</span> <span class="kw code">mamba</span><span class="kw-sep">,</span> <span class="kw">make targets</span><span class="kw-sep">,</span> <span class="kw code">Makefile</span><span class="kw-sep">,</span> <span class="kw code">pre-commit</span><span class="kw-sep">,</span> <span class="kw code">.pre-commit-config.yaml</span><span class="kw-sep">,</span> <span class="kw code">tox</span><span class="kw-sep">,</span> <span class="kw code">nox</span><span class="kw-sep">,</span> <span class="kw code">Docker</span><span class="kw-sep">,</span> <span class="kw">Dev container</span></p>
-    </div>
-  </div>
+    </details>
+  </details>
 </section>

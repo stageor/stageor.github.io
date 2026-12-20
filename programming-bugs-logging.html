@@ -17,7 +17,7 @@ section: notes
   <p class="kw-meta">4 sections, 12 topics, 206 keywords</p>
 
   <details class="kw-sec">
-    <summary><h2 class="kw-sec-label">Foundations</h2></summary>
+    <summary><h2 class="kw-sec-label"><span class="kw-sec-num">01</span> Foundations</h2></summary>
     <details class="kw-topic">
       <summary class="kw-head"><span class="kw-num">01.01</span><h3>What logging is</h3><span class="kw-count">(19)</span></summary>
       <p class="kw-words"><span class="kw">logging</span><span class="kw-sep">,</span> <span class="kw">Python standard library</span><span class="kw-sep">,</span> <span class="kw">Module</span><span class="kw-sep">,</span> <span class="kw">Log message</span><span class="kw-sep">,</span> <span class="kw">Log record</span><span class="kw-sep">,</span> <span class="kw">Event record</span><span class="kw-sep">,</span> <span class="kw">Instead of print</span><span class="kw-sep">,</span> <span class="kw">Print debugging</span><span class="kw-sep">,</span> <span class="kw">Timestamped messages</span><span class="kw-sep">,</span> <span class="kw">Run history</span><span class="kw-sep">,</span> <span class="kw">Audit trail</span><span class="kw-sep">,</span> <span class="kw">Console output</span><span class="kw-sep">,</span> <span class="kw">File output</span><span class="kw-sep">,</span> <span class="kw">Severity</span><span class="kw-sep">,</span> <span class="kw">Level</span><span class="kw-sep">,</span> <span class="kw">Production code</span><span class="kw-sep">,</span> <span class="kw">Long running job</span><span class="kw-sep">,</span> <span class="kw">Background run</span><span class="kw-sep">,</span> <span class="kw">Reproducible runs</span></p>
@@ -29,7 +29,7 @@ section: notes
   </details>
 
   <details class="kw-sec">
-    <summary><h2 class="kw-sec-label">Core objects</h2></summary>
+    <summary><h2 class="kw-sec-label"><span class="kw-sec-num">02</span> Core objects</h2></summary>
     <details class="kw-topic">
       <summary class="kw-head"><span class="kw-num">02.01</span><h3>Loggers</h3><span class="kw-count">(25)</span></summary>
       <p class="kw-words"><span class="kw">Logger</span><span class="kw-sep">,</span> <span class="kw code">logging.getLogger()</span><span class="kw-sep">,</span> <span class="kw code">getLogger(__name__)</span><span class="kw-sep">,</span> <span class="kw code">__name__</span><span class="kw-sep">,</span> <span class="kw">Logger name</span><span class="kw-sep">,</span> <span class="kw">Logger hierarchy</span><span class="kw-sep">,</span> <span class="kw">Dotted names</span><span class="kw-sep">,</span> <span class="kw">Parent logger</span><span class="kw-sep">,</span> <span class="kw">Child logger</span><span class="kw-sep">,</span> <span class="kw">Root logger</span><span class="kw-sep">,</span> <span class="kw code">logging.root</span><span class="kw-sep">,</span> <span class="kw">Module level logger</span><span class="kw-sep">,</span> <span class="kw code">logger.debug()</span><span class="kw-sep">,</span> <span class="kw code">logger.info()</span><span class="kw-sep">,</span> <span class="kw code">logger.warning()</span><span class="kw-sep">,</span> <span class="kw code">logger.error()</span><span class="kw-sep">,</span> <span class="kw code">logger.critical()</span><span class="kw-sep">,</span> <span class="kw code">logger.exception()</span><span class="kw-sep">,</span> <span class="kw">Traceback in the log</span><span class="kw-sep">,</span> <span class="kw code">exc_info=True</span><span class="kw-sep">,</span> <span class="kw code">logger.log()</span><span class="kw-sep">,</span> <span class="kw">Propagation</span><span class="kw-sep">,</span> <span class="kw code">propagate</span><span class="kw-sep">,</span> <span class="kw code">disabled</span><span class="kw-sep">,</span> <span class="kw code">isEnabledFor()</span></p>
@@ -49,7 +49,7 @@ section: notes
   </details>
 
   <details class="kw-sec">
-    <summary><h2 class="kw-sec-label">Configuring logging</h2></summary>
+    <summary><h2 class="kw-sec-label"><span class="kw-sec-num">03</span> Configuring logging</h2></summary>
     <details class="kw-topic">
       <summary class="kw-head"><span class="kw-num">03.01</span><h3>Basic setup</h3><span class="kw-count">(10)</span></summary>
       <p class="kw-words"><span class="kw code">logging.basicConfig()</span><span class="kw-sep">,</span> <span class="kw code">level=</span><span class="kw-sep">,</span> <span class="kw code">format=</span><span class="kw-sep">,</span> <span class="kw code">datefmt=</span><span class="kw-sep">,</span> <span class="kw code">filename=</span><span class="kw-sep">,</span> <span class="kw code">filemode=</span><span class="kw-sep">,</span> <span class="kw code">handlers=</span><span class="kw-sep">,</span> <span class="kw code">force=True</span><span class="kw-sep">,</span> <span class="kw">Default format</span><span class="kw-sep">,</span> <span class="kw">Message only</span></p>
@@ -65,7 +65,7 @@ section: notes
   </details>
 
   <details class="kw-sec">
-    <summary><h2 class="kw-sec-label">logging in a project</h2></summary>
+    <summary><h2 class="kw-sec-label"><span class="kw-sec-num">04</span> logging in a project</h2></summary>
     <details class="kw-topic">
       <summary class="kw-head"><span class="kw-num">04.01</span><h3>Typical use</h3><span class="kw-count">(19)</span></summary>
       <p class="kw-words"><span class="kw code">logger = logging.getLogger(__name__)</span><span class="kw-sep">,</span> <span class="kw">Start of run message</span><span class="kw-sep">,</span> <span class="kw">Settings logged at start</span><span class="kw-sep">,</span> <span class="kw">Seed logged</span><span class="kw-sep">,</span> <span class="kw">Data shape logged</span><span class="kw-sep">,</span> <span class="kw">Rows read</span><span class="kw-sep">,</span> <span class="kw">Rows dropped</span><span class="kw-sep">,</span> <span class="kw">Missing value counts</span><span class="kw-sep">,</span> <span class="kw">Split sizes</span><span class="kw-sep">,</span> <span class="kw">Number of participants</span><span class="kw-sep">,</span> <span class="kw">Epoch number</span><span class="kw-sep">,</span> <span class="kw">Training loss</span><span class="kw-sep">,</span> <span class="kw">Validation metric</span><span class="kw-sep">,</span> <span class="kw">Early stopping message</span><span class="kw-sep">,</span> <span class="kw">Run finished message</span><span class="kw-sep">,</span> <span class="kw">Elapsed time</span><span class="kw-sep">,</span> <span class="kw code">time.perf_counter()</span><span class="kw-sep">,</span> <span class="kw">Warnings for odd data</span><span class="kw-sep">,</span> <span class="kw">Errors with traceback</span></p>

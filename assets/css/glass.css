@@ -233,3 +233,38 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
   padding: 1rem 1.3rem; background: var(--glass); border: 1px solid var(--glass-edge); border-radius: var(--radius);
 }
 .bug-empty { color: var(--ink-soft); }
+
+/* ---------------------------------------------------------
+   Mobile: side margins on every page
+   section.block / .hero.listing set padding: Xrem 0, which wiped the
+   .wrap side padding, so text touched the screen edge.
+--------------------------------------------------------- */
+@media (max-width: 760px) {
+  .wrap,
+  section.block.wrap,
+  .hero.listing.wrap,
+  .post-head.wrap {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    box-sizing: border-box;
+  }
+  .site-header .wrap,
+  .site-footer .wrap { padding-left: 1.25rem; padding-right: 1.25rem; }
+
+  .hero-title-row { flex-wrap: wrap; }
+  .hero.listing h1 { overflow-wrap: anywhere; }
+
+  /* keyword pages: long error messages and paths wrap inside the screen */
+  .kw-module { overflow-wrap: anywhere; }
+  .kw-words { font-size: 0.84rem; line-height: 1.95; }
+  .kw { max-width: 100%; overflow-wrap: anywhere; }
+  .kw-head h3 { overflow-wrap: anywhere; }
+  .folder-back, .kw-meta { overflow-wrap: anywhere; }
+
+  /* cards and panels keep a gap to the screen edge */
+  .entry-card, .prose, .project, .post-body, .page-body { margin-left: 0; margin-right: 0; }
+  .post-body, .page-body { padding: 1.2rem; }
+  img, video, iframe, table { max-width: 100%; }
+  pre, code { overflow-wrap: anywhere; }
+  pre { overflow-x: auto; }
+}

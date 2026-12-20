@@ -657,20 +657,6 @@ details.kw-sec > summary, details.kw-topic > summary {
 details.kw-sec > summary::-webkit-details-marker,
 details.kw-topic > summary::-webkit-details-marker { display: none; }
 details.kw-sec > summary { display: block; }
-details.kw-sec > summary .kw-sec-label { padding-right: 1.8rem; }
-details.kw-topic > summary.kw-head { padding-right: 1.8rem; }
-details.kw-sec > summary::after, details.kw-topic > summary::after {
-  content: "+";
-  position: absolute;
-  right: 0.2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 1.1rem;
-  line-height: 1;
-  color: var(--accent-2);
-}
-details.kw-sec[open] > summary::after, details.kw-topic[open] > summary::after { content: "\2212"; }
 details.kw-sec > summary:hover .kw-sec-label,
 details.kw-topic > summary:hover h3 { color: var(--accent-2); }
 details.kw-sec > summary:focus-visible, details.kw-topic > summary:focus-visible { outline: 1px solid var(--accent-2); outline-offset: 3px; }

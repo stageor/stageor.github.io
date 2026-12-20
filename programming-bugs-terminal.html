@@ -1,0 +1,115 @@
+---
+layout: default
+title: Terminal
+permalink: /notes/programming-bugs/terminal/
+section: notes
+---
+<section class="hero listing wrap">
+  <div class="hero-title-row">
+    <h1>Terminal</h1>
+    <span class="divider">|</span>
+    <p class="lede">Keywords from a fast overview of the essential terminal commands.</p>
+  </div>
+</section>
+
+<section class="block wrap kw-module">
+  <p class="folder-back"><a href="{{ '/notes/programming-bugs/' | relative_url }}">&larr; Programming Bug</a></p>
+  <p class="kw-meta">5 sections, 18 topics, 184 keywords</p>
+
+  <div class="kw-sec">
+    <h2 class="kw-sec-label">Foundations</h2>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">01.01</span><h3>Terminals on each system</h3><span class="kw-count">(20)</span></div>
+      <p class="kw-words"><span class="kw">Terminal</span><span class="kw-sep">,</span> <span class="kw">Command Prompt</span><span class="kw-sep">,</span> <span class="kw">PowerShell</span><span class="kw-sep">,</span> <span class="kw">Bash</span><span class="kw-sep">,</span> <span class="kw">Bash commands</span><span class="kw-sep">,</span> <span class="kw">Unix based</span><span class="kw-sep">,</span> <span class="kw">Mac</span><span class="kw-sep">,</span> <span class="kw">Linux</span><span class="kw-sep">,</span> <span class="kw">Windows</span><span class="kw-sep">,</span> <span class="kw">Git Bash</span><span class="kw-sep">,</span> <span class="kw">Bash on Windows</span><span class="kw-sep">,</span> <span class="kw">Commands vary slightly on Windows</span><span class="kw-sep">,</span> <span class="kw">Fast overview</span><span class="kw-sep">,</span> <span class="kw">Most common commands</span><span class="kw-sep">,</span> <span class="kw">Refresh your memory</span><span class="kw-sep">,</span> <span class="kw">No need to be a master</span><span class="kw-sep">,</span> <span class="kw">Navigate</span><span class="kw-sep">,</span> <span class="kw">Work with files and directories</span><span class="kw-sep">,</span> <span class="kw">Search for text</span><span class="kw-sep">,</span> <span class="kw">Command line tools</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">01.02</span><h3>Reading the prompt</h3><span class="kw-count">(13)</span></div>
+      <p class="kw-words"><span class="kw">Prompt</span><span class="kw-sep">,</span> <span class="kw">User name</span><span class="kw-sep">,</span> <span class="kw">@ symbol</span><span class="kw-sep">,</span> <span class="kw">Computer name</span><span class="kw-sep">,</span> <span class="kw">Current path</span><span class="kw-sep">,</span> <span class="kw">Dollar sign</span><span class="kw-sep">,</span> <span class="kw">Tilde</span><span class="kw-sep">,</span> <span class="kw">Home folder</span><span class="kw-sep">,</span> <span class="kw">Always in a location</span><span class="kw-sep">,</span> <span class="kw">Starts in the home folder</span><span class="kw-sep">,</span> <span class="kw">Home on Windows is C drive Users</span><span class="kw-sep">,</span> <span class="kw">Home on Linux is /home</span><span class="kw-sep">,</span> <span class="kw">Home directory</span></p>
+    </div>
+  </div>
+
+  <div class="kw-sec">
+    <h2 class="kw-sec-label">Navigation</h2>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">02.01</span><h3>Where you are</h3><span class="kw-count">(5)</span></div>
+      <p class="kw-words"><span class="kw code">pwd</span><span class="kw-sep">,</span> <span class="kw">Print working directory</span><span class="kw-sep">,</span> <span class="kw">Current location</span><span class="kw-sep">,</span> <span class="kw">Tilde means home directory</span><span class="kw-sep">,</span> <span class="kw">Check the path</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">02.02</span><h3>Changing directory</h3><span class="kw-count">(8)</span></div>
+      <p class="kw-words"><span class="kw code">cd</span><span class="kw-sep">,</span> <span class="kw">Change directory</span><span class="kw-sep">,</span> <span class="kw">Directory name</span><span class="kw-sep">,</span> <span class="kw">Tab key</span><span class="kw-sep">,</span> <span class="kw">Autocomplete</span><span class="kw-sep">,</span> <span class="kw">Path changes after cd</span><span class="kw-sep">,</span> <span class="kw">Tab fails when several names match</span><span class="kw-sep">,</span> <span class="kw">Same starting letters</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">02.03</span><h3>Parent and current directory</h3><span class="kw-count">(7)</span></div>
+      <p class="kw-words"><span class="kw code">cd ..</span><span class="kw-sep">,</span> <span class="kw">Parent directory</span><span class="kw-sep">,</span> <span class="kw">Single dot</span><span class="kw-sep">,</span> <span class="kw">Current directory</span><span class="kw-sep">,</span> <span class="kw">Two dots</span><span class="kw-sep">,</span> <span class="kw">Move up one level</span><span class="kw-sep">,</span> <span class="kw">Directory that contains it</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">02.04</span><h3>Clearing the screen</h3><span class="kw-count">(6)</span></div>
+      <p class="kw-words"><span class="kw code">clear</span><span class="kw-sep">,</span> <span class="kw">Clear the terminal</span><span class="kw-sep">,</span> <span class="kw code">cls</span><span class="kw-sep">,</span> <span class="kw">Command Prompt</span><span class="kw-sep">,</span> <span class="kw">PowerShell</span><span class="kw-sep">,</span> <span class="kw">Bash uses clear</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">02.05</span><h3>Listing contents</h3><span class="kw-count">(16)</span></div>
+      <p class="kw-words"><span class="kw code">ls</span><span class="kw-sep">,</span> <span class="kw">List</span><span class="kw-sep">,</span> <span class="kw">Files and directories</span><span class="kw-sep">,</span> <span class="kw code">ls -a</span><span class="kw-sep">,</span> <span class="kw">All files</span><span class="kw-sep">,</span> <span class="kw">Hidden files</span><span class="kw-sep">,</span> <span class="kw code">ls -l</span><span class="kw-sep">,</span> <span class="kw">Long view</span><span class="kw-sep">,</span> <span class="kw">Detailed view</span><span class="kw-sep">,</span> <span class="kw">Date modified</span><span class="kw-sep">,</span> <span class="kw">Permissions</span><span class="kw-sep">,</span> <span class="kw">Owner of a file</span><span class="kw-sep">,</span> <span class="kw">Owner of a directory</span><span class="kw-sep">,</span> <span class="kw">ls on a directory</span><span class="kw-sep">,</span> <span class="kw">Flags</span><span class="kw-sep">,</span> <span class="kw">Hyphen option</span></p>
+    </div>
+  </div>
+
+  <div class="kw-sec">
+    <h2 class="kw-sec-label">Files and folders</h2>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.01</span><h3>Making directories</h3><span class="kw-count">(6)</span></div>
+      <p class="kw-words"><span class="kw code">mkdir</span><span class="kw-sep">,</span> <span class="kw">Make directory</span><span class="kw-sep">,</span> <span class="kw">Empty directory</span><span class="kw-sep">,</span> <span class="kw">Create a folder</span><span class="kw-sep">,</span> <span class="kw">cd into the new folder</span><span class="kw-sep">,</span> <span class="kw">Clear then pwd</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.02</span><h3>Making files</h3><span class="kw-count">(10)</span></div>
+      <p class="kw-words"><span class="kw code">touch</span><span class="kw-sep">,</span> <span class="kw">Create an empty file</span><span class="kw-sep">,</span> <span class="kw">Several ways to create a file</span><span class="kw-sep">,</span> <span class="kw">Editors</span><span class="kw-sep">,</span> <span class="kw code">vi</span><span class="kw-sep">,</span> <span class="kw code">vim</span><span class="kw-sep">,</span> <span class="kw code">nano</span><span class="kw-sep">,</span> <span class="kw">Edit a file</span><span class="kw-sep">,</span> <span class="kw">Quit the editor</span><span class="kw-sep">,</span> <span class="kw">File name</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.03</span><h3>Moving and renaming</h3><span class="kw-count">(11)</span></div>
+      <p class="kw-words"><span class="kw code">mv</span><span class="kw-sep">,</span> <span class="kw">Move</span><span class="kw-sep">,</span> <span class="kw">Move a file</span><span class="kw-sep">,</span> <span class="kw">Name of the file</span><span class="kw-sep">,</span> <span class="kw">Path to the file</span><span class="kw-sep">,</span> <span class="kw">Nested directory</span><span class="kw-sep">,</span> <span class="kw">Destination directory</span><span class="kw-sep">,</span> <span class="kw">Rename a file</span><span class="kw-sep">,</span> <span class="kw">New name</span><span class="kw-sep">,</span> <span class="kw">Move within the same directory</span><span class="kw-sep">,</span> <span class="kw">Move command renames</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.04</span><h3>Copying</h3><span class="kw-count">(13)</span></div>
+      <p class="kw-words"><span class="kw code">cp</span><span class="kw-sep">,</span> <span class="kw">Copy</span><span class="kw-sep">,</span> <span class="kw">Copy a file</span><span class="kw-sep">,</span> <span class="kw">Source</span><span class="kw-sep">,</span> <span class="kw">Destination</span><span class="kw-sep">,</span> <span class="kw">Copy under a new name</span><span class="kw-sep">,</span> <span class="kw">Copy a directory</span><span class="kw-sep">,</span> <span class="kw code">cp -r</span><span class="kw-sep">,</span> <span class="kw">Recursive flag</span><span class="kw-sep">,</span> <span class="kw">Directory not empty error</span><span class="kw-sep">,</span> <span class="kw">Add the r flag</span><span class="kw-sep">,</span> <span class="kw">Parent directory as destination</span><span class="kw-sep">,</span> <span class="kw">Existing directory gets the contents merged</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.05</span><h3>Deleting</h3><span class="kw-count">(8)</span></div>
+      <p class="kw-words"><span class="kw code">rm</span><span class="kw-sep">,</span> <span class="kw">Remove</span><span class="kw-sep">,</span> <span class="kw">Delete a file</span><span class="kw-sep">,</span> <span class="kw">Cannot remove a directory</span><span class="kw-sep">,</span> <span class="kw code">rm -r</span><span class="kw-sep">,</span> <span class="kw">Remove a directory</span><span class="kw-sep">,</span> <span class="kw">Recursive</span><span class="kw-sep">,</span> <span class="kw">File is gone after ls</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">03.06</span><h3>Admin rights</h3><span class="kw-count">(9)</span></div>
+      <p class="kw-words"><span class="kw code">sudo</span><span class="kw-sep">,</span> <span class="kw">Super user do</span><span class="kw-sep">,</span> <span class="kw">Administrator</span><span class="kw-sep">,</span> <span class="kw">Root user</span><span class="kw-sep">,</span> <span class="kw">Permission errors</span><span class="kw-sep">,</span> <span class="kw">Type before a command</span><span class="kw-sep">,</span> <span class="kw">Works on Mac and Linux</span><span class="kw-sep">,</span> <span class="kw">Does not work on Windows</span><span class="kw-sep">,</span> <span class="kw">Correct permission needed</span></p>
+    </div>
+  </div>
+
+  <div class="kw-sec">
+    <h2 class="kw-sec-label">Viewing and searching</h2>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">04.01</span><h3>Reading files</h3><span class="kw-count">(8)</span></div>
+      <p class="kw-words"><span class="kw code">cat</span><span class="kw-sep">,</span> <span class="kw">Concatenate</span><span class="kw-sep">,</span> <span class="kw">View the contents of a file</span><span class="kw-sep">,</span> <span class="kw">Append to a file</span><span class="kw-sep">,</span> <span class="kw">Join one file onto another</span><span class="kw-sep">,</span> <span class="kw">Advanced usage</span><span class="kw-sep">,</span> <span class="kw">Simple usage</span><span class="kw-sep">,</span> <span class="kw">Cat then file name</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">04.02</span><h3>Head and tail</h3><span class="kw-count">(11)</span></div>
+      <p class="kw-words"><span class="kw code">head</span><span class="kw-sep">,</span> <span class="kw code">tail</span><span class="kw-sep">,</span> <span class="kw code">head -n</span><span class="kw-sep">,</span> <span class="kw code">tail -n</span><span class="kw-sep">,</span> <span class="kw">First lines</span><span class="kw-sep">,</span> <span class="kw">Last lines</span><span class="kw-sep">,</span> <span class="kw">Default number of lines</span><span class="kw-sep">,</span> <span class="kw">Number of lines</span><span class="kw-sep">,</span> <span class="kw">Then the file name</span><span class="kw-sep">,</span> <span class="kw">Same as head from the end</span><span class="kw-sep">,</span> <span class="kw">Advanced usage</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">04.03</span><h3>Searching text</h3><span class="kw-count">(10)</span></div>
+      <p class="kw-words"><span class="kw code">grep</span><span class="kw-sep">,</span> <span class="kw">Search for text inside a file</span><span class="kw-sep">,</span> <span class="kw">Search string</span><span class="kw-sep">,</span> <span class="kw">Name of the file</span><span class="kw-sep">,</span> <span class="kw">Lines containing the string</span><span class="kw-sep">,</span> <span class="kw">Regular expressions</span><span class="kw-sep">,</span> <span class="kw">Patterns</span><span class="kw-sep">,</span> <span class="kw">Search in directories</span><span class="kw-sep">,</span> <span class="kw">Not only a single file</span><span class="kw-sep">,</span> <span class="kw">Look up more usage</span></p>
+    </div>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">04.04</span><h3>Searching for files</h3><span class="kw-count">(15)</span></div>
+      <p class="kw-words"><span class="kw code">find</span><span class="kw-sep">,</span> <span class="kw">Search for files</span><span class="kw-sep">,</span> <span class="kw">Search for directories</span><span class="kw-sep">,</span> <span class="kw">Location to search</span><span class="kw-sep">,</span> <span class="kw">Dot for the current directory</span><span class="kw-sep">,</span> <span class="kw">Directory name</span><span class="kw-sep">,</span> <span class="kw code">-name</span><span class="kw-sep">,</span> <span class="kw">Name pattern</span><span class="kw-sep">,</span> <span class="kw">Wildcard</span><span class="kw-sep">,</span> <span class="kw code">*.py</span><span class="kw-sep">,</span> <span class="kw">All Python files</span><span class="kw-sep">,</span> <span class="kw">Recursive search</span><span class="kw-sep">,</span> <span class="kw">Searches nested directories</span><span class="kw-sep">,</span> <span class="kw">Takes time on big folders</span><span class="kw-sep">,</span> <span class="kw">Matching results</span></p>
+    </div>
+  </div>
+
+  <div class="kw-sec">
+    <h2 class="kw-sec-label">Going further</h2>
+    <div class="kw-topic">
+      <div class="kw-head"><span class="kw-num">05.01</span><h3>Keep learning</h3><span class="kw-count">(8)</span></div>
+      <p class="kw-words"><span class="kw">Not a deep dive</span><span class="kw-sep">,</span> <span class="kw">Much more to each command</span><span class="kw-sep">,</span> <span class="kw">Look up advanced usage</span><span class="kw-sep">,</span> <span class="kw">Linux for programmers</span><span class="kw-sep">,</span> <span class="kw">Tutorial series</span><span class="kw-sep">,</span> <span class="kw">Real world examples</span><span class="kw-sep">,</span> <span class="kw">Practice questions</span><span class="kw-sep">,</span> <span class="kw">Test your knowledge</span></p>
+    </div>
+  </div>
+
+  <div class="kw-source">
+    <h2 class="kw-sec-label">Source</h2>
+    <p class="kw-words">Essential Terminal Commands - As Fast As Possible, Tech With Tim, YouTube. <a href="https://www.youtube.com/watch?v=-6_GJ0yrbrU" target="_blank" rel="noopener">https://www.youtube.com/watch?v=-6_GJ0yrbrU</a></p>
+  </div>
+</section>

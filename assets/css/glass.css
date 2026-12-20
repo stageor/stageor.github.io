@@ -356,3 +356,9 @@ details.kw-sec > summary:hover .kw-sub-label { color: var(--accent-2); }
 .outline > details.ol > .ol-kids > details.ol > summary .ol-text { font-size: var(--fs-4); font-weight: 600; }
 .outline .ol-leaf .ol-text, .outline details.ol details.ol details.ol > summary .ol-text { font-size: var(--fs-body); }
 @media (max-width: 760px) { .outline .ol-kids { padding-left: 0.9rem; } .outline summary { flex-wrap: wrap; } .outline .ol-open { margin-left: 1.4rem; } }
+
+/* outline: keywords shown together under a topic */
+.outline .ol-words { margin: 0.2rem 0 0.8rem; font-size: var(--fs-small); line-height: 2; color: var(--ink); overflow-wrap: anywhere; }
+.outline .ol-words .kw { white-space: normal; }
+.outline details.ol-topic > summary .ol-text { font-size: var(--fs-body); font-weight: 500; }
+.outline details.ol-topic > .ol-kids { border-left: 0; padding-left: 1.2rem; }

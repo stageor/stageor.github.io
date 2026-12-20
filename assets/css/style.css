@@ -643,3 +643,5 @@ a:focus-visible, button:focus-visible {
 .kw.code { color: var(--accent-2); background: var(--accent-2-soft); border-radius: 4px; padding: 0.05em 0.45em; }
 .kw-sep { color: var(--ink-soft); margin: 0 0.3em 0 0.1em; }
 @media (max-width: 640px) { .kw { white-space: normal; } }
+.kw-source { margin-top: 2.6rem; }
+.kw-source .kw-words { padding-top: 0.8rem; overflow-wrap: anywhere; }

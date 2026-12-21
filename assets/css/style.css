@@ -9,7 +9,7 @@
   --rule:     rgba(20, 23, 28, 0.1);
   --accent:       #1f3b57;
   --accent-soft:  #eaeff4;
-  --accent-2:     #8a6b3c;  /* muted brass — used sparingly, for the rant tag and small accents */
+  --accent-2:     #8a6b3c;  /* muted brass - used sparingly, for the rant tag and small accents */
   --accent-2-soft:#f3ede1;
   --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -83,7 +83,7 @@ p { margin: 0 0 1.2em; color: var(--ink-soft); font-weight: 400; }
 }
 
 /* ---------------------------------------------------------
-   Header — thin, sticky, glassy
+   Header - thin, sticky, glassy
 --------------------------------------------------------- */
 .site-header {
   position: sticky;
@@ -286,7 +286,7 @@ p { margin: 0 0 1.2em; color: var(--ink-soft); font-weight: 400; }
   .site-footer .links a:first-child { margin-left: 0; }
 }
 
-/* Listing-page hero (blog / thoughts) — left aligned, compact */
+/* Listing-page hero (blog / thoughts) - left aligned, compact */
 .hero.listing {
   text-align: left;
   padding: 3.5rem 0 1.5rem;
@@ -376,7 +376,7 @@ section.block { padding: 5.5rem 0; }
 }
 
 /* ---------------------------------------------------------
-   Blog / thoughts entries — card tiles, three per row
+   Blog / thoughts entries - card tiles, three per row
 --------------------------------------------------------- */
 .entry-grid {
   display: grid;

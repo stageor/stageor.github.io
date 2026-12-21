@@ -1,0 +1,44 @@
+---
+layout: default
+title: Private
+permalink: /private/
+sitemap: false
+noindex: true
+---
+<section class="block wrap">
+  <div id="pv-lock" style="max-width:420px">
+    <form id="pv-form" autocomplete="off">
+      <label for="pv-pass" style="display:block;margin-bottom:8px">Password</label>
+      <input id="pv-pass" type="password" autocomplete="current-password" required style="width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px">
+      <button type="submit" style="margin-top:12px;padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Open</button>
+      <p id="pv-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
+    </form>
+  </div>
+  <div id="pv-content" hidden></div>
+</section>
+{% raw %}
+<script>
+(function () {
+  var DATA = {"iter":310000,"salt":"SSVfUMUqiNSnGtZCirdFuQ==","iv":"IozywXdHA43IX4uk","ct":"NwaqxTJcIs7efolQRlo60BDZrWK21q2zQNfAPc2q3FxwlIG4NNxbegtlTuG5Qf21g0eZnMPgs74="};
+  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function unlock(pw) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (km) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(DATA.salt), iterations: DATA.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }).then(function (key) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(DATA.iv) }, key, b64(DATA.ct));
+    }).then(function (buf) { return new TextDecoder().decode(buf); });
+  }
+  var form = document.getElementById('pv-form'), msg = document.getElementById('pv-msg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = 'Opening...';
+    unlock(document.getElementById('pv-pass').value).then(function (html) {
+      document.getElementById('pv-content').innerHTML = html;
+      document.getElementById('pv-content').hidden = false;
+      document.getElementById('pv-lock').hidden = true;
+    }).catch(function () { msg.textContent = 'Wrong password.'; });
+  });
+})();
+</script>
+{% endraw %}

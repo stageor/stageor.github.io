@@ -6,39 +6,122 @@ sitemap: false
 noindex: true
 ---
 <section class="block wrap">
-  <div id="pv-lock" style="max-width:420px">
-    <form id="pv-form" autocomplete="off">
-      <label for="pv-pass" style="display:block;margin-bottom:8px">Password</label>
-      <input id="pv-pass" type="password" autocomplete="current-password" required style="width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px">
-      <button type="submit" style="margin-top:12px;padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Open</button>
-      <p id="pv-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
-    </form>
+  <p id="v-status">Loading...</p>
+  <div id="v-signin" hidden>
+    <button id="v-signin-btn" type="button" style="padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign in with Google</button>
+    <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
-  <div id="pv-content" hidden></div>
+  <div id="v-app" hidden>
+    <div id="v-view" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7"></div>
+    <textarea id="v-edit" rows="16" hidden style="width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px"></textarea>
+    <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+      <button id="v-edit-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Edit</button>
+      <button id="v-save-btn" type="button" hidden style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Save</button>
+      <button id="v-cancel-btn" type="button" hidden style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Cancel</button>
+      <button id="v-out-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign out</button>
+    </div>
+  </div>
 </section>
 {% raw %}
-<script>
-(function () {
-  var DATA = {"iter":310000,"salt":"SSVfUMUqiNSnGtZCirdFuQ==","iv":"IozywXdHA43IX4uk","ct":"NwaqxTJcIs7efolQRlo60BDZrWK21q2zQNfAPc2q3FxwlIG4NNxbegtlTuG5Qf21g0eZnMPgs74="};
-  function b64(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
-  function unlock(pw) {
-    var enc = new TextEncoder();
-    return crypto.subtle.importKey('raw', enc.encode(pw), 'PBKDF2', false, ['deriveKey']).then(function (km) {
-      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: b64(DATA.salt), iterations: DATA.iter, hash: 'SHA-256' }, km, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
-    }).then(function (key) {
-      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64(DATA.iv) }, key, b64(DATA.ct));
-    }).then(function (buf) { return new TextDecoder().decode(buf); });
+<script type="module">
+// Firebase web settings (these are public identifiers, not secrets).
+// Access is enforced by the Firestore rules, which allow only the owner email.
+const CONFIG = {
+  apiKey: "",
+  authDomain: "",
+  projectId: "",
+  appId: ""
+};
+const OWNER = "stanley.in.manit@gmail.com";
+
+const $ = function (id) { return document.getElementById(id); };
+const show = function (id, on) { $(id).hidden = !on; };
+
+if (!CONFIG.apiKey || !CONFIG.projectId) {
+  $("v-status").textContent = "Not set up yet.";
+} else {
+  const base = "https://www.gstatic.com/firebasejs/10.14.1/";
+  const [appMod, authMod, fsMod] = await Promise.all([
+    import(base + "firebase-app.js"),
+    import(base + "firebase-auth.js"),
+    import(base + "firebase-firestore.js")
+  ]);
+  const app = appMod.initializeApp(CONFIG);
+  const auth = authMod.getAuth(app);
+  const db = fsMod.getFirestore(app);
+  const ref = fsMod.doc(db, "private", "void");
+  let current = "";
+
+  function render(text) {
+    const box = $("v-view");
+    box.textContent = "";
+    const parts = text.split(/(https?:\/\/[^\s]+)/g);
+    for (let i = 0; i < parts.length; i++) {
+      if (i % 2 === 1) {
+        const a = document.createElement("a");
+        a.href = parts[i];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = parts[i];
+        box.appendChild(a);
+      } else {
+        box.appendChild(document.createTextNode(parts[i]));
+      }
+    }
   }
-  var form = document.getElementById('pv-form'), msg = document.getElementById('pv-msg');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    msg.textContent = 'Opening...';
-    unlock(document.getElementById('pv-pass').value).then(function (html) {
-      document.getElementById('pv-content').innerHTML = html;
-      document.getElementById('pv-content').hidden = false;
-      document.getElementById('pv-lock').hidden = true;
-    }).catch(function () { msg.textContent = 'Wrong password.'; });
+  function editing(on) {
+    show("v-edit", on); show("v-save-btn", on); show("v-cancel-btn", on);
+    show("v-edit-btn", !on); $("v-view").hidden = on;
+    if (on) $("v-edit").value = current;
+  }
+  async function load() {
+    try {
+      const snap = await fsMod.getDoc(ref);
+      current = snap.exists() ? (snap.data().text || "") : "";
+      render(current);
+      $("v-note").textContent = "";
+      show("v-status", false); show("v-signin", false); show("v-app", true);
+      editing(false);
+    } catch (e) {
+      $("v-status").textContent = "Could not load. Check the Firestore rules.";
+      show("v-status", true);
+    }
+  }
+
+  authMod.onAuthStateChanged(auth, function (user) {
+    if (!user) {
+      show("v-status", false); show("v-app", false); show("v-signin", true);
+      return;
+    }
+    if (!user.emailVerified || (user.email || "").toLowerCase() !== OWNER) {
+      authMod.signOut(auth);
+      $("v-msg").textContent = "This account cannot open this page.";
+      show("v-status", false); show("v-app", false); show("v-signin", true);
+      return;
+    }
+    load();
   });
-})();
+
+  $("v-signin-btn").addEventListener("click", function () {
+    $("v-msg").textContent = "";
+    authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider()).catch(function () {
+      $("v-msg").textContent = "Sign in did not finish.";
+    });
+  });
+  $("v-out-btn").addEventListener("click", function () { authMod.signOut(auth); });
+  $("v-edit-btn").addEventListener("click", function () { editing(true); });
+  $("v-cancel-btn").addEventListener("click", function () { editing(false); });
+  $("v-save-btn").addEventListener("click", async function () {
+    const text = $("v-edit").value;
+    try {
+      await fsMod.setDoc(ref, { text: text, updated: fsMod.serverTimestamp() });
+      current = text; render(current); editing(false);
+      $("v-note").textContent = "Saved.";
+    } catch (e) {
+      $("v-note").textContent = "Could not save.";
+    }
+  });
+}
 </script>
 {% endraw %}

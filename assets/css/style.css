@@ -11,6 +11,8 @@
   --accent-soft:  #eaeff4;
   --accent-2:     #8a6b3c;  /* muted brass — used sparingly, for the rant tag and small accents */
   --accent-2-soft:#f3ede1;
+  --font-sans: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --max: 42rem;
   --max-wide: 76rem;
   --radius: 20px;
@@ -46,7 +48,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
@@ -54,7 +56,7 @@ body {
 }
 
 h1, h2, h3 {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-optical-sizing: auto;
   line-height: 1.1;
@@ -68,7 +70,7 @@ a.underline { text-decoration: underline; text-underline-offset: 3px; text-decor
 a.underline:hover { color: var(--ink); }
 
 code, .mono {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-mono);
   font-size: 0.88em;
 }
 
@@ -106,7 +108,7 @@ p { margin: 0 0 1.2em; color: var(--ink-soft); font-weight: 400; }
   padding-bottom: 0.95rem;
 }
 .site-header .brand {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-weight: 500;
   font-size: 1.5rem;
   line-height: 1;
@@ -605,7 +607,7 @@ a:focus-visible, button:focus-visible {
 }
 .ambassador figcaption p { font-size: 1.02rem; }
 .ambassador .ambassador-title {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.2;

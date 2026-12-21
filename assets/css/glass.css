@@ -110,7 +110,7 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 
 /* brand: sturdier than the hairline serif on a dark glass background */
 .site-header .brand {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 1.1rem;
   letter-spacing: 0.16em;
@@ -130,7 +130,7 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 /* skills grouped under short labels */
 .ts-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2.4rem; }
 .ts-group h3 {
-  font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -224,7 +224,7 @@ a:focus-visible, button:focus-visible { outline-color: var(--accent); }
 }
 .folder-bar:hover { border-color: rgba(255, 255, 255, 0.4); background: var(--glass-strong); transform: translateY(-2px); }
 .folder-icon { flex: none; color: var(--ink-soft); }
-.folder-name { font-family: "JetBrains Mono", "IBM Plex Sans Devanagari", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.25rem; font-weight: 600; }
+.folder-name { font-family: var(--font-sans); font-size: 1.25rem; font-weight: 600; }
 .folder-count { margin-left: auto; font-size: 0.9rem; color: var(--ink-soft); }
 .folder-arrow { color: var(--ink-soft); }
 .folder-back { margin: 0 0 1rem; font-size: 0.95rem; }
@@ -372,3 +372,49 @@ details.kw-sec > summary:hover .kw-sub-label { color: var(--accent-2); }
   box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 0.9rem; line-height: 1.55; pointer-events: none;
 }
 #kw-tip[hidden] { display: none; }
+
+/* ---------------------------------------------------------
+   Readable sans-serif text and phone layout
+--------------------------------------------------------- */
+body { letter-spacing: 0; word-spacing: 0; }
+h1, h2, h3, h4 { letter-spacing: -0.01em; }
+p, li, .outline { line-height: 1.7; }
+.kw-code, pre, code, .mono { font-family: var(--font-mono); }
+
+@media (max-width: 760px) {
+  html { font-size: 16px; }
+  :root {
+    --fs-1: clamp(1.9rem, 8vw, 2.4rem);
+    --fs-2: clamp(1.45rem, 6vw, 1.8rem);
+    --fs-3: 1.2rem;
+    --fs-4: 1.08rem;
+    --fs-body: 1rem;
+    --fs-small: 0.92rem;
+  }
+  p, .prose p, .post-body p, .page-body p, .entry-card p { font-size: 1rem; line-height: 1.7; }
+
+  /* header: brand on one line, nav links spread evenly */
+  .site-header .brand { font-size: 1.05rem; letter-spacing: 0.1em; }
+  .site-header nav { gap: 1.5rem; }
+  .site-header nav a { font-size: 0.95rem; }
+
+  /* Study Notes outline: number, dot and title stay on one row */
+  .outline summary { flex-wrap: nowrap; align-items: flex-start; gap: 0.5rem; padding: 0.5rem 0; }
+  .outline .ol-leaf { align-items: flex-start; gap: 0.5rem; }
+  .outline .ol-dot { margin-top: 0.55em; align-self: flex-start; top: 0; }
+  .outline .ol-num { margin-top: 0.15em; font-size: 0.82em; }
+  .outline .ol-text { flex: 1 1 auto; min-width: 0; line-height: 1.35; overflow-wrap: break-word; word-break: normal; hyphens: auto; }
+  .outline > details.ol > summary .ol-text { font-size: 1.18rem; }
+  .outline > details.ol > .ol-kids > details.ol > summary .ol-text { font-size: 1.06rem; }
+  .outline .ol-open { margin-left: 0.4rem; padding: 0.05rem 0.55rem; font-size: 0.82rem; }
+  .outline .ol-kids { padding-left: 0.8rem; margin-left: 4px; }
+  .outline details.ol-topic > .ol-kids { padding-left: 0.6rem; }
+  .outline .ol-words { font-size: 0.92rem; line-height: 1.9; }
+  #kw-tip { font-size: 0.92rem; max-width: calc(100vw - 2rem); }
+
+  .hero.listing h1, .post-head h1, .page-body h1 { overflow-wrap: break-word; word-break: normal; }
+  .entry-card h3 { font-size: 1.1rem; }
+  .kw-head h3 { font-size: 1.05rem; }
+  .kw-sec-label { font-size: 1.3rem; letter-spacing: 0.01em; }
+  .kw-sub-label { font-size: 1.15rem; }
+}

@@ -668,4 +668,4 @@ details.kw-topic { padding: 0.8rem 0; }
 details.kw-topic .kw-words { padding-top: 0.5rem; }
 details.kw-sec > summary + details.kw-topic { margin-top: 0.2rem; }
 
-.kw-sec-label .kw-sec-num { color: #d4af37; margin-right: 0.35em; font-weight: 700; }
+.kw-sec-label .kw-sec-num { color: var(--gold, #d4af37); margin-right: 0.35em; font-weight: 700; }

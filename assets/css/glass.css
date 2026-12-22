@@ -418,3 +418,9 @@ p, li, .outline { line-height: 1.7; }
   .kw-sec-label { font-size: 1.3rem; letter-spacing: 0.01em; }
   .kw-sub-label { font-size: 1.15rem; }
 }
+
+/* Notes outline: expand / collapse all button */
+.ol-bar { position: sticky; z-index: 5; height: 0; display: flex; justify-content: flex-end; align-items: flex-start; pointer-events: none; }
+.ol-toggle { pointer-events: auto; font: inherit; font-size: 0.88rem; font-weight: 500; line-height: 1.4; color: var(--ink); background: rgba(40, 40, 44, 0.88); border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 1.2rem; cursor: pointer; }
+.ol-toggle:hover { border-color: #d4af37; color: #d4af37; }
+@media (max-width: 760px) { .ol-bar { height: auto; margin-bottom: 0.8rem; } }

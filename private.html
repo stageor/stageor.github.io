@@ -5,6 +5,12 @@ permalink: /private/
 sitemap: false
 noindex: true
 ---
+<style>
+/* Void page text size: change the 10px below to make everything bigger or smaller */
+#v-app { --vs: 10px; }
+#v-app, #v-app * { font-size: var(--vs) !important; line-height: 1.45; }
+#v-app .ol-text, #v-app .ol-num { font-weight: 500; }
+</style>
 <section class="block wrap">
   <p id="v-status">Loading...</p>
   <div id="v-signin" hidden>
@@ -12,14 +18,16 @@ noindex: true
     <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
   <div id="v-app" hidden>
+    <div id="v-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"></div>
     <div id="v-sections"></div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button id="v-add-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add section</button>
-      <button id="v-struct-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
-      <button id="v-addtable-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add table</button>
-      <button id="v-addlist-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add list</button>
-      <button id="v-out-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign out</button>
+      <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add section</button>
+      <button id="v-struct-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
+      <button id="v-addtable-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add table</button>
+      <button id="v-addlist-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add list</button>
+      <button id="v-tidy-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Tidy up</button>
+      <button id="v-out-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign out</button>
     </div>
   </div>
 </section>
@@ -38,7 +46,7 @@ const FIRST_TITLE = "Companies in Ireland with sponsorship";
 
 const $ = function (id) { return document.getElementById(id); };
 const show = function (id, on) { $(id).hidden = !on; };
-const BTN = "padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer";
+const BTN = "padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer";
 
 if (!CONFIG.apiKey || !CONFIG.projectId) {
   $("v-status").textContent = "Not set up yet.";
@@ -138,11 +146,113 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     await fsMod.setDoc(indexRef, { list: sections, updated: fsMod.serverTimestamp() });
   }
 
+
+  // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
+  const GROUPS = ["Today", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
+  const GROUP_RULES = [
+    ["Today", /^Today/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
+    ["Study", /^Master|^Countries$|^Scholarships$|^Exams/], ["Research", /^Papers|^Portfolio/],
+    ["Notes", /^Inbox/], ["Cleanup", /^Empty box/]
+  ];
+  function defaultGroup(sec) {
+    for (let i = 0; i < GROUP_RULES.length; i++) if (GROUP_RULES[i][1].test(sec.title || "")) return GROUP_RULES[i][0];
+    return "Other";
+  }
+  let wraps = {};
+  let activeGroup = "";
+  try { activeGroup = localStorage.getItem("void-tab") || ""; } catch (e) { activeGroup = ""; }
+  function newGroup() { return GROUPS.indexOf(activeGroup) !== -1 && activeGroup !== "Cleanup" ? activeGroup : "Other"; }
+  function applyGroup() {
+    sections.forEach(function (sec) {
+      const w = wraps[sec.id];
+      if (w) w.style.display = sec.group === activeGroup ? "" : "none";
+    });
+  }
+  function renderTabs() {
+    const box = $("v-tabs");
+    box.textContent = "";
+    const present = GROUPS.filter(function (g) { return sections.some(function (sec) { return sec.group === g; }); });
+    if (present.indexOf(activeGroup) === -1) activeGroup = present[0] || "";
+    present.forEach(function (g) {
+      const n = sections.filter(function (sec) { return sec.group === g; }).length;
+      const b = button(g + " " + n);
+      if (g === activeGroup) b.style.background = "rgba(255,255,255,0.18)";
+      b.addEventListener("click", function () {
+        activeGroup = g;
+        try { localStorage.setItem("void-tab", g); } catch (e) { /* ignore */ }
+        renderTabs(); applyGroup();
+      });
+      box.appendChild(b);
+    });
+  }
+  function register(sec, wrap) {
+    wraps[sec.id] = wrap;
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;gap:6px;justify-content:flex-end;align-items:center;margin-bottom:4px;opacity:0.75";
+    const sel = selectBox(GROUPS, sec.group, "");
+    const up = button("\u2191"), down = button("\u2193");
+    sel.addEventListener("change", async function () {
+      sec.group = sel.value;
+      try { await saveIndex(); } catch (e) { $("v-note").textContent = "Could not move."; }
+      renderTabs(); applyGroup();
+    });
+    function move(dir) {
+      const idx = sections.indexOf(sec);
+      let j = idx + dir;
+      while (j >= 0 && j < sections.length && sections[j].group !== sec.group) j += dir;
+      if (j < 0 || j >= sections.length) return;
+      sections.splice(idx, 1);
+      sections.splice(j, 0, sec);
+      sections.forEach(function (x) { if (wraps[x.id]) $("v-sections").appendChild(wraps[x.id]); });
+      saveIndex().catch(function () { $("v-note").textContent = "Could not save the order."; });
+    }
+    up.addEventListener("click", function () { move(-1); });
+    down.addEventListener("click", function () { move(1); });
+    [sel, up, down].forEach(function (el) { row.appendChild(el); });
+    wrap.insertBefore(row, wrap.firstChild);
+  }
+
+  // Tidy up: names the unnamed boxes from what is inside them, then puts everything into its tab
+  async function tidy() {
+    for (let k = 0; k < sections.length; k++) {
+      const sec = sections[k];
+      try {
+        if (sec.type === "table" && sec.title === "New table") {
+          const m = await fsMod.getDoc(fsMod.doc(db, "private", "t_" + sec.id));
+          const cols = m.exists() ? (m.data().columns || []) : [];
+          if (cols.indexOf("Company") !== -1) sec.title = "Permits issued to companies 2025";
+          else if (cols.indexOf("Country") !== -1) sec.title = "Master's programs";
+        } else if (sec.type === "list" && sec.title === "New list") {
+          const l = await fsMod.getDoc(fsMod.doc(db, "private", "l_" + sec.id));
+          const items = l.exists() && l.data().items ? l.data().items : [];
+          const first = items.length ? items[0].title : "";
+          if (/^Finland - /.test(first)) sec.title = "Countries";
+          else if (/Scholarship/.test(first)) sec.title = "Scholarships";
+          else if (/^Exams you need/.test(first)) sec.title = "Exams, languages and ranking";
+          else if (/Massachusetts/.test(first)) sec.title = "QS faculty (rank 1 and 2)";
+        } else if (!sec.type) {
+          const d = await fsMod.getDoc(dataRef(sec.id));
+          const tx = d.exists() ? (d.data().text || "") : "";
+          if (/QS World University/.test(tx)) sec.title = "QS top 400 (old text copy)";
+          else if (!tx.trim() && sec.title === "New section") sec.title = "Empty box (safe to delete)";
+        }
+      } catch (e) { /* leave this one as it is */ }
+      const g = defaultGroup(sec);
+      if (g !== "Other") sec.group = g; else if (!sec.group) sec.group = "Other";
+    }
+    sections = sections.map(function (sec, i) { return { sec: sec, i: i }; }).sort(function (a, b) {
+      return (GROUPS.indexOf(a.sec.group) - GROUPS.indexOf(b.sec.group)) || (a.i - b.i);
+    }).map(function (x) { return x.sec; });
+    await saveIndex();
+    await load();
+  }
+
   // one box per section: own title, own text, own Edit and Save
   function makeSection(sec, startEditing) {
     let current = "";
     const wrap = document.createElement("div");
-    wrap.style.cssText = "margin-bottom:48px";
+    wrap.style.cssText = "margin-bottom:22px";
 
     const bar = document.createElement("div");
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
@@ -152,7 +262,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const titleInput = document.createElement("input");
     titleInput.type = "text";
     titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const editBtn = button("Edit");
     const saveBtn = button("Save", true);
     const cancelBtn = button("Cancel", true);
@@ -165,7 +275,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const area = document.createElement("textarea");
     area.rows = 16;
     area.hidden = true;
-    area.style.cssText = "width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const note = document.createElement("p");
     note.setAttribute("role", "status");
     note.style.cssText = "margin-top:8px;min-height:1.5em";
@@ -257,7 +367,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   function selectBox(options, value, allLabel) {
     const sel = document.createElement("select");
-    sel.style.cssText = "padding:8px 12px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    sel.style.cssText = "padding:4px 8px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     if (allLabel) { const o = document.createElement("option"); o.value = ""; o.textContent = allLabel; sel.appendChild(o); }
     options.forEach(function (t) { const o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); });
     sel.value = value || "";
@@ -272,7 +382,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     let items = [];
 
     const wrap = document.createElement("div");
-    wrap.style.cssText = "margin-bottom:48px";
+    wrap.style.cssText = "margin-bottom:22px";
     const bar = document.createElement("div");
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
@@ -281,7 +391,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const titleInput = document.createElement("input");
     titleInput.type = "text";
     titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const renameBtn = button("Rename");
     const renameSave = button("Save name", true);
     const addBtn = button("Add item");
@@ -294,7 +404,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const filter = document.createElement("input");
     filter.type = "search";
     filter.placeholder = "Filter by name";
-    filter.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    filter.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const statusFilter = selectBox(statuses, "", "All statuses");
     const sortSel = selectBox(["Due date", "Status"], "", "Manual order");
     tools.appendChild(filter);
@@ -306,7 +416,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const importArea = document.createElement("textarea");
     importArea.rows = 10;
     importArea.placeholder = "Paste here. Each line with no indent becomes one item. Lines indented under it become that item's text.";
-    importArea.style.cssText = "width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    importArea.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const importRow = document.createElement("div");
     importRow.style.cssText = "display:flex;gap:10px;margin-top:8px";
     const importGo = button("Create items");
@@ -362,11 +472,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       ibar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0";
       const iTitle = document.createElement("input");
       iTitle.type = "text"; iTitle.hidden = true;
-      iTitle.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+      iTitle.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
       const stSel = selectBox(statuses, item.status, "");
       const dueIn = document.createElement("input");
       dueIn.type = "date"; dueIn.value = item.due || "";
-      dueIn.style.cssText = "padding:7px 10px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px;color-scheme:dark";
+      dueIn.style.cssText = "padding:3px 8px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px;color-scheme:dark";
       const eBtn = button("Edit"), sBtn = button("Save", true), cBtn = button("Cancel", true), dBtn = button("Delete");
       ibar.appendChild(iTitle);
       if (statuses.length) ibar.appendChild(stSel);
@@ -376,7 +486,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       view.className = "outline";
       const area = document.createElement("textarea");
       area.rows = 12; area.hidden = true;
-      area.style.cssText = "width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+      area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
       const inote = document.createElement("p");
       inote.setAttribute("role", "status");
       inote.style.cssText = "min-height:1.5em";
@@ -569,27 +679,22 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return out;
   }
 
+  const LINK_COLS = ["Careers", "Website", "Link"];
+  const LINK_WORDS = { Careers: "Careers page", Website: "Website", Link: "Link" };
+
   function makeTableSection(sec) {
     const metaRef = fsMod.doc(db, "private", "t_" + sec.id);
     const chunkRef = function (k) { return fsMod.doc(db, "private", "tc_" + sec.id + "_" + k); };
     let columns = [];
     let rows = [];
     let chunkCount = 0;
-    let sortCol = -1, sortDir = -1, page = 0;
     let textCols = 2;
-    // a Careers column sits right after Industry; a direct link in the file is used, otherwise a search link
-    function ensureCareers() {
-      if (columns.indexOf("Careers") === -1 && columns.length > 2) {
-        columns.splice(2, 0, "Careers");
-        rows.forEach(function (r) { r.splice(2, 0, ""); });
-      }
-      let first = -1;
-      columns.forEach(function (c, i) { if (first === -1 && MONTHS.indexOf(c) !== -1) first = i; });
-      textCols = first === -1 ? 3 : first;
-    }
+    let savedTextCols = null;
+    let sortCol = -1, sortDir = -1, page = 0;
+    let filterCols = [];
 
     const wrap = document.createElement("div");
-    wrap.style.cssText = "margin-bottom:48px";
+    wrap.style.cssText = "margin-bottom:22px";
     const bar = document.createElement("div");
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
@@ -597,7 +702,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     title.style.cssText = "flex:1 1 200px;font-size:1.05em";
     const titleInput = document.createElement("input");
     titleInput.type = "text"; titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const renameBtn = button("Rename");
     const renameSave = button("Save name", true);
     const importBtn = button("Import CSV file");
@@ -608,18 +713,15 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
     const tools = document.createElement("div");
     tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
-    const FIELD = "padding:8px 12px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const FIELD = "padding:4px 8px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
     const search = document.createElement("input");
-    search.type = "search"; search.placeholder = "Search company";
+    search.type = "search"; search.placeholder = "Search";
     search.style.cssText = FIELD + ";flex:1 1 200px;background:transparent";
-    const industrySel = document.createElement("select");
-    industrySel.style.cssText = FIELD;
     const monthSel = document.createElement("select");
     monthSel.style.cssText = FIELD;
     const minIn = document.createElement("input");
-    minIn.type = "number"; minIn.min = "0"; minIn.placeholder = "Min permits";
+    minIn.type = "number"; minIn.min = "0"; minIn.placeholder = "Min";
     minIn.style.cssText = FIELD + ";width:130px;background:transparent";
-    [search, industrySel, monthSel, minIn].forEach(function (el) { tools.appendChild(el); });
 
     const summary = document.createElement("p");
     summary.setAttribute("role", "status");
@@ -634,59 +736,123 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     [prevBtn, pageInfo, nextBtn].forEach(function (el) { pager.appendChild(el); });
     [bar, tools, summary, scroller, pager].forEach(function (el) { wrap.appendChild(el); });
 
-    function monthIndex() {
-      return monthSel.value === "" ? -1 : columns.indexOf(monthSel.value);
+    function isLink(i) { return LINK_COLS.indexOf(columns[i]) !== -1; }
+    function hasMonths() { return columns.some(function (c) { return MONTHS.indexOf(c) !== -1; }); }
+    function monthIndex() { return monthSel.value === "" ? -1 : columns.indexOf(monthSel.value); }
+    function valueColumn() {
+      const mi = monthIndex();
+      if (mi >= 0) return mi;
+      return textCols < columns.length ? columns.length - 1 : -1;
     }
+
+    // numbers are the columns at the right end that hold only whole numbers
+    function detectTextCols(header, table) {
+      let n = header.length;
+      while (n > 2) {
+        let numeric = true, any = false;
+        for (let r = 1; r < table.length; r++) {
+          const v = (table[r][n - 1] || "").trim();
+          if (v === "") continue;
+          any = true;
+          if (!/^-?\d+$/.test(v)) { numeric = false; break; }
+        }
+        if (numeric && any) n--; else break;
+      }
+      return n;
+    }
+    // a month table gets a Careers column after Industry: a direct link if the file has one, otherwise a search link
+    function ensureCareers() {
+      if (hasMonths() && !columns.some(function (c, i) { return isLink(i); }) && columns.length > 2) {
+        columns.splice(2, 0, "Careers");
+        rows.forEach(function (r) { r.splice(2, 0, ""); });
+        textCols++;
+      }
+    }
+
     function fillSelects() {
-      const prevInd = industrySel.value, prevMon = monthSel.value;
-      const counts = {};
-      rows.forEach(function (r) { counts[r[1]] = (counts[r[1]] || 0) + 1; });
-      industrySel.textContent = "";
-      const all = document.createElement("option");
-      all.value = ""; all.textContent = "All industries (" + rows.length + ")";
-      industrySel.appendChild(all);
-      Object.keys(counts).sort().forEach(function (k) {
-        const o = document.createElement("option");
-        o.value = k; o.textContent = k + " (" + counts[k] + ")";
-        industrySel.appendChild(o);
-      });
-      industrySel.value = counts[prevInd] ? prevInd : "";
+      const old = {};
+      filterCols.forEach(function (f) { old[f.col] = f.sel.value; });
+      const oldMonth = monthSel.value;
+      tools.textContent = "";
+      tools.appendChild(search);
+      filterCols = [];
+      for (let i = 1; i < textCols; i++) {
+        if (isLink(i)) continue;
+        const counts = {};
+        rows.forEach(function (r) { counts[r[i]] = (counts[r[i]] || 0) + 1; });
+        const keys = Object.keys(counts);
+        if (keys.length < 2 || keys.length > 80) continue;
+        const sel = document.createElement("select");
+        sel.style.cssText = FIELD;
+        const all = document.createElement("option");
+        all.value = "\u0001"; all.textContent = columns[i] + ": all (" + keys.length + ")";
+        sel.appendChild(all);
+        keys.sort().forEach(function (k) {
+          const o = document.createElement("option");
+          o.value = k; o.textContent = (k === "" ? "(blank)" : k) + " (" + counts[k] + ")";
+          sel.appendChild(o);
+        });
+        sel.value = old[i] !== undefined && counts[old[i]] ? old[i] : "\u0001";
+        sel.addEventListener("change", function () { page = 0; sortCol = -1; draw(); });
+        filterCols.push({ col: i, sel: sel });
+        tools.appendChild(sel);
+      }
       monthSel.textContent = "";
-      const am = document.createElement("option");
-      am.value = ""; am.textContent = "All months";
-      monthSel.appendChild(am);
-      MONTHS.forEach(function (m) {
-        if (columns.indexOf(m) === -1) return;
-        const o = document.createElement("option");
-        o.value = m; o.textContent = m;
-        monthSel.appendChild(o);
-      });
-      monthSel.value = prevMon && columns.indexOf(prevMon) !== -1 ? prevMon : "";
+      if (hasMonths()) {
+        const am = document.createElement("option");
+        am.value = ""; am.textContent = "All months";
+        monthSel.appendChild(am);
+        MONTHS.forEach(function (m) {
+          if (columns.indexOf(m) === -1) return;
+          const o = document.createElement("option");
+          o.value = m; o.textContent = m;
+          monthSel.appendChild(o);
+        });
+        monthSel.value = oldMonth && columns.indexOf(oldMonth) !== -1 ? oldMonth : "";
+        tools.appendChild(monthSel);
+      }
+      const vc = textCols < columns.length ? columns.length - 1 : -1;
+      minIn.placeholder = hasMonths() ? "Min permits" : (vc >= 0 ? "Min " + columns[vc] : "Min");
+      if (vc >= 0) tools.appendChild(minIn);
     }
 
     function draw() {
       const q = search.value.trim().toLowerCase();
-      const ind = industrySel.value;
       const mi = monthIndex();
+      const vc = valueColumn();
       const min = parseInt(minIn.value, 10) || 0;
-      const valueCol = mi >= 0 ? mi : columns.length - 1;
       let view = rows.filter(function (r) {
-        if (q && r[0].toLowerCase().indexOf(q) === -1) return false;
-        if (ind && r[1] !== ind) return false;
+        if (q) {
+          let hit = false;
+          for (let i = 0; i < textCols; i++) {
+            if (!isLink(i) && String(r[i]).toLowerCase().indexOf(q) !== -1) { hit = true; break; }
+          }
+          if (!hit) return false;
+        }
+        for (let f = 0; f < filterCols.length; f++) {
+          const v = filterCols[f].sel.value;
+          if (v !== "\u0001" && r[filterCols[f].col] !== v) return false;
+        }
         if (mi >= 0 && !(r[mi] > 0)) return false;
-        if (min && !(r[valueCol] >= min)) return false;
+        if (min && vc >= 0 && !(r[vc] >= min)) return false;
         return true;
       });
-      const sc = sortCol >= 0 ? sortCol : valueCol;
+      const sc = sortCol >= 0 ? sortCol : vc;
       const dir = sortCol >= 0 ? sortDir : -1;
-      view = view.slice().sort(function (a, b) {
-        const x = a[sc], y = b[sc];
-        if (x === y) return 0;
-        return (x < y ? -1 : 1) * dir;
-      });
-      let total = 0;
-      view.forEach(function (r) { total += r[valueCol] || 0; });
-      summary.textContent = view.length + " companies, " + total + " permits" + (mi >= 0 ? " in " + monthSel.value : " in the year");
+      if (sc >= 0) {
+        view = view.slice().sort(function (a, b) {
+          const x = a[sc], y = b[sc];
+          if (x === y) return 0;
+          return (x < y ? -1 : 1) * dir;
+        });
+      }
+      if (hasMonths()) {
+        let total = 0;
+        view.forEach(function (r) { total += r[vc] || 0; });
+        summary.textContent = view.length + " companies, " + total + " permits" + (mi >= 0 ? " in " + monthSel.value : " in the year");
+      } else {
+        summary.textContent = view.length + " rows";
+      }
       const pages = Math.max(1, Math.ceil(view.length / PAGE_SIZE));
       if (page >= pages) page = pages - 1;
       const slice = view.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
@@ -700,7 +866,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const hr = document.createElement("tr");
       columns.forEach(function (c, i) {
         const th = document.createElement("th");
-        th.textContent = c + (sortCol === i ? (sortDir > 0 ? " ▲" : " ▼") : "");
+        th.textContent = c + (sortCol === i ? (sortDir > 0 ? " \u25B2" : " \u25BC") : "");
         th.style.cssText = "text-align:" + (i < textCols ? "left" : "right") + ";padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.3);cursor:pointer;white-space:nowrap" + (i === mi ? ";background:rgba(255,255,255,0.12)" : "");
         th.addEventListener("click", function () {
           if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = i < textCols ? 1 : -1; }
@@ -714,16 +880,18 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         const tr = document.createElement("tr");
         r.forEach(function (v, i) {
           const td = document.createElement("td");
-          if (columns[i] === "Careers") {
-            const a = document.createElement("a");
+          td.style.cssText = "padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.08);text-align:" + (i < textCols ? "left" : "right") + (i < textCols && !isLink(i) && columns[i] !== "Mark" ? ";min-width:" + (i === 0 ? "220" : i === 1 ? "180" : "160") + "px" : ";white-space:nowrap") + (i === mi ? ";background:rgba(255,255,255,0.08)" : "");
+          if (isLink(i)) {
             const direct = /^https?:\/\//.test(String(v));
-            a.href = direct ? String(v) : "https://www.google.com/search?q=" + encodeURIComponent(r[0] + " careers Ireland");
-            a.target = "_blank"; a.rel = "noopener noreferrer";
-            a.textContent = direct ? "Careers page" : "Find careers";
-            a.style.cssText = "color:inherit;text-decoration:underline";
-            td.appendChild(a);
+            if (direct || columns[i] === "Careers") {
+              const a = document.createElement("a");
+              a.href = direct ? String(v) : "https://www.google.com/search?q=" + encodeURIComponent(r[0] + " careers Ireland");
+              a.target = "_blank"; a.rel = "noopener noreferrer";
+              a.textContent = direct ? LINK_WORDS[columns[i]] : "Find careers";
+              a.style.cssText = "color:inherit;text-decoration:underline";
+              td.appendChild(a);
+            }
           } else td.textContent = i >= textCols && !v ? "" : String(v);
-          td.style.cssText = "padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.08);text-align:" + (i < textCols ? "left" : "right") + (i === 0 ? ";min-width:220px" : i === 1 ? ";min-width:180px" : ";white-space:nowrap") + (i === mi ? ";background:rgba(255,255,255,0.08)" : "");
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
@@ -732,7 +900,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       scroller.appendChild(table);
     }
     [search, minIn].forEach(function (el) { el.addEventListener("input", function () { page = 0; draw(); }); });
-    [industrySel, monthSel].forEach(function (el) { el.addEventListener("change", function () { page = 0; sortCol = -1; draw(); }); });
+    monthSel.addEventListener("change", function () { page = 0; sortCol = -1; draw(); });
     prevBtn.addEventListener("click", function () { page--; draw(); scroller.scrollIntoView(); });
     nextBtn.addEventListener("click", function () { page++; draw(); scroller.scrollIntoView(); });
 
@@ -741,11 +909,18 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (!meta.exists()) { draw(); return; }
       columns = meta.data().columns || [];
       chunkCount = meta.data().chunks || 0;
+      savedTextCols = meta.data().textCols;
       const snaps = [];
       for (let k = 0; k < chunkCount; k++) snaps.push(fsMod.getDoc(chunkRef(k)));
       const got = await Promise.all(snaps);
       rows = [];
       got.forEach(function (sn) { if (sn.exists()) rows = rows.concat(JSON.parse(sn.data().data)); });
+      if (typeof savedTextCols === "number") textCols = savedTextCols;
+      else {
+        let first = -1;
+        columns.forEach(function (c, i) { if (first === -1 && MONTHS.indexOf(c) !== -1) first = i; });
+        textCols = first === -1 ? 2 : first;
+      }
       ensureCareers();
       fillSelects();
       draw();
@@ -761,13 +936,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         const table = parseCsv((await file.text()).replace(/^\uFEFF/, ""));
         if (table.length < 2 || table[0].length < 3) { summary.textContent = "This file does not look right. Nothing was changed."; return; }
         const header = table[0].map(function (h) { return h.trim(); });
-        let firstMonth = -1;
-        header.forEach(function (h, i) { if (firstMonth === -1 && MONTHS.indexOf(h) !== -1) firstMonth = i; });
-        const importText = firstMonth === -1 ? 2 : firstMonth;
+        const tc = detectTextCols(header, table);
         const data = table.slice(1).map(function (r) {
           return header.map(function (h, i) {
             const v = (r[i] || "").trim();
-            if (i < importText) return v;
+            if (i < tc) return v;
             const n = parseInt(v, 10);
             return isNaN(n) ? 0 : n;
           });
@@ -778,9 +951,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         for (let k = 0; k < newCount; k++) {
           await fsMod.setDoc(chunkRef(k), { data: JSON.stringify(data.slice(k * size, k * size + size)), updated: fsMod.serverTimestamp() });
         }
-        await fsMod.setDoc(metaRef, { columns: header, chunks: newCount, count: data.length, updated: fsMod.serverTimestamp() });
+        await fsMod.setDoc(metaRef, { columns: header, textCols: tc, chunks: newCount, count: data.length, updated: fsMod.serverTimestamp() });
         for (let k = newCount; k < chunkCount; k++) await fsMod.deleteDoc(chunkRef(k));
-        columns = header.slice(); rows = data; chunkCount = newCount;
+        columns = header.slice(); rows = data; chunkCount = newCount; textCols = tc;
         ensureCareers();
         sortCol = -1; page = 0;
         fillSelects(); draw();
@@ -901,7 +1074,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (sections.some(function (s) { return s.id === p.key; })) continue;
       if (p.type === "text") {
         await fsMod.setDoc(fsMod.doc(db, "private", "s_" + p.key), { text: p.text, updated: fsMod.serverTimestamp() });
-        sections.push({ id: p.key, title: p.title });
+        sections.push({ id: p.key, title: p.title, group: defaultGroup(p) });
       } else {
         const batch = fsMod.writeBatch(db);
         const list = p.items.map(function (it) {
@@ -911,7 +1084,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         });
         batch.set(fsMod.doc(db, "private", "l_" + p.key), { items: list, updated: fsMod.serverTimestamp() });
         await batch.commit();
-        sections.push({ id: p.key, title: p.title, type: "list", statuses: p.statuses, template: p.template });
+        sections.push({ id: p.key, title: p.title, type: "list", group: defaultGroup(p), statuses: p.statuses, template: p.template });
       }
       made++;
     }
@@ -924,7 +1097,13 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
-      sections.forEach(function (s) { if (s.type === "list") makeListSection(s); else if (s.type === "table") makeTableSection(s); else makeSection(s, false); });
+      sections.forEach(function (s) { if (!s.group) s.group = defaultGroup(s); });
+      wraps = {};
+      sections.forEach(function (s) {
+        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : makeSection(s, false);
+        register(s, w);
+      });
+      renderTabs(); applyGroup();
       $("v-note").textContent = "";
       show("v-status", false); show("v-signin", false); show("v-app", true);
     } catch (e) {
@@ -955,6 +1134,15 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
   });
   $("v-out-btn").addEventListener("click", function () { authMod.signOut(auth); });
+  $("v-tidy-btn").addEventListener("click", async function () {
+    $("v-note").textContent = "Tidying...";
+    try {
+      await tidy();
+      $("v-note").textContent = "Done. Everything is in its tab.";
+    } catch (e) {
+      $("v-note").textContent = "Could not tidy up.";
+    }
+  });
   $("v-struct-btn").addEventListener("click", async function () {
     $("v-note").textContent = "Creating...";
     try {
@@ -966,11 +1154,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
   });
   $("v-addtable-btn").addEventListener("click", async function () {
-    const sec = { id: Date.now().toString(36), title: "New table", type: "table" };
+    const sec = { id: Date.now().toString(36), title: "New table", type: "table", group: newGroup() };
     try {
       sections.push(sec);
       await saveIndex();
-      makeTableSection(sec);
+      register(sec, makeTableSection(sec)); renderTabs(); applyGroup();
       $("v-note").textContent = "";
     } catch (e) {
       sections.pop();
@@ -978,11 +1166,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
   });
   $("v-addlist-btn").addEventListener("click", async function () {
-    const sec = { id: Date.now().toString(36), title: "New list", type: "list", statuses: ["To do", "In progress", "Done"], template: "" };
+    const sec = { id: Date.now().toString(36), title: "New list", type: "list", group: newGroup(), statuses: ["To do", "In progress", "Done"], template: "" };
     try {
       sections.push(sec);
       await saveIndex();
-      makeListSection(sec);
+      register(sec, makeListSection(sec)); renderTabs(); applyGroup();
       $("v-note").textContent = "";
     } catch (e) {
       sections.pop();
@@ -990,11 +1178,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
   });
   $("v-add-btn").addEventListener("click", async function () {
-    const sec = { id: Date.now().toString(36), title: "New section" };
+    const sec = { id: Date.now().toString(36), title: "New section", group: newGroup() };
     try {
       sections.push(sec);
       await saveIndex();
-      makeSection(sec, true);
+      register(sec, makeSection(sec, true)); renderTabs(); applyGroup();
       $("v-note").textContent = "";
     } catch (e) {
       sections.pop();

@@ -88,7 +88,28 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         a.textContent = parts[i];
         span.appendChild(a);
       } else if (parts[i]) {
-        span.appendChild(document.createTextNode(parts[i]));
+        addScores(span, parts[i]);
+      }
+    }
+  }
+  // "(8/10 light red)" in a line is shown as a coloured score badge
+  const SCORE_COLOURS = {
+    "dark red": ["#8b0000", "#ffffff"], "light red": ["#ff7070", "#000000"], "orange": ["#ff9f1c", "#000000"],
+    "yellow": ["#ffe14d", "#000000"], "green": ["#3ecf6a", "#000000"]
+  };
+  function addScores(span, text) {
+    const bits = text.split(/(\(\d{1,2}(?:-\d{1,2})?\/10 (?:dark red|light red|orange|yellow|green)\))/g);
+    for (let i = 0; i < bits.length; i++) {
+      if (i % 2 === 1) {
+        const m = bits[i].match(/^\(([\d-]+\/10) (.+)\)$/);
+        const b = document.createElement("span");
+        b.textContent = m[1];
+        b.title = "Difficulty " + m[1] + ", " + m[2];
+        b.style.cssText = "display:inline-block;padding:0 8px;border-radius:999px;font-weight:600;white-space:nowrap;background:" +
+          SCORE_COLOURS[m[2]][0] + ";color:" + SCORE_COLOURS[m[2]][1];
+        span.appendChild(b);
+      } else if (bits[i]) {
+        span.appendChild(document.createTextNode(bits[i]));
       }
     }
   }

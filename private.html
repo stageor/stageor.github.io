@@ -12,13 +12,10 @@ noindex: true
     <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
   <div id="v-app" hidden>
-    <div id="v-view" class="outline"></div>
-    <textarea id="v-edit" rows="16" hidden style="width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px"></textarea>
+    <div id="v-sections"></div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button id="v-edit-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Edit</button>
-      <button id="v-save-btn" type="button" hidden style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Save</button>
-      <button id="v-cancel-btn" type="button" hidden style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Cancel</button>
+      <button id="v-add-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add section</button>
       <button id="v-out-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign out</button>
     </div>
   </div>
@@ -34,9 +31,11 @@ const CONFIG = {
   appId: "1:1037267089287:web:f8a48e1f18dac3f4a8c522"
 };
 const OWNER_GITHUB_ID = "220018026"; // GitHub account: stageor
+const FIRST_TITLE = "Companies in Ireland with sponsorship";
 
 const $ = function (id) { return document.getElementById(id); };
 const show = function (id, on) { $(id).hidden = !on; };
+const BTN = "padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer";
 
 if (!CONFIG.apiKey || !CONFIG.projectId) {
   $("v-status").textContent = "Not set up yet.";
@@ -50,8 +49,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   const app = appMod.initializeApp(CONFIG);
   const auth = authMod.getAuth(app);
   const db = fsMod.getFirestore(app);
-  const ref = fsMod.doc(db, "private", "void");
-  let current = "";
+  const indexRef = fsMod.doc(db, "private", "index");
+  // the first section keeps the old document, so nothing saved before is lost
+  const dataRef = function (id) { return fsMod.doc(db, "private", id === "void" ? "void" : "s_" + id); };
+  let sections = [];
 
   // each line is one item; two spaces of indent = one level deeper
   // numbering is added by the page, same outline look as Study Notes
@@ -105,8 +106,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       }
     }
   }
-  function render(text) {
-    const box = $("v-view");
+  function render(box, text) {
     box.textContent = "";
     const root = { kids: [] };
     const stack = [{ depth: -1, node: root }];
@@ -122,19 +122,111 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
     build(root.kids, box, "");
   }
-  function editing(on) {
-    show("v-edit", on); show("v-save-btn", on); show("v-cancel-btn", on);
-    show("v-edit-btn", !on); $("v-view").hidden = on;
-    if (on) $("v-edit").value = current;
+
+  function button(label, hidden) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = label;
+    b.style.cssText = BTN;
+    b.hidden = !!hidden;
+    return b;
   }
+  async function saveIndex() {
+    await fsMod.setDoc(indexRef, { list: sections, updated: fsMod.serverTimestamp() });
+  }
+
+  // one box per section: own title, own text, own Edit and Save
+  function makeSection(sec, startEditing) {
+    let current = "";
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "margin-bottom:48px";
+
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
+    const title = document.createElement("strong");
+    title.textContent = sec.title;
+    title.style.cssText = "flex:1 1 200px;font-size:1.05em";
+    const titleInput = document.createElement("input");
+    titleInput.type = "text";
+    titleInput.hidden = true;
+    titleInput.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const editBtn = button("Edit");
+    const saveBtn = button("Save", true);
+    const cancelBtn = button("Cancel", true);
+    const delBtn = button("Delete");
+    bar.appendChild(title); bar.appendChild(titleInput);
+    bar.appendChild(editBtn); bar.appendChild(saveBtn); bar.appendChild(cancelBtn); bar.appendChild(delBtn);
+
+    const view = document.createElement("div");
+    view.className = "outline";
+    const area = document.createElement("textarea");
+    area.rows = 16;
+    area.hidden = true;
+    area.style.cssText = "width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const note = document.createElement("p");
+    note.setAttribute("role", "status");
+    note.style.cssText = "margin-top:8px;min-height:1.5em";
+
+    wrap.appendChild(bar); wrap.appendChild(view); wrap.appendChild(area); wrap.appendChild(note);
+
+    function editing(on) {
+      area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
+      saveBtn.hidden = !on; cancelBtn.hidden = !on; editBtn.hidden = on; delBtn.hidden = on;
+      delBtn.textContent = "Delete";
+      if (on) { area.value = current; titleInput.value = sec.title; }
+    }
+    editBtn.addEventListener("click", function () { note.textContent = ""; editing(true); });
+    cancelBtn.addEventListener("click", function () { editing(false); });
+    saveBtn.addEventListener("click", async function () {
+      const text = area.value;
+      const newTitle = titleInput.value.trim() || "Untitled";
+      try {
+        await fsMod.setDoc(dataRef(sec.id), { text: text, updated: fsMod.serverTimestamp() });
+        if (newTitle !== sec.title) {
+          sec.title = newTitle;
+          title.textContent = newTitle;
+          await saveIndex();
+        }
+        current = text; render(view, current); editing(false);
+        note.textContent = "Saved.";
+      } catch (e) {
+        note.textContent = "Could not save.";
+      }
+    });
+    // delete needs a second click so it is not done by accident
+    delBtn.addEventListener("click", async function () {
+      if (delBtn.textContent === "Delete") {
+        delBtn.textContent = "Sure? Click again";
+        setTimeout(function () { delBtn.textContent = "Delete"; }, 4000);
+        return;
+      }
+      try {
+        sections = sections.filter(function (s) { return s.id !== sec.id; });
+        await saveIndex();
+        await fsMod.deleteDoc(dataRef(sec.id));
+        wrap.remove();
+      } catch (e) {
+        note.textContent = "Could not delete.";
+      }
+    });
+
+    $("v-sections").appendChild(wrap);
+    fsMod.getDoc(dataRef(sec.id)).then(function (snap) {
+      current = snap.exists() ? (snap.data().text || "") : "";
+      render(view, current);
+      if (startEditing) editing(true);
+    }).catch(function () { note.textContent = "Could not load this section."; });
+    return wrap;
+  }
+
   async function load() {
     try {
-      const snap = await fsMod.getDoc(ref);
-      current = snap.exists() ? (snap.data().text || "") : "";
-      render(current);
+      const snap = await fsMod.getDoc(indexRef);
+      sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
+      $("v-sections").textContent = "";
+      sections.forEach(function (s) { makeSection(s, false); });
       $("v-note").textContent = "";
       show("v-status", false); show("v-signin", false); show("v-app", true);
-      editing(false);
     } catch (e) {
       $("v-status").textContent = "Could not load. Check the Firestore rules.";
       show("v-status", true);
@@ -163,16 +255,16 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
   });
   $("v-out-btn").addEventListener("click", function () { authMod.signOut(auth); });
-  $("v-edit-btn").addEventListener("click", function () { editing(true); });
-  $("v-cancel-btn").addEventListener("click", function () { editing(false); });
-  $("v-save-btn").addEventListener("click", async function () {
-    const text = $("v-edit").value;
+  $("v-add-btn").addEventListener("click", async function () {
+    const sec = { id: Date.now().toString(36), title: "New section" };
     try {
-      await fsMod.setDoc(ref, { text: text, updated: fsMod.serverTimestamp() });
-      current = text; render(current); editing(false);
-      $("v-note").textContent = "Saved.";
+      sections.push(sec);
+      await saveIndex();
+      makeSection(sec, true);
+      $("v-note").textContent = "";
     } catch (e) {
-      $("v-note").textContent = "Could not save.";
+      sections.pop();
+      $("v-note").textContent = "Could not add section.";
     }
   });
 }

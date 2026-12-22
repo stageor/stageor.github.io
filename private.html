@@ -12,7 +12,7 @@ noindex: true
     <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
   <div id="v-app" hidden>
-    <div id="v-view" style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7"></div>
+    <div id="v-view" class="outline"></div>
     <textarea id="v-edit" rows="16" hidden style="width:100%;padding:12px 14px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px"></textarea>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
@@ -53,22 +53,74 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   const ref = fsMod.doc(db, "private", "void");
   let current = "";
 
-  function render(text) {
-    const box = $("v-view");
-    box.textContent = "";
+  // each line is one item; two spaces of indent = one level deeper
+  // numbering is added by the page, same outline look as Study Notes
+  function addText(span, text) {
     const parts = text.split(/(https?:\/\/[^\s]+)/g);
     for (let i = 0; i < parts.length; i++) {
       if (i % 2 === 1) {
         const a = document.createElement("a");
+        a.className = "ol-link";
         a.href = parts[i];
         a.target = "_blank";
         a.rel = "noopener";
         a.textContent = parts[i];
-        box.appendChild(a);
-      } else {
-        box.appendChild(document.createTextNode(parts[i]));
+        span.appendChild(a);
+      } else if (parts[i]) {
+        span.appendChild(document.createTextNode(parts[i]));
       }
     }
+  }
+  function head(node, number) {
+    const dot = document.createElement("span");
+    dot.className = "ol-dot";
+    const num = document.createElement("span");
+    num.className = "ol-num";
+    num.textContent = number;
+    const txt = document.createElement("span");
+    txt.className = "ol-text";
+    addText(txt, node.text);
+    return [dot, num, txt];
+  }
+  function build(list, parent, prefix) {
+    for (let i = 0; i < list.length; i++) {
+      const node = list[i];
+      const number = prefix + (i + 1);
+      if (node.kids.length === 0) {
+        const leaf = document.createElement("div");
+        leaf.className = "ol-leaf";
+        head(node, number).forEach(function (el) { leaf.appendChild(el); });
+        parent.appendChild(leaf);
+      } else {
+        const box = document.createElement("details");
+        box.className = "ol";
+        const summary = document.createElement("summary");
+        head(node, number).forEach(function (el) { summary.appendChild(el); });
+        const kids = document.createElement("div");
+        kids.className = "ol-kids";
+        box.appendChild(summary);
+        box.appendChild(kids);
+        parent.appendChild(box);
+        build(node.kids, kids, number + ".");
+      }
+    }
+  }
+  function render(text) {
+    const box = $("v-view");
+    box.textContent = "";
+    const root = { kids: [] };
+    const stack = [{ depth: -1, node: root }];
+    const lines = text.split("\n");
+    for (let i = 0; i < lines.length; i++) {
+      if (lines[i].trim() === "") continue;
+      const spaces = lines[i].match(/^\s*/)[0].replace(/\t/g, "  ").length;
+      const depth = Math.floor(spaces / 2);
+      const node = { text: lines[i].trim(), kids: [] };
+      while (stack[stack.length - 1].depth >= depth) stack.pop();
+      stack[stack.length - 1].node.kids.push(node);
+      stack.push({ depth: depth, node: node });
+    }
+    build(root.kids, box, "");
   }
   function editing(on) {
     show("v-edit", on); show("v-save-btn", on); show("v-cancel-btn", on);

@@ -177,6 +177,107 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const w = wraps[sec.id];
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
+    placeCharts();
+  }
+  // two pie charts above the QS top 500 list: name origin of faculty, country of universities
+  const NAME_ORIGIN = [["Chinese (incl. Taiwan, HK, SG)", 813], ["English-speaking", 404], ["German / Austrian / Swiss", 346], ["Indian / South Asian", 339], ["Spanish / Latin American", 262], ["Arab / Middle Eastern", 220], ["Italian", 218], ["Dutch / Flemish", 153], ["Korean", 136], ["Polish / Czech / Balkan Slavic", 129], ["French", 123], ["Iranian / Persian", 105], ["Japanese", 101], ["Russian / East Slavic", 100], ["Greek", 89], ["Israeli / Jewish", 79], ["Nordic", 73], ["Southeast Asian", 73], ["Turkish", 68], ["Hungarian / Romanian", 67], ["Portuguese / Brazilian", 55], ["Finnish / Baltic", 52], ["Irish", 37], ["African / other", 20], ["Vietnamese", 17]];
+  const UNI_COUNTRY = [["United States", 71], ["United Kingdom", 46], ["China (mainland)", 33], ["Germany", 30], ["Australia", 28], ["Canada", 18], ["Italy", 15], ["Spain", 15], ["France", 14], ["Japan", 13], ["South Korea", 13], ["Netherlands", 13], ["Malaysia", 10], ["India", 10], ["Russia", 9], ["Switzerland", 8], ["Taiwan", 8], ["New Zealand", 8], ["Sweden", 8], ["Belgium", 7], ["Finland", 7], ["Hong Kong", 6], ["Ireland", 6], ["United Arab Emirates", 6], ["Turkiye", 6], ["Saudi Arabia", 5], ["Denmark", 5], ["South Africa", 5], ["Austria", 5], ["Indonesia", 5], ["Portugal", 5], ["Brazil", 4], ["Israel", 4], ["Iran", 4], ["Chile", 3], ["Norway", 3], ["Kazakhstan", 3], ["Colombia", 3], ["Czechia", 3], ["Poland", 3], ["Greece", 3], ["Singapore", 2], ["Argentina", 2], ["Qatar", 2], ["Mexico", 2], ["Thailand", 2], ["Macao", 2], ["Jordan", 2], ["Egypt", 2], ["Pakistan", 2], ["Lebanon", 1], ["Oman", 1], ["Peru", 1], ["Estonia", 1], ["Philippines", 1], ["Brunei", 1], ["Luxembourg", 1], ["Lithuania", 1], ["Belarus", 1], ["Cyprus", 1], ["Uzbekistan", 1], ["Vietnam", 1], ["Costa Rica", 1]];
+  const PIE_COLOURS = ["#5aa0f0", "#f58a4f", "#2fcfa8", "#f2b72e", "#f08fb8", "#3fb85a", "#9a84f0", "#ef6a6b", "#9a9a9a"];
+  function makePie(heading, unit, full, noteText) {
+    const total = full.reduce(function (a, x) { return a + x[1]; }, 0);
+    const top = full.slice(0, 8);
+    const rest = full.slice(8);
+    const restSum = rest.reduce(function (a, x) { return a + x[1]; }, 0);
+    const slices = top.concat([["All other (" + rest.length + " groups)", restSum]]);
+    const NS = "http://www.w3.org/2000/svg";
+    const box = document.createElement("div");
+    box.style.cssText = "flex:1 1 320px;min-width:280px";
+    const h = document.createElement("h3");
+    h.textContent = heading;
+    h.style.cssText = "margin:0 0 8px;text-align:center";
+    box.appendChild(h);
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 200 200");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", heading);
+    svg.style.cssText = "display:block;margin:0 auto;width:100%;max-width:260px;height:auto";
+    let angle = -Math.PI / 2;
+    slices.forEach(function (sl, i) {
+      const frac = sl[1] / total;
+      const a2 = angle + frac * 2 * Math.PI;
+      const x1 = 100 + 90 * Math.cos(angle), y1 = 100 + 90 * Math.sin(angle);
+      const x2 = 100 + 90 * Math.cos(a2), y2 = 100 + 90 * Math.sin(a2);
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("d", "M100,100 L" + x1.toFixed(2) + "," + y1.toFixed(2) + " A90,90 0 " + (frac > 0.5 ? 1 : 0) + " 1 " + x2.toFixed(2) + "," + y2.toFixed(2) + " Z");
+      path.setAttribute("fill", PIE_COLOURS[i]);
+      path.setAttribute("stroke", "rgba(0,0,0,0.45)");
+      path.setAttribute("stroke-width", "1.5");
+      const tip = document.createElementNS(NS, "title");
+      tip.textContent = sl[0] + ": " + sl[1] + " " + unit + " (" + (frac * 100).toFixed(1) + "%)";
+      path.appendChild(tip);
+      svg.appendChild(path);
+      if (frac >= 0.05) {
+        const mid = angle + (a2 - angle) / 2;
+        const t = document.createElementNS(NS, "text");
+        t.setAttribute("x", (100 + 58 * Math.cos(mid)).toFixed(1));
+        t.setAttribute("y", (100 + 58 * Math.sin(mid) + 4).toFixed(1));
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("font-size", "11");
+        t.setAttribute("fill", "#111");
+        t.textContent = (frac * 100).toFixed(0) + "%";
+        svg.appendChild(t);
+      }
+      angle = a2;
+    });
+    box.appendChild(svg);
+    const ul = document.createElement("ul");
+    ul.style.cssText = "list-style:none;margin:10px 0 0;padding:0";
+    slices.forEach(function (sl, i) {
+      const li = document.createElement("li");
+      li.style.cssText = "display:flex;align-items:center;gap:8px;margin:2px 0";
+      const sw = document.createElement("span");
+      sw.style.cssText = "width:10px;height:10px;border-radius:2px;flex:none;background:" + PIE_COLOURS[i];
+      const tx = document.createElement("span");
+      tx.textContent = sl[0] + " " + sl[1] + " (" + (sl[1] * 100 / total).toFixed(1) + "%)";
+      li.appendChild(sw); li.appendChild(tx);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    const det = document.createElement("details");
+    det.style.cssText = "margin-top:8px";
+    const sm = document.createElement("summary");
+    sm.textContent = "All " + full.length + " groups";
+    sm.style.cursor = "pointer";
+    det.appendChild(sm);
+    const ol = document.createElement("div");
+    ol.style.cssText = "margin-top:6px";
+    full.forEach(function (x) {
+      const r = document.createElement("div");
+      r.textContent = x[0] + " " + x[1] + " (" + (x[1] * 100 / total).toFixed(1) + "%)";
+      ol.appendChild(r);
+    });
+    det.appendChild(ol);
+    box.appendChild(det);
+    const n = document.createElement("p");
+    n.textContent = noteText;
+    n.style.cssText = "margin:8px 0 0;opacity:0.7;font-size:0.85em";
+    box.appendChild(n);
+    return box;
+  }
+  function placeCharts() {
+    let box = $("v-charts");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "v-charts";
+      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(255,255,255,0.2);border-radius:12px";
+      box.appendChild(makePie("Nationality percentage of the faculty in the top 500", "people", NAME_ORIGIN, "4,079 listed people. Guessed from names only, so it shows likely name origin, not citizenship. Rough estimate."));
+      box.appendChild(makePie("Country percentage of the universities in the top 500", "universities", UNI_COUNTRY, "502 universities, counted by the country in each item title."));
+    }
+    const qs = sections.filter(function (s) { return /^QS top 500/i.test(s.title || ""); })[0];
+    const w = qs && wraps[qs.id];
+    if (!w || !w.parentNode) { box.style.display = "none"; return; }
+    if (box.nextSibling !== w || box.parentNode !== w.parentNode) w.parentNode.insertBefore(box, w);
+    box.style.display = w.style.display === "none" ? "none" : "flex";
   }
   function renderTabs() {
     const box = $("v-tabs");
@@ -214,6 +315,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       sections.splice(idx, 1);
       sections.splice(j, 0, sec);
       sections.forEach(function (x) { if (wraps[x.id]) $("v-sections").appendChild(wraps[x.id]); });
+      placeCharts();
       saveIndex().catch(function () { $("v-note").textContent = "Could not save the order."; });
     }
     up.addEventListener("click", function () { move(-1); });

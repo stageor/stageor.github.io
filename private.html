@@ -16,6 +16,8 @@ noindex: true
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <button id="v-add-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add section</button>
+      <button id="v-struct-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
+      <button id="v-addtable-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add table</button>
       <button id="v-addlist-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add list</button>
       <button id="v-out-btn" type="button" style="padding:8px 16px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign out</button>
     </div>
@@ -246,11 +248,28 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
 
   // a list section: every item (for example one university) has its own box and its own document
+  // each item can carry a status and a due date; the list can carry a template for new items
+  function chip(text) {
+    const c = document.createElement("span");
+    c.textContent = text;
+    c.style.cssText = "margin-left:12px;font-size:0.7em;padding:2px 10px;border:1px solid rgba(255,255,255,0.35);border-radius:999px;opacity:0.85;white-space:nowrap";
+    return c;
+  }
+  function selectBox(options, value, allLabel) {
+    const sel = document.createElement("select");
+    sel.style.cssText = "padding:8px 12px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    if (allLabel) { const o = document.createElement("option"); o.value = ""; o.textContent = allLabel; sel.appendChild(o); }
+    options.forEach(function (t) { const o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); });
+    sel.value = value || "";
+    return sel;
+  }
+
   function makeListSection(sec) {
+    const statuses = sec.statuses || [];
+    const template = sec.template || "";
     const listRef = fsMod.doc(db, "private", "l_" + sec.id);
     const itemRef = function (id) { return fsMod.doc(db, "private", "i_" + id); };
     let items = [];
-    const rows = {};
 
     const wrap = document.createElement("div");
     wrap.style.cssText = "margin-bottom:48px";
@@ -270,10 +289,16 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const delBtn = button("Delete list");
     [title, titleInput, renameBtn, renameSave, addBtn, importBtn, delBtn].forEach(function (el) { bar.appendChild(el); });
 
+    const tools = document.createElement("div");
+    tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
     const filter = document.createElement("input");
     filter.type = "search";
     filter.placeholder = "Filter by name";
-    filter.style.cssText = "width:100%;padding:8px 12px;margin-bottom:12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    filter.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const statusFilter = selectBox(statuses, "", "All statuses");
+    const sortSel = selectBox(["Due date", "Status"], "", "Manual order");
+    tools.appendChild(filter);
+    if (statuses.length) { tools.appendChild(statusFilter); tools.appendChild(sortSel); }
 
     const importBox = document.createElement("div");
     importBox.hidden = true;
@@ -294,10 +319,23 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const note = document.createElement("p");
     note.setAttribute("role", "status");
     note.style.cssText = "margin-top:8px;min-height:1.5em";
-    [bar, filter, importBox, listBox, note].forEach(function (el) { wrap.appendChild(el); });
+    [bar, tools, importBox, listBox, note].forEach(function (el) { wrap.appendChild(el); });
 
+    const rows = {};
     async function saveList() {
       await fsMod.setDoc(listRef, { items: items, updated: fsMod.serverTimestamp() });
+    }
+    function counts() {
+      let t = items.length + " items";
+      if (statuses.length) {
+        const parts = [];
+        statuses.forEach(function (st) {
+          const n = items.filter(function (x) { return x.status === st; }).length;
+          if (n) parts.push(st + " " + n);
+        });
+        if (parts.length) t += "   |   " + parts.join(", ");
+      }
+      note.textContent = t;
     }
 
     function makeRow(item, index) {
@@ -308,7 +346,14 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const num = document.createElement("span"); num.className = "ol-num"; num.textContent = String(index + 1);
       const txt = document.createElement("span"); txt.className = "ol-text";
       addText(txt, item.title);
-      summary.appendChild(dot); summary.appendChild(num); summary.appendChild(txt);
+      const chips = document.createElement("span");
+      function paintChips() {
+        chips.textContent = "";
+        if (item.status) chips.appendChild(chip(item.status));
+        if (item.due) chips.appendChild(chip("due " + item.due));
+      }
+      paintChips();
+      summary.appendChild(dot); summary.appendChild(num); summary.appendChild(txt); summary.appendChild(chips);
       const kids = document.createElement("div");
       kids.className = "ol-kids";
       box.appendChild(summary); box.appendChild(kids);
@@ -318,8 +363,15 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const iTitle = document.createElement("input");
       iTitle.type = "text"; iTitle.hidden = true;
       iTitle.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+      const stSel = selectBox(statuses, item.status, "");
+      const dueIn = document.createElement("input");
+      dueIn.type = "date"; dueIn.value = item.due || "";
+      dueIn.style.cssText = "padding:7px 10px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px;color-scheme:dark";
       const eBtn = button("Edit"), sBtn = button("Save", true), cBtn = button("Cancel", true), dBtn = button("Delete");
-      [iTitle, eBtn, sBtn, cBtn, dBtn].forEach(function (el) { ibar.appendChild(el); });
+      ibar.appendChild(iTitle);
+      if (statuses.length) ibar.appendChild(stSel);
+      ibar.appendChild(dueIn);
+      [eBtn, sBtn, cBtn, dBtn].forEach(function (el) { ibar.appendChild(el); });
       const view = document.createElement("div");
       view.className = "outline";
       const area = document.createElement("textarea");
@@ -347,6 +399,15 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         }).catch(function () { inote.textContent = "Could not load."; });
       }
       box.addEventListener("toggle", function () { if (box.open) loadText(); });
+      // status and due date save at once, the text keeps its own Save
+      stSel.addEventListener("change", async function () {
+        item.status = stSel.value; paintChips(); counts();
+        try { await saveList(); inote.textContent = "Status saved."; } catch (e) { inote.textContent = "Could not save status."; }
+      });
+      dueIn.addEventListener("change", async function () {
+        item.due = dueIn.value; paintChips();
+        try { await saveList(); inote.textContent = "Date saved."; } catch (e) { inote.textContent = "Could not save date."; }
+      });
       eBtn.addEventListener("click", function () { inote.textContent = ""; loadText().then(function () { editing(true); }); });
       cBtn.addEventListener("click", function () { editing(false); });
       sBtn.addEventListener("click", async function () {
@@ -355,7 +416,6 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         try {
           await fsMod.setDoc(itemRef(item.id), { text: newText, updated: fsMod.serverTimestamp() });
           if (newTitle !== item.title) {
-            items[index].title = newTitle;
             item.title = newTitle;
             txt.textContent = "";
             addText(txt, newTitle);
@@ -384,15 +444,30 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
     function renderList() {
       const q = filter.value.trim().toLowerCase();
-      listBox.textContent = "";
-      for (let i = 0; i < items.length; i++) rows[items[i].id] = null;
-      items.forEach(function (item, i) {
-        if (q && item.title.toLowerCase().indexOf(q) === -1) return;
-        listBox.appendChild(makeRow(item, i));
+      const st = statusFilter.value;
+      let view = items.map(function (item, i) { return { item: item, i: i }; }).filter(function (r) {
+        if (q && r.item.title.toLowerCase().indexOf(q) === -1) return false;
+        if (st && r.item.status !== st) return false;
+        return true;
       });
-      note.textContent = items.length + " items";
+      if (sortSel.value === "Due date") {
+        view.sort(function (x, y) {
+          const a = x.item.due || "9999", b = y.item.due || "9999";
+          return a < b ? -1 : a > b ? 1 : x.i - y.i;
+        });
+      } else if (sortSel.value === "Status") {
+        view.sort(function (x, y) {
+          const a = statuses.indexOf(x.item.status), b = statuses.indexOf(y.item.status);
+          return a !== b ? a - b : x.i - y.i;
+        });
+      }
+      listBox.textContent = "";
+      view.forEach(function (r) { listBox.appendChild(makeRow(r.item, r.i)); });
+      counts();
     }
     filter.addEventListener("input", renderList);
+    statusFilter.addEventListener("change", renderList);
+    sortSel.addEventListener("change", renderList);
 
     renameBtn.addEventListener("click", function () {
       title.hidden = true; titleInput.hidden = false; titleInput.value = sec.title;
@@ -405,12 +480,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       try { await saveIndex(); } catch (e) { note.textContent = "Could not save name."; }
     });
     addBtn.addEventListener("click", async function () {
-      const item = { id: newId(), title: "New item" };
+      const item = { id: newId(), title: "New item", status: statuses[0] || "", due: "" };
       try {
-        await fsMod.setDoc(itemRef(item.id), { text: "", updated: fsMod.serverTimestamp() });
+        await fsMod.setDoc(itemRef(item.id), { text: template, updated: fsMod.serverTimestamp() });
         items.push(item);
         await saveList();
-        filter.value = "";
+        filter.value = ""; statusFilter.value = ""; sortSel.value = "";
         renderList();
         rows[item.id].box.open = true;
         rows[item.id].startEdit();
@@ -429,7 +504,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           const batch = fsMod.writeBatch(db);
           parsed.slice(start, start + 400).forEach(function (p) {
             const id = newId();
-            added.push({ id: id, title: p.title });
+            added.push({ id: id, title: p.title, status: statuses[0] || "", due: "" });
             batch.set(itemRef(id), { text: p.text, updated: fsMod.serverTimestamp() });
           });
           await batch.commit();
@@ -467,12 +542,365 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
+  // a table section: rows imported from a CSV file, stored in chunks, with filters and sorting
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const PAGE_SIZE = 100;
+
+  function parseCsv(text) {
+    const out = [];
+    let row = [], cell = "", quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (quoted) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; } else quoted = false;
+        } else cell += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === ",") { row.push(cell); cell = ""; }
+      else if (ch === "\n" || ch === "\r") {
+        if (ch === "\r" && text[i + 1] === "\n") i++;
+        row.push(cell); cell = "";
+        if (row.length > 1 || row[0] !== "") out.push(row);
+        row = [];
+      } else cell += ch;
+    }
+    row.push(cell);
+    if (row.length > 1 || row[0] !== "") out.push(row);
+    return out;
+  }
+
+  function makeTableSection(sec) {
+    const metaRef = fsMod.doc(db, "private", "t_" + sec.id);
+    const chunkRef = function (k) { return fsMod.doc(db, "private", "tc_" + sec.id + "_" + k); };
+    let columns = [];
+    let rows = [];
+    let chunkCount = 0;
+    let sortCol = -1, sortDir = -1, page = 0;
+
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "margin-bottom:48px";
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
+    const title = document.createElement("strong");
+    title.textContent = sec.title;
+    title.style.cssText = "flex:1 1 200px;font-size:1.05em";
+    const titleInput = document.createElement("input");
+    titleInput.type = "text"; titleInput.hidden = true;
+    titleInput.style.cssText = "flex:1 1 200px;padding:8px 12px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const renameBtn = button("Rename");
+    const renameSave = button("Save name", true);
+    const importBtn = button("Import CSV file");
+    const delBtn = button("Delete table");
+    const fileIn = document.createElement("input");
+    fileIn.type = "file"; fileIn.accept = ".csv,text/csv"; fileIn.hidden = true;
+    [title, titleInput, renameBtn, renameSave, importBtn, delBtn, fileIn].forEach(function (el) { bar.appendChild(el); });
+
+    const tools = document.createElement("div");
+    tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
+    const FIELD = "padding:8px 12px;font:inherit;color:inherit;background:#000;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    const search = document.createElement("input");
+    search.type = "search"; search.placeholder = "Search company";
+    search.style.cssText = FIELD + ";flex:1 1 200px;background:transparent";
+    const industrySel = document.createElement("select");
+    industrySel.style.cssText = FIELD;
+    const monthSel = document.createElement("select");
+    monthSel.style.cssText = FIELD;
+    const minIn = document.createElement("input");
+    minIn.type = "number"; minIn.min = "0"; minIn.placeholder = "Min permits";
+    minIn.style.cssText = FIELD + ";width:130px;background:transparent";
+    [search, industrySel, monthSel, minIn].forEach(function (el) { tools.appendChild(el); });
+
+    const summary = document.createElement("p");
+    summary.setAttribute("role", "status");
+    summary.style.cssText = "margin:8px 0;min-height:1.5em";
+    const scroller = document.createElement("div");
+    scroller.style.cssText = "overflow-x:auto;-webkit-overflow-scrolling:touch";
+    const pager = document.createElement("div");
+    pager.style.cssText = "display:flex;gap:10px;align-items:center;margin-top:12px";
+    const prevBtn = button("Previous");
+    const nextBtn = button("Next");
+    const pageInfo = document.createElement("span");
+    [prevBtn, pageInfo, nextBtn].forEach(function (el) { pager.appendChild(el); });
+    [bar, tools, summary, scroller, pager].forEach(function (el) { wrap.appendChild(el); });
+
+    function monthIndex() {
+      return monthSel.value === "" ? -1 : columns.indexOf(monthSel.value);
+    }
+    function fillSelects() {
+      const prevInd = industrySel.value, prevMon = monthSel.value;
+      const counts = {};
+      rows.forEach(function (r) { counts[r[1]] = (counts[r[1]] || 0) + 1; });
+      industrySel.textContent = "";
+      const all = document.createElement("option");
+      all.value = ""; all.textContent = "All industries (" + rows.length + ")";
+      industrySel.appendChild(all);
+      Object.keys(counts).sort().forEach(function (k) {
+        const o = document.createElement("option");
+        o.value = k; o.textContent = k + " (" + counts[k] + ")";
+        industrySel.appendChild(o);
+      });
+      industrySel.value = counts[prevInd] ? prevInd : "";
+      monthSel.textContent = "";
+      const am = document.createElement("option");
+      am.value = ""; am.textContent = "All months";
+      monthSel.appendChild(am);
+      MONTHS.forEach(function (m) {
+        if (columns.indexOf(m) === -1) return;
+        const o = document.createElement("option");
+        o.value = m; o.textContent = m;
+        monthSel.appendChild(o);
+      });
+      monthSel.value = prevMon && columns.indexOf(prevMon) !== -1 ? prevMon : "";
+    }
+
+    function draw() {
+      const q = search.value.trim().toLowerCase();
+      const ind = industrySel.value;
+      const mi = monthIndex();
+      const min = parseInt(minIn.value, 10) || 0;
+      const valueCol = mi >= 0 ? mi : columns.length - 1;
+      let view = rows.filter(function (r) {
+        if (q && r[0].toLowerCase().indexOf(q) === -1) return false;
+        if (ind && r[1] !== ind) return false;
+        if (mi >= 0 && !(r[mi] > 0)) return false;
+        if (min && !(r[valueCol] >= min)) return false;
+        return true;
+      });
+      const sc = sortCol >= 0 ? sortCol : valueCol;
+      const dir = sortCol >= 0 ? sortDir : -1;
+      view = view.slice().sort(function (a, b) {
+        const x = a[sc], y = b[sc];
+        if (x === y) return 0;
+        return (x < y ? -1 : 1) * dir;
+      });
+      let total = 0;
+      view.forEach(function (r) { total += r[valueCol] || 0; });
+      summary.textContent = view.length + " companies, " + total + " permits" + (mi >= 0 ? " in " + monthSel.value : " in the year");
+      const pages = Math.max(1, Math.ceil(view.length / PAGE_SIZE));
+      if (page >= pages) page = pages - 1;
+      const slice = view.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+      pageInfo.textContent = "Page " + (page + 1) + " of " + pages;
+      prevBtn.disabled = page === 0; nextBtn.disabled = page >= pages - 1;
+      scroller.textContent = "";
+      if (!columns.length) { scroller.textContent = "No data yet. Use Import CSV file."; return; }
+      const table = document.createElement("table");
+      table.style.cssText = "border-collapse:collapse;width:100%;font-size:0.9em";
+      const thead = document.createElement("thead");
+      const hr = document.createElement("tr");
+      columns.forEach(function (c, i) {
+        const th = document.createElement("th");
+        th.textContent = c + (sortCol === i ? (sortDir > 0 ? " ▲" : " ▼") : "");
+        th.style.cssText = "text-align:" + (i < 2 ? "left" : "right") + ";padding:6px 8px;border-bottom:1px solid rgba(255,255,255,0.3);cursor:pointer;white-space:nowrap" + (i === mi ? ";background:rgba(255,255,255,0.12)" : "");
+        th.addEventListener("click", function () {
+          if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = i < 2 ? 1 : -1; }
+          page = 0; draw();
+        });
+        hr.appendChild(th);
+      });
+      thead.appendChild(hr); table.appendChild(thead);
+      const tbody = document.createElement("tbody");
+      slice.forEach(function (r) {
+        const tr = document.createElement("tr");
+        r.forEach(function (v, i) {
+          const td = document.createElement("td");
+          td.textContent = i >= 2 && !v ? "" : String(v);
+          td.style.cssText = "padding:5px 8px;border-bottom:1px solid rgba(255,255,255,0.08);text-align:" + (i < 2 ? "left" : "right") + (i === 0 ? ";min-width:220px" : i === 1 ? ";min-width:180px" : ";white-space:nowrap") + (i === mi ? ";background:rgba(255,255,255,0.08)" : "");
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      scroller.appendChild(table);
+    }
+    [search, minIn].forEach(function (el) { el.addEventListener("input", function () { page = 0; draw(); }); });
+    [industrySel, monthSel].forEach(function (el) { el.addEventListener("change", function () { page = 0; sortCol = -1; draw(); }); });
+    prevBtn.addEventListener("click", function () { page--; draw(); scroller.scrollIntoView(); });
+    nextBtn.addEventListener("click", function () { page++; draw(); scroller.scrollIntoView(); });
+
+    async function loadData() {
+      const meta = await fsMod.getDoc(metaRef);
+      if (!meta.exists()) { draw(); return; }
+      columns = meta.data().columns || [];
+      chunkCount = meta.data().chunks || 0;
+      const snaps = [];
+      for (let k = 0; k < chunkCount; k++) snaps.push(fsMod.getDoc(chunkRef(k)));
+      const got = await Promise.all(snaps);
+      rows = [];
+      got.forEach(function (sn) { if (sn.exists()) rows = rows.concat(JSON.parse(sn.data().data)); });
+      fillSelects();
+      draw();
+    }
+
+    importBtn.addEventListener("click", function () { fileIn.click(); });
+    fileIn.addEventListener("change", async function () {
+      const file = fileIn.files[0];
+      fileIn.value = "";
+      if (!file) return;
+      summary.textContent = "Reading file...";
+      try {
+        const table = parseCsv((await file.text()).replace(/^\uFEFF/, ""));
+        if (table.length < 2 || table[0].length < 3) { summary.textContent = "This file does not look right. Nothing was changed."; return; }
+        const header = table[0].map(function (h) { return h.trim(); });
+        const data = table.slice(1).map(function (r) {
+          return header.map(function (h, i) {
+            const v = (r[i] || "").trim();
+            if (i < 2) return v;
+            const n = parseInt(v, 10);
+            return isNaN(n) ? 0 : n;
+          });
+        });
+        const size = 1000;
+        const newCount = Math.ceil(data.length / size);
+        summary.textContent = "Saving " + data.length + " rows...";
+        for (let k = 0; k < newCount; k++) {
+          await fsMod.setDoc(chunkRef(k), { data: JSON.stringify(data.slice(k * size, k * size + size)), updated: fsMod.serverTimestamp() });
+        }
+        await fsMod.setDoc(metaRef, { columns: header, chunks: newCount, count: data.length, updated: fsMod.serverTimestamp() });
+        for (let k = newCount; k < chunkCount; k++) await fsMod.deleteDoc(chunkRef(k));
+        columns = header; rows = data; chunkCount = newCount;
+        sortCol = -1; page = 0;
+        fillSelects(); draw();
+      } catch (e) { summary.textContent = "Import failed. Check the file and try again."; }
+    });
+
+    renameBtn.addEventListener("click", function () {
+      title.hidden = true; titleInput.hidden = false; titleInput.value = sec.title;
+      renameBtn.hidden = true; renameSave.hidden = false;
+    });
+    renameSave.addEventListener("click", async function () {
+      sec.title = titleInput.value.trim() || "Untitled";
+      title.textContent = sec.title;
+      title.hidden = false; titleInput.hidden = true; renameBtn.hidden = false; renameSave.hidden = true;
+      try { await saveIndex(); } catch (e) { summary.textContent = "Could not save name."; }
+    });
+    delBtn.addEventListener("click", async function () {
+      if (delBtn.textContent === "Delete table") {
+        delBtn.textContent = "Sure? Click again";
+        setTimeout(function () { delBtn.textContent = "Delete table"; }, 4000);
+        return;
+      }
+      try {
+        sections = sections.filter(function (x) { return x.id !== sec.id; });
+        await saveIndex();
+        for (let k = 0; k < chunkCount; k++) await fsMod.deleteDoc(chunkRef(k));
+        await fsMod.deleteDoc(metaRef);
+        wrap.remove();
+      } catch (e) { summary.textContent = "Could not delete."; }
+    });
+
+    $("v-sections").appendChild(wrap);
+    draw();
+    loadData().catch(function () { summary.textContent = "Could not load this table."; });
+    return wrap;
+  }
+
+  // ready-made structure for job search, PhD search and study, created once with one click
+  const PRESETS = [
+    { key: "today", type: "text", title: "Today and this week",
+      text: "Today\n  add here\nThis week\n  add here\nWaiting for a reply\n  add here\nDeadlines coming up\n  add here\n" },
+    { key: "phdcalls", type: "list", title: "Funded PhD calls",
+      statuses: ["Open", "Preparing", "Applied", "Interview", "Offer", "Rejected", "Closed"],
+      template: "Link:\nSupervisor:\nDeadline:\nDocuments needed:\n  CV\n  Research proposal\n  Reference letters\nNotes:\n",
+      items: [
+        ["UL Changemakers PhD Scholarship", "Preparing", "2027-02-19", "Call closes 19 Feb 2027\nPlan: ask Pepijn Van de Ven to endorse as primary supervisor\nNotes:\n"],
+        ["Queen's University Belfast: safety, interpretability and robustness of foundation models", "Preparing", "2027-02-05", "Supervisor: Dr Chen Feng\nDeadline 5 Feb 2027\nNotes:\n"],
+        ["Leiden University LIACS: Responsible AI for Online Safety (vacancy 17032)", "Preparing", "2026-12-13", "Deadline was 13 Dec 2026, update the status of this one\nNotes:\n"],
+        ["University of Melbourne: strategy recognition and transfer for AI agents", "Closed", "2026-11-20", "Expression of interest closed 20 Nov 2026\nStart early to mid 2027\nNotes:\n"],
+        ["Aalborg University: human-centred AI (Prof. Niels van Berkel)", "Closed", "2026-11-13", "Advert closed 13 Nov 2026\nCold emailing Prof. van Berkel about future openings\nNotes:\n"]
+      ] },
+    { key: "professors", type: "list", title: "Professors to contact (PhD)",
+      statuses: ["To research", "Reading papers", "Email drafted", "Emailed", "Replied", "Meeting", "No reply", "Not a fit"],
+      template: "University:\nPage:\nEmail:\nResearch area:\nPapers to read (1 or 2 recent):\n  paper 1\n  paper 2\nWhy it fits me:\nEmail draft:\nSent on:\nReply:\n",
+      items: [
+        ["Pepijn Van de Ven (University of Limerick)", "Meeting", "", "MSc dissertation supervisor, office D2043\nPREPAIR programme: he will consider me\nNotes:\n"],
+        ["Ciaran Eising (University of Limerick)", "Replied", "", "Automotive perception, computer vision\nWanted as second reader for the dissertation\nKeep door open for collaboration or PhD\nNotes:\n"],
+        ["Jim Buckley (University of Limerick)", "To research", "", "Possible PhD supervisor\nNotes:\n"],
+        ["Patrick Denny (University of Limerick)", "To research", "", "Possible PhD supervisor\nNotes:\n"],
+        ["Niels van Berkel (Aalborg University)", "Email drafted", "", "Human-centred AI\nCold email about future openings\nNotes:\n"],
+        ["Chen Feng (Queen's University Belfast)", "To research", "2027-02-05", "Foundation models: safety, interpretability, robustness\nNotes:\n"]
+      ] },
+    { key: "qs400", type: "list", title: "QS top 400 universities and AI/ML faculty",
+      statuses: ["Not started", "Faculty listed", "Papers read", "Emails sent", "Done"],
+      template: "Faculty:\n  Name - title - research area\n", items: [] },
+    { key: "companies", type: "list", title: "Companies in Ireland with sponsorship",
+      statuses: ["Not checked", "Shortlist", "Applied", "Interview", "Offer", "Rejected", "Not hiring"],
+      template: "Website:\nCareers page:\nRoles to apply for:\nContact person:\nApplied on:\nNotes:\n", items: [] },
+    { key: "applications", type: "list", title: "Jobs and internships",
+      statuses: ["Preparing", "Applied", "Interview", "Offer", "Rejected", "Withdrawn"],
+      template: "Company:\nRole:\nLink:\nDeadline:\nCV version:\nContact:\nNotes:\n",
+      items: [
+        ["Logitech (Cork): Data Science Intern, 12-month contract", "Preparing", "", "Final CV PDF needed\nNotes:\n"],
+        ["University of Limerick: Grammatical Evolution internship with Prof. Conor Ryan (Lero)", "Preparing", "", "Follow up once final results are out\nNotes:\n"]
+      ] },
+    { key: "people", type: "list", title: "People and contacts",
+      statuses: ["Warm", "Follow up due", "Dormant"],
+      template: "Role:\nHow we met:\nLast contact:\nNext step:\nNotes:\n",
+      items: [
+        ["Tim Crowe (CEO and co-founder, WrxFlo)", "Warm", "", "Met at a UL@Work talk, connected on LinkedIn\nIdea: short call about a real operational problem for the MSc dissertation\nNotes:\n"],
+        ["Jennifer Kelly (COO and co-founder, WrxFlo)", "Warm", "", "Engaged with my LinkedIn post\nNotes:\n"],
+        ["Conor Ryan (Deputy Director of Lero, CS6271)", "Warm", "", "Invited me to apply for a Grammatical Evolution internship\nNotes:\n"],
+        ["Pepijn Van de Ven (MSc supervisor, UL)", "Warm", "", "Agreed by email to supervise the dissertation\nNotes:\n"],
+        ["Ciaran Eising (UL)", "Warm", "", "Met his researchers Hayes and Ruan\nNotes:\n"]
+      ] },
+    { key: "papers", type: "list", title: "Papers and dissertation",
+      statuses: ["Idea", "Drafting", "Submitted", "Accepted"],
+      template: "Venue:\nDeadline:\nCo-authors:\nStatus notes:\n",
+      items: [
+        ["MSc dissertation: predicting availability for a digital health intervention", "Idea", "", "Supervisor: Pepijn Van de Ven\nSecond reader: Ciaran Eising (wanted)\nNotes:\n"],
+        ["Paper 1 (goal: two papers during the MSc year)", "Idea", "", "Venue:\nNotes:\n"],
+        ["Paper 2", "Idea", "", "Venue:\nNotes:\n"]
+      ] },
+    { key: "projects", type: "list", title: "Portfolio projects",
+      statuses: ["Idea", "Building", "Live"],
+      template: "Stack:\nRepo:\nSite link:\nWhat it shows:\n",
+      items: [
+        ["Azure end-to-end data platform (Spotify, medallion architecture)", "Live", "", ""],
+        ["CDC lakehouse (Databricks, dbt, Airflow, Delta Lake)", "Live", "", ""],
+        ["Agentic AI data agent (LangGraph, LangChain)", "Live", "", ""],
+        ["Real-time ride-booking streaming pipeline", "Live", "", ""],
+        ["Agentic AI project 2", "Idea", "", ""],
+        ["Agentic AI project 3", "Idea", "", ""],
+        ["Machine learning project 1", "Idea", "", ""],
+        ["Machine learning project 2", "Idea", "", ""],
+        ["Data analytics project", "Idea", "", ""]
+      ] },
+    { key: "permit", type: "text", title: "Permit and visa (CSEP)",
+      text: "Critical Skills Employment Permit\n  Goal: sponsorship, move from business analyst to engineering early\n  Checks to do\n    current minimum salary for my occupation\n    my occupation on the eligible list\n    employer requirements\n    how study time in Ireland counts\nQuestions to ask employers\n  do you sponsor a permit\n  do you hire graduates on sponsorship\n" },
+    { key: "inbox", type: "text", title: "Inbox",
+      text: "Paste anything here and sort it later\n" }
+  ];
+
+  async function createStructure() {
+    let made = 0;
+    for (let k = 0; k < PRESETS.length; k++) {
+      const p = PRESETS[k];
+      if (sections.some(function (s) { return s.id === p.key; })) continue;
+      if (p.type === "text") {
+        await fsMod.setDoc(fsMod.doc(db, "private", "s_" + p.key), { text: p.text, updated: fsMod.serverTimestamp() });
+        sections.push({ id: p.key, title: p.title });
+      } else {
+        const batch = fsMod.writeBatch(db);
+        const list = p.items.map(function (it) {
+          const id = newId();
+          batch.set(fsMod.doc(db, "private", "i_" + id), { text: it[3], updated: fsMod.serverTimestamp() });
+          return { id: id, title: it[0], status: it[1], due: it[2] };
+        });
+        batch.set(fsMod.doc(db, "private", "l_" + p.key), { items: list, updated: fsMod.serverTimestamp() });
+        await batch.commit();
+        sections.push({ id: p.key, title: p.title, type: "list", statuses: p.statuses, template: p.template });
+      }
+      made++;
+    }
+    await saveIndex();
+    return made;
+  }
+
   async function load() {
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
-      sections.forEach(function (s) { if (s.type === "list") makeListSection(s); else makeSection(s, false); });
+      sections.forEach(function (s) { if (s.type === "list") makeListSection(s); else if (s.type === "table") makeTableSection(s); else makeSection(s, false); });
       $("v-note").textContent = "";
       show("v-status", false); show("v-signin", false); show("v-app", true);
     } catch (e) {
@@ -503,8 +931,30 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
   });
   $("v-out-btn").addEventListener("click", function () { authMod.signOut(auth); });
+  $("v-struct-btn").addEventListener("click", async function () {
+    $("v-note").textContent = "Creating...";
+    try {
+      const made = await createStructure();
+      await load();
+      $("v-note").textContent = made ? "Created " + made + " sections." : "Everything already exists.";
+    } catch (e) {
+      $("v-note").textContent = "Could not create the structure.";
+    }
+  });
+  $("v-addtable-btn").addEventListener("click", async function () {
+    const sec = { id: Date.now().toString(36), title: "New table", type: "table" };
+    try {
+      sections.push(sec);
+      await saveIndex();
+      makeTableSection(sec);
+      $("v-note").textContent = "";
+    } catch (e) {
+      sections.pop();
+      $("v-note").textContent = "Could not add table.";
+    }
+  });
   $("v-addlist-btn").addEventListener("click", async function () {
-    const sec = { id: Date.now().toString(36), title: "New list", type: "list" };
+    const sec = { id: Date.now().toString(36), title: "New list", type: "list", statuses: ["To do", "In progress", "Done"], template: "" };
     try {
       sections.push(sec);
       await saveIndex();

@@ -88,7 +88,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         a.textContent = parts[i];
         span.appendChild(a);
       } else if (parts[i]) {
-        addScores(span, parts[i]);
+        addMarks(span, parts[i]);
       }
     }
   }
@@ -97,6 +97,20 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     "dark red": ["#8b0000", "#ffffff"], "light red": ["#ff7070", "#000000"], "orange": ["#ff9f1c", "#000000"],
     "yellow": ["#ffe14d", "#000000"], "green": ["#3ecf6a", "#000000"]
   };
+  // "~~closed call~~" in a line is shown struck through and dimmed
+  function addMarks(span, text) {
+    const bits = text.split(/~~(.+?)~~/g);
+    for (let i = 0; i < bits.length; i++) {
+      if (i % 2 === 1) {
+        const gone = document.createElement("s");
+        gone.style.opacity = "0.65";
+        gone.textContent = bits[i];
+        span.appendChild(gone);
+      } else if (bits[i]) {
+        addScores(span, bits[i]);
+      }
+    }
+  }
   function addScores(span, text) {
     const bits = text.split(/(\(\d{1,2}(?:-\d{1,2})?\/10 (?:dark red|light red|orange|yellow|green)\))/g);
     for (let i = 0; i < bits.length; i++) {

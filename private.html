@@ -6,10 +6,19 @@ sitemap: false
 noindex: true
 ---
 <style>
-/* Void page text size: change the 10px below to make everything bigger or smaller */
-#v-app { --vs: 14px; }
-#v-app, #v-app * { font-size: var(--vs) !important; line-height: 1.45; }
-#v-app .ol-text, #v-app .ol-num { font-weight: 500; }
+/* Void page text sizes: same four steps as rest of site (values are at the end of glass.css) */
+#v-app { font-size: var(--t-15); line-height: 1.5; }
+#v-app .outline { font-size: var(--t-15); }
+#v-app strong { font-size: var(--t-17) !important; font-weight: 600; }
+#v-app .outline > details.ol > summary { font-size: var(--t-16); font-weight: 600; }
+#v-app .ol .outline > details.ol > summary,
+#v-app .ol details.ol > summary { font-size: var(--t-15) !important; font-weight: 500; }
+#v-app button, #v-app select, #v-app table, #v-app th, #v-app td, #v-app p,
+#v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text),
+#v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text) span { font-size: var(--t-14) !important; }
+#v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text) { font-weight: 400; }
+/* 16px in typing boxes stops iPhone from zooming in when you tap one */
+#v-app input, #v-app textarea { font-size: var(--t-16) !important; }
 </style>
 <section class="block wrap">
   <p id="v-status">Loading...</p>

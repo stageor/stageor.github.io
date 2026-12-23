@@ -322,12 +322,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Research", "Other", "Cleanup"];
   const GROUP_RULES = [
     ["Suffering Room", /^Today|^Things to accomplish/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Study", /^Master|^Countries$|^Scholarships$|^Exams/], ["Research", /^Papers|^Portfolio/],
-    ["Notes", /^Inbox/], ["Cleanup", /^Empty box/]
+    ["Cleanup", /^Empty box/]
   ];
   function defaultGroup(sec) {
     for (let i = 0; i < GROUP_RULES.length; i++) if (GROUP_RULES[i][1].test(sec.title || "")) return GROUP_RULES[i][0];
@@ -1609,9 +1609,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         ["Data analytics project", "Idea", "", ""]
       ] },
     { key: "permit", type: "text", title: "Permit and visa (CSEP)",
-      text: "Critical Skills Employment Permit\n  Goal: sponsorship, move from business analyst to engineering early\n  Checks to do\n    current minimum salary for my occupation\n    my occupation on the eligible list\n    employer requirements\n    how study time in Ireland counts\nQuestions to ask employers\n  do you sponsor a permit\n  do you hire graduates on sponsorship\n" },
-    { key: "inbox", type: "text", title: "Inbox",
-      text: "Paste anything here and sort it later\n" }
+      text: "Critical Skills Employment Permit\n  Goal: sponsorship, move from business analyst to engineering early\n  Checks to do\n    current minimum salary for my occupation\n    my occupation on the eligible list\n    employer requirements\n    how study time in Ireland counts\nQuestions to ask employers\n  do you sponsor a permit\n  do you hire graduates on sponsorship\n" }
   ];
 
   async function createStructure() {

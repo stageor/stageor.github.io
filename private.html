@@ -85,6 +85,7 @@ noindex: true
 #v-app .vd-flow text { fill: var(--ink); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
 @media (max-width: 640px) { #v-app .vd-flow { margin-left: 0; } }
 #v-app .vd-level { flex: none; width: 62px; font-size: 14px; text-align: right; }
+#v-app #v-banner { display: block; width: 100%; max-width: 892px; height: auto; margin: 0 auto 24px; border-radius: 14px; }
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
 #v-app #v-expand-bar[hidden] { display: none; }
@@ -109,6 +110,7 @@ noindex: true
     <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
   <div id="v-app" hidden>
+    <img id="v-banner" src="{{ '/assets/images/hiring-steps.png' | relative_url }}" alt="Cartoon of hiring a software engineer: screening call, DSA round, take-home task, system design, behavioral interview, culture fit, rejected" width="892" height="376" loading="lazy">
     <div id="v-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"></div>
     <div id="v-layout">
       <details id="v-toc" open>

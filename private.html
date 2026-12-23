@@ -1373,6 +1373,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const mins = Math.max(0, Math.floor((to - from) / 60000));
     return (Math.max(0, to - from) / 3600000).toFixed(2) + " hours (" + Math.floor(mins / 60) + " h " + (mins % 60) + " min)";
   }
+  function timeLine(t) {
+    const parts = ["Added: " + fullTime(t.added)];
+    if (t.done) parts.push("Done: " + fullTime(t.done), "Time taken: " + hoursBetween(t.added, t.done));
+    else parts.push("Open for: " + hoursBetween(t.added, Date.now()));
+    return parts.join(" | ");
+  }
   function makeChecklistSection(sec) {
     const ref = fsMod.doc(db, "private", "k_" + sec.id);
     const FIELD = "flex:1 1 200px;min-width:0;padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
@@ -1457,19 +1463,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           name.style.cssText = "cursor:pointer" + (t.done ? ";text-decoration:line-through;opacity:0.65" : "");
           body.appendChild(name);
         }
-        const lines = ["Added: " + fullTime(t.added)];
-        if (t.done) lines.push("Done: " + fullTime(t.done), "Time taken: " + hoursBetween(t.added, t.done));
-        lines.forEach(function (x) {
-          const l = el("div", "", x);
-          l.style.cssText = "font-size:6pt;line-height:1.4;opacity:0.75";
-          body.appendChild(l);
-        });
-        if (!t.done) {
-          const live = el("div", "", "Open for: " + hoursBetween(t.added, Date.now()));
-          live.dataset.added = t.added;
-          live.style.cssText = "font-size:6pt;line-height:1.4;opacity:0.75";
-          body.appendChild(live);
-        }
+        // times stay on one line; text shrinks on a phone so the line still fits
+        const times = el("div", "", timeLine(t));
+        times.style.cssText = "font-size:min(6pt,1.4vw);line-height:1.4;opacity:0.75;white-space:nowrap;overflow-x:auto";
+        if (!t.done) times.dataset.open = t.id;
+        body.appendChild(times);
         edit.addEventListener("click", function () {
           if (editId !== t.id) { editId = t.id; listBox.textContent = ""; draw(); return; }
           const text = box.value.trim();
@@ -1494,8 +1492,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
     const timer = setInterval(function () {
       if (!wrap.isConnected) { clearInterval(timer); return; }
-      listBox.querySelectorAll("[data-added]").forEach(function (x) {
-        x.textContent = "Open for: " + hoursBetween(Number(x.dataset.added), Date.now());
+      listBox.querySelectorAll("[data-open]").forEach(function (x) {
+        const t = items.filter(function (y) { return y.id === x.dataset.open; })[0];
+        if (t) x.textContent = timeLine(t);
       });
     }, 30000);
     form.addEventListener("submit", function (e) {

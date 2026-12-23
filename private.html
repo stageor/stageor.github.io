@@ -322,9 +322,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Today", "Thesis", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Today", /^Today/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Suffering Room", /^Today|^Things to accomplish/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Study", /^Master|^Countries$|^Scholarships$|^Exams/], ["Research", /^Papers|^Portfolio/],
     ["Notes", /^Inbox/], ["Cleanup", /^Empty box/]
@@ -1363,6 +1363,182 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
+  // ---- checklist: tick strikes task through, saves exact time and counts hours since it was added ----
+  function fullTime(ms) {
+    const d = new Date(ms);
+    return d.toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric" }) + ", " +
+      d.toLocaleTimeString("en-IE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  }
+  function hoursBetween(from, to) {
+    const mins = Math.max(0, Math.floor((to - from) / 60000));
+    return (Math.max(0, to - from) / 3600000).toFixed(2) + " hours (" + Math.floor(mins / 60) + " h " + (mins % 60) + " min)";
+  }
+  function makeChecklistSection(sec) {
+    const ref = fsMod.doc(db, "private", "k_" + sec.id);
+    const FIELD = "flex:1 1 200px;min-width:0;padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.25);border-radius:10px";
+    let items = [];
+    let ready = false;
+    let editId = "";
+    const wrap = el("div");
+    wrap.style.cssText = "margin-bottom:22px";
+    const bar = el("div");
+    bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
+    const title = el("strong", "", sec.title);
+    title.style.cssText = "flex:1 1 200px;font-size:1.05em";
+    const titleInput = el("input");
+    titleInput.type = "text"; titleInput.hidden = true; titleInput.style.cssText = FIELD;
+    titleInput.setAttribute("aria-label", "Checklist name");
+    const renameBtn = button("Rename");
+    const renameSave = button("Save name", true);
+    const delBtn = button("Delete checklist");
+    [title, titleInput, renameBtn, renameSave, delBtn].forEach(function (x) { bar.appendChild(x); });
+    const form = el("form");
+    form.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px";
+    const input = el("input");
+    input.type = "text"; input.placeholder = "New task"; input.style.cssText = FIELD;
+    input.setAttribute("aria-label", "New task");
+    const addBtn = button("Add task");
+    addBtn.type = "submit";
+    form.appendChild(input); form.appendChild(addBtn);
+    const note = el("p");
+    note.setAttribute("role", "status");
+    note.style.cssText = "margin:8px 0;min-height:1.5em";
+    const listBox = el("div");
+    [bar, form, note, listBox].forEach(function (x) { wrap.appendChild(x); });
+
+    function count() {
+      const done = items.filter(function (t) { return t.done; }).length;
+      note.textContent = done + " of " + items.length + " done";
+    }
+    // screen changes only after save worked, so a tick on screen is always a saved tick
+    let queue = Promise.resolve(true);
+    function change(make) {
+      queue = queue.then(async function () {
+        const next = make(items);
+        try {
+          await fsMod.setDoc(ref, { items: next, updated: fsMod.serverTimestamp() });
+          items = next; draw(); return true;
+        } catch (e) { draw(); note.textContent = "Could not save. Try again."; return false; }
+      });
+      return queue;
+    }
+    function patch(id, values) {
+      return change(function (list) {
+        return list.map(function (t) { return t.id === id ? Object.assign({}, t, values) : t; });
+      });
+    }
+    function draw() {
+      const kept = editId && listBox.querySelector("input[type=text]") ? listBox.querySelector("input[type=text]").value : null;
+      listBox.textContent = "";
+      items.forEach(function (t) {
+        const row = el("div");
+        row.style.cssText = "display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.12)";
+        const tick = el("input");
+        tick.type = "checkbox"; tick.checked = !!t.done; tick.id = "ck-" + t.id;
+        tick.style.cssText = "width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#3fb85a;cursor:pointer";
+        tick.addEventListener("change", function () {
+          tick.disabled = true;
+          patch(t.id, { done: tick.checked ? Date.now() : 0 });
+        });
+        const body = el("div");
+        body.style.cssText = "flex:1 1 200px;min-width:0;overflow-wrap:anywhere";
+        const edit = button(editId === t.id ? "Save" : "Edit");
+        const del = button("Delete");
+        let box = null;
+        if (editId === t.id) {
+          box = el("input");
+          box.type = "text"; box.value = kept !== null ? kept : t.text; box.style.cssText = FIELD + ";width:100%";
+          box.setAttribute("aria-label", "Task");
+          box.addEventListener("keydown", function (e) { if (e.key === "Enter") edit.click(); });
+          body.appendChild(box);
+        } else {
+          const name = el("label", "", t.text);
+          name.htmlFor = tick.id;
+          name.style.cssText = "cursor:pointer" + (t.done ? ";text-decoration:line-through;opacity:0.65" : "");
+          body.appendChild(name);
+        }
+        const lines = ["Added: " + fullTime(t.added)];
+        if (t.done) lines.push("Done: " + fullTime(t.done), "Time taken: " + hoursBetween(t.added, t.done));
+        lines.forEach(function (x) {
+          const l = el("div", "", x);
+          l.style.cssText = "font-size:0.9em;opacity:0.75";
+          body.appendChild(l);
+        });
+        if (!t.done) {
+          const live = el("div", "", "Open for: " + hoursBetween(t.added, Date.now()));
+          live.dataset.added = t.added;
+          live.style.cssText = "font-size:0.9em;opacity:0.75";
+          body.appendChild(live);
+        }
+        edit.addEventListener("click", function () {
+          if (editId !== t.id) { editId = t.id; listBox.textContent = ""; draw(); return; }
+          const text = box.value.trim();
+          if (!text) return;
+          patch(t.id, { text: text }).then(function (ok) { if (ok) { editId = ""; draw(); } });
+        });
+        del.addEventListener("click", function () {
+          if (del.textContent === "Delete") {
+            del.textContent = "Sure? Click again";
+            setTimeout(function () { del.textContent = "Delete"; }, 4000);
+            return;
+          }
+          change(function (list) { return list.filter(function (x) { return x.id !== t.id; }); });
+        });
+        const acts = el("div");
+        acts.style.cssText = "display:flex;gap:10px;margin-left:auto";
+        acts.appendChild(edit); acts.appendChild(del);
+        [tick, body, acts].forEach(function (x) { row.appendChild(x); });
+        listBox.appendChild(row);
+      });
+      count();
+    }
+    const timer = setInterval(function () {
+      if (!wrap.isConnected) { clearInterval(timer); return; }
+      listBox.querySelectorAll("[data-added]").forEach(function (x) {
+        x.textContent = "Open for: " + hoursBetween(Number(x.dataset.added), Date.now());
+      });
+    }, 30000);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text || !ready) return;
+      const task = { id: newId(), text: text, added: Date.now(), done: 0 };
+      input.value = "";
+      change(function (list) { return list.concat([task]); }).then(function (ok) { if (!ok && !input.value) input.value = text; });
+    });
+    renameBtn.addEventListener("click", function () {
+      titleInput.value = sec.title;
+      title.hidden = true; titleInput.hidden = false; renameBtn.hidden = true; renameSave.hidden = false;
+    });
+    renameSave.addEventListener("click", async function () {
+      sec.title = titleInput.value.trim() || "Untitled";
+      title.textContent = sec.title;
+      title.hidden = false; titleInput.hidden = true; renameBtn.hidden = false; renameSave.hidden = true;
+      try { await saveIndex(); } catch (e) { note.textContent = "Could not save name."; }
+    });
+    delBtn.addEventListener("click", async function () {
+      if (delBtn.textContent === "Delete checklist") {
+        delBtn.textContent = "Sure? Click again";
+        setTimeout(function () { delBtn.textContent = "Delete checklist"; }, 4000);
+        return;
+      }
+      try {
+        sections = sections.filter(function (x) { return x.id !== sec.id; });
+        await saveIndex();
+        await fsMod.deleteDoc(ref);
+        wrap.remove();
+      } catch (e) { note.textContent = "Could not delete."; }
+    });
+
+    $("v-sections").appendChild(wrap);
+    fsMod.getDoc(ref).then(function (snap) {
+      items = snap.exists() ? (snap.data().items || []) : [];
+      ready = true;
+      draw();
+    }).catch(function () { note.textContent = "Could not load this checklist."; });
+    return wrap;
+  }
+
   // ready-made structure for job search, PhD search and study, created once with one click
   const PRESETS = [
     { key: "today", type: "text", title: "Today and this week",
@@ -1464,15 +1640,34 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return made;
   }
 
+  // runs once: old "Today" tab becomes "Suffering Room" and gets its checklist
+  async function openSufferingRoom() {
+    const old = sections.filter(function (s) { return s.group === "Today"; });
+    if (!old.length) return;
+    if (!sections.some(function (s) { return s.type === "checklist"; })) {
+      const id = newId();
+      const now = Date.now();
+      const items = ["Build the website specifically for PhD", "Build the website specifically for job",
+        "Build the website specifically for PhD applications", "Build the website specifically for semester preparation"]
+        .map(function (t) { return { id: newId(), text: t, added: now, done: 0 }; });
+      await fsMod.setDoc(fsMod.doc(db, "private", "k_" + id), { items: items, updated: fsMod.serverTimestamp() });
+      sections.unshift({ id: id, title: "Things to accomplish", type: "checklist", group: "Suffering Room" });
+    }
+    old.forEach(function (s) { s.group = "Suffering Room"; });
+    if (activeGroup === "Today") activeGroup = "Suffering Room";
+    await saveIndex();
+  }
+
   async function load() {
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
+      await openSufferingRoom();
       sections.forEach(function (s) { if (!s.group) s.group = defaultGroup(s); });
       wraps = {};
       sections.forEach(function (s) {
-        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : makeSection(s, false);
+        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : makeSection(s, false);
         register(s, w);
       });
       renderTabs(); applyGroup();

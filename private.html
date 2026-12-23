@@ -322,11 +322,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Research", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Other", "Cleanup"];
   const GROUP_RULES = [
     ["Suffering Room", /^Today|^Things to accomplish/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
-    ["Study", /^Master|^Countries$|^Scholarships$|^Exams/], ["Research", /^Papers|^Portfolio/],
+    ["Study", /^Master|^Countries$|^Scholarships$|^Exams/],
     ["Cleanup", /^Empty box/]
   ];
   function defaultGroup(sec) {
@@ -1585,28 +1585,6 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         ["Conor Ryan (Deputy Director of Lero, CS6271)", "Warm", "", "Invited me to apply for a Grammatical Evolution internship\nNotes:\n"],
         ["Pepijn Van de Ven (MSc supervisor, UL)", "Warm", "", "Agreed by email to supervise the dissertation\nNotes:\n"],
         ["Ciaran Eising (UL)", "Warm", "", "Met his researchers Hayes and Ruan\nNotes:\n"]
-      ] },
-    { key: "papers", type: "list", title: "Papers and dissertation",
-      statuses: ["Idea", "Drafting", "Submitted", "Accepted"],
-      template: "Venue:\nDeadline:\nCo-authors:\nStatus notes:\n",
-      items: [
-        ["MSc dissertation: predicting availability for a digital health intervention", "Idea", "", "Supervisor: Pepijn Van de Ven\nSecond reader: Ciaran Eising (wanted)\nNotes:\n"],
-        ["Paper 1 (goal: two papers during the MSc year)", "Idea", "", "Venue:\nNotes:\n"],
-        ["Paper 2", "Idea", "", "Venue:\nNotes:\n"]
-      ] },
-    { key: "projects", type: "list", title: "Portfolio projects",
-      statuses: ["Idea", "Building", "Live"],
-      template: "Stack:\nRepo:\nSite link:\nWhat it shows:\n",
-      items: [
-        ["Azure end-to-end data platform (Spotify, medallion architecture)", "Live", "", ""],
-        ["CDC lakehouse (Databricks, dbt, Airflow, Delta Lake)", "Live", "", ""],
-        ["Agentic AI data agent (LangGraph, LangChain)", "Live", "", ""],
-        ["Real-time ride-booking streaming pipeline", "Live", "", ""],
-        ["Agentic AI project 2", "Idea", "", ""],
-        ["Agentic AI project 3", "Idea", "", ""],
-        ["Machine learning project 1", "Idea", "", ""],
-        ["Machine learning project 2", "Idea", "", ""],
-        ["Data analytics project", "Idea", "", ""]
       ] },
     { key: "permit", type: "text", title: "Permit and visa (CSEP)",
       text: "Critical Skills Employment Permit\n  Goal: sponsorship, move from business analyst to engineering early\n  Checks to do\n    current minimum salary for my occupation\n    my occupation on the eligible list\n    employer requirements\n    how study time in Ireland counts\nQuestions to ask employers\n  do you sponsor a permit\n  do you hire graduates on sponsorship\n" }

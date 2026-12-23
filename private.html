@@ -167,7 +167,23 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
   // each line is one item; two spaces of indent = one level deeper
   // numbering is added by the page, same outline look as Study Notes
+  // "[title](link)" in a line is shown as title that opens link
   function addText(span, text) {
+    const named = text.split(/\[([^\[\]]+)\]\((https?:\/\/[^\s)]+)\)/g);
+    if (named.length > 1) {
+      for (let i = 0; i < named.length; i += 3) {
+        if (named[i]) addText(span, named[i]);
+        if (i + 2 >= named.length) break;
+        const a = document.createElement("a");
+        a.className = "ol-link";
+        a.href = named[i + 2];
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = named[i + 1];
+        span.appendChild(a);
+      }
+      return;
+    }
     const parts = text.split(/(https?:\/\/[^\s]+)/g);
     for (let i = 0; i < parts.length; i++) {
       if (i % 2 === 1) {
@@ -2097,7 +2113,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
       await openSufferingRoom();
-      sections.forEach(function (s) { if (!s.group) s.group = defaultGroup(s); });
+      sections.forEach(function (s) {
+        if (!s.group) s.group = defaultGroup(s);
+        // tab names that exist only in database get their own tab, before Thesis
+        if (GROUPS.indexOf(s.group) === -1) GROUPS.splice(GROUPS.indexOf("Thesis"), 0, s.group);
+      });
       wraps = {};
       sections.forEach(function (s) {
         const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : s.type === "dsa" ? makeDsaSection(s) : makeSection(s, false);

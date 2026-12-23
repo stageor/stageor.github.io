@@ -698,8 +698,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
     wrap.appendChild(bar); wrap.appendChild(view); wrap.appendChild(area); wrap.appendChild(note);
 
-    // sections in Strategy tab are shown as cards, all others as outline
-    function paint() { if (sec.group === "Strategy") drawCards(view, current); else render(view, current); }
+    // text that starts with "@wide" is shown as cards, all other text as outline
+    function paint() { if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current); }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
       saveBtn.hidden = !on; cancelBtn.hidden = !on; editBtn.hidden = on; delBtn.hidden = on;

@@ -54,6 +54,7 @@ noindex: true
 #v-app .vc-card li { margin: 3px 0; font-size: 14px; line-height: 1.45; }
 #v-app .vc-body { display: grid; gap: 14px; }
 #v-app .vc-card.wide .vc-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; }
+#v-app .v-advice { color: #8c8c91; font-style: italic; font-weight: 400; }
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
 #v-app #v-expand-bar[hidden] { display: none; }
@@ -158,7 +159,19 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     "yellow": ["#ffe14d", "#000000"], "green": ["#3ecf6a", "#000000"]
   };
   // "~~closed call~~" in a line is shown struck through and dimmed
+  // "[[advice]]" in a line is shown in brackets, grey and italic
   function addMarks(span, text) {
+    const notes = text.split(/\[\[(.+?)\]\]/g);
+    if (notes.length > 1) {
+      notes.forEach(function (t, i) {
+        if (i % 2 === 0) { if (t) addMarks(span, t); return; }
+        const tip = document.createElement("em");
+        tip.className = "v-advice";
+        tip.textContent = "(" + t + ")";
+        span.appendChild(tip);
+      });
+      return;
+    }
     const bits = text.split(/~~(.+?)~~/g);
     for (let i = 0; i < bits.length; i++) {
       if (i % 2 === 1) {
@@ -253,7 +266,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       row.appendChild(el("div", "", d[0])); row.appendChild(track); row.appendChild(el("div", "", d[2]));
       box.appendChild(row);
     });
-    if (foot) box.appendChild(el("div", "vb-foot", foot));
+    if (foot) { const f = el("div", "vb-foot"); addText(f, foot); box.appendChild(f); }
   }
   // table: first line is the heading row, "|" splits the cells
   function drawTable(box, lines) {

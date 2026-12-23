@@ -343,6 +343,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     placeCharts();
+    placePermitCharts();
     renderToc();
   }
   // table of contents: every section, grouped by tab
@@ -356,7 +357,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     try { localStorage.setItem("void-tab", sec.group); } catch (e) { /* ignore */ }
     renderTabs(); applyGroup();
     if (!wideScreen.matches) $("v-toc").open = false;
-    const w = wraps[sec.id];
+    let w = wraps[sec.id];
+    if (w && w.previousElementSibling && /charts$/.test(w.previousElementSibling.id)) w = w.previousElementSibling; // start at its pie charts
     if (w) window.scrollTo({ top: window.scrollY + w.getBoundingClientRect().top - 84, behavior: "instant" });
   }
   function renderToc() {
@@ -420,13 +422,16 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   // two pie charts above the QS top 500 list: name origin of faculty, country of universities
   const NAME_ORIGIN = [["Chinese (incl. Taiwan, HK, SG)", 813], ["English-speaking", 404], ["German / Austrian / Swiss", 346], ["Indian / South Asian", 339], ["Spanish / Latin American", 262], ["Arab / Middle Eastern", 220], ["Italian", 218], ["Dutch / Flemish", 153], ["Korean", 136], ["Polish / Czech / Balkan Slavic", 129], ["French", 123], ["Iranian / Persian", 105], ["Japanese", 101], ["Russian / East Slavic", 100], ["Greek", 89], ["Israeli / Jewish", 79], ["Nordic", 73], ["Southeast Asian", 73], ["Turkish", 68], ["Hungarian / Romanian", 67], ["Portuguese / Brazilian", 55], ["Finnish / Baltic", 52], ["Irish", 37], ["African / other", 20], ["Vietnamese", 17]];
   const UNI_COUNTRY = [["United States", 71], ["United Kingdom", 46], ["China (mainland)", 33], ["Germany", 30], ["Australia", 28], ["Canada", 18], ["Italy", 15], ["Spain", 15], ["France", 14], ["Japan", 13], ["South Korea", 13], ["Netherlands", 13], ["Malaysia", 10], ["India", 10], ["Russia", 9], ["Switzerland", 8], ["Taiwan", 8], ["New Zealand", 8], ["Sweden", 8], ["Belgium", 7], ["Finland", 7], ["Hong Kong", 6], ["Ireland", 6], ["United Arab Emirates", 6], ["Turkiye", 6], ["Saudi Arabia", 5], ["Denmark", 5], ["South Africa", 5], ["Austria", 5], ["Indonesia", 5], ["Portugal", 5], ["Brazil", 4], ["Israel", 4], ["Iran", 4], ["Chile", 3], ["Norway", 3], ["Kazakhstan", 3], ["Colombia", 3], ["Czechia", 3], ["Poland", 3], ["Greece", 3], ["Singapore", 2], ["Argentina", 2], ["Qatar", 2], ["Mexico", 2], ["Thailand", 2], ["Macao", 2], ["Jordan", 2], ["Egypt", 2], ["Pakistan", 2], ["Lebanon", 1], ["Oman", 1], ["Peru", 1], ["Estonia", 1], ["Philippines", 1], ["Brunei", 1], ["Luxembourg", 1], ["Lithuania", 1], ["Belarus", 1], ["Cyprus", 1], ["Uzbekistan", 1], ["Vietnam", 1], ["Costa Rica", 1]];
+  // employment permits 2025. Sector numbers: government table "Permits by sector 2025". Sponsor sizes: counted from the company table on this page
+  const PERMIT_SECTOR = [["Health and social care", 7948], ["Tech and communication", 3630], ["Hotels, restaurants and food service", 3499], ["Manufacturing (food, pharma, medical devices, electronics)", 3105], ["Other services", 2087], ["Construction", 2031], ["Farming, forestry and fishing", 1915], ["Professional, scientific and consulting", 1455], ["Finance and insurance", 1424], ["Transport and storage", 1363], ["Shops and wholesale", 622], ["Arts, entertainment and recreation", 593], ["Education", 464], ["Electricity and gas", 342], ["No sector entered", 186], ["Mining and quarrying", 98], ["Admin and support services", 94], ["Water and waste", 86], ["Public administration", 54], ["Real estate", 40], ["Private households", 8]];
+  const PERMIT_SPONSOR = [["Just 1 permit all year, 4,740 companies:", 4740], ["2 to 5 permits, 2,636 companies:", 7276], ["6 to 10 permits, 478 companies:", 3585], ["11 to 20 permits, 242 companies:", 3563], ["21 to 50 permits, 165 companies:", 5258], ["51 to 100 permits, 48 companies:", 3436], ["Over 100 permits, 19 companies:", 3184]];
   const PIE_COLOURS = ["#5aa0f0", "#f58a4f", "#2fcfa8", "#f2b72e", "#f08fb8", "#3fb85a", "#9a84f0", "#ef6a6b", "#9a9a9a"];
   function makePie(heading, unit, full, noteText) {
     const total = full.reduce(function (a, x) { return a + x[1]; }, 0);
     const top = full.slice(0, 8);
     const rest = full.slice(8);
     const restSum = rest.reduce(function (a, x) { return a + x[1]; }, 0);
-    const slices = top.concat([["All other (" + rest.length + " groups)", restSum]]);
+    const slices = rest.length ? top.concat([["All other (" + rest.length + " groups)", restSum]]) : top;
     const NS = "http://www.w3.org/2000/svg";
     const box = document.createElement("div");
     box.style.cssText = "flex:1 1 320px;min-width:280px";
@@ -517,6 +522,22 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     if (box.nextSibling !== w || box.parentNode !== w.parentNode) w.parentNode.insertBefore(box, w);
     box.style.display = w.style.display === "none" ? "none" : "flex";
   }
+  // two pie charts above permits table: industry of each permit, size of company that got it
+  function placePermitCharts() {
+    let box = $("v-permit-charts");
+    if (!box) {
+      box = document.createElement("div");
+      box.id = "v-permit-charts";
+      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(255,255,255,0.2);border-radius:12px";
+      box.appendChild(makePie("Which industry did the permits go to?", "permits", PERMIT_SECTOR, "31,044 permits in 2025, official government sectors. Tech, finance and professional services together are 6,509 permits, about 1 in 5. This is the share of permits, not your personal chance."));
+      box.appendChild(makePie("How big a sponsor was the employer?", "permits", PERMIT_SPONSOR, "31,042 permits from the company table below. Only 232 companies (under 3%) got more than 20 permits each, but together they got 38% of all permits. More than half of the 8,328 companies got just one."));
+    }
+    const sec = sections.filter(function (s) { return /^Permits issued to companies/i.test(s.title || ""); })[0];
+    const w = sec && wraps[sec.id];
+    if (!w || !w.parentNode) { box.style.display = "none"; return; }
+    if (box.nextSibling !== w || box.parentNode !== w.parentNode) w.parentNode.insertBefore(box, w);
+    box.style.display = w.style.display === "none" ? "none" : "flex";
+  }
   function renderTabs() {
     const box = $("v-tabs");
     box.textContent = "";
@@ -555,6 +576,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       sections.splice(j, 0, sec);
       sections.forEach(function (x) { if (wraps[x.id]) $("v-sections").appendChild(wraps[x.id]); });
       placeCharts();
+      placePermitCharts();
       saveIndex().catch(function () { $("v-note").textContent = "Could not save the order."; });
     }
     up.addEventListener("click", function () { move(-1); });

@@ -55,6 +55,11 @@ noindex: true
 #v-app .vc-body { display: grid; gap: 14px; }
 #v-app .vc-card.wide .vc-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; }
 #v-app .v-advice { color: #8c8c91; font-style: italic; font-weight: 400; }
+#v-app .v-term { cursor: help; text-decoration: underline dotted rgba(255,255,255,0.35); text-underline-offset: 4px; }
+#v-app .v-term.on { color: var(--gold); text-decoration-color: var(--gold); }
+#v-tip { position: fixed; z-index: 60; width: min(400px, calc(100vw - 20px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; background: #1b1b1e; box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 15px; line-height: 1.5; }
+#v-tip .v-tip-name { font-size: 16px; font-weight: 600; color: var(--gold); }
+#v-tip .v-tip-label { margin-top: 8px; font-size: 14px; font-weight: 600; opacity: 0.7; }
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
 #v-app #v-expand-bar[hidden] { display: none; }
@@ -196,10 +201,107 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           SCORE_COLOURS[m[2]][0] + ";color:" + SCORE_COLOURS[m[2]][1];
         span.appendChild(b);
       } else if (bits[i]) {
-        span.appendChild(document.createTextNode(bits[i]));
+        addTerms(span, bits[i]);
       }
     }
   }
+  // ---- callouts: a topic shows what it does and how it helps at work, on hover or tap ----
+  // text is kept in private/help. "# Part name" starts a part, then "topic|what|at work|result"
+  let help = null, helpLoad = null, helpOn = false, helpPart = null;
+  function loadHelp() {
+    if (!helpLoad) helpLoad = fsMod.getDoc(fsMod.doc(db, "private", "help")).then(function (snap) {
+      const data = snap.exists() ? snap.data() : {};
+      help = [];
+      let part = null;
+      Object.keys(data).sort().forEach(function (k) {
+        String(data[k]).split("\n").forEach(function (line) {
+          if (line[0] === "#") {
+            const name = line.slice(1).trim().toLowerCase();
+            part = help.filter(function (p) { return p.name === name; })[0];
+            if (!part) { part = { name: name, terms: {} }; help.push(part); }
+            return;
+          }
+          const c = line.split("|");
+          if (c.length === 4 && part) part.terms[c[0].trim().toLowerCase()] = c;
+        });
+      });
+    }).catch(function () { help = null; helpLoad = null; });
+    return helpLoad;
+  }
+  function findHelp(text) {
+    const key = text.toLowerCase();
+    if (helpPart && Object.hasOwn(helpPart.terms, key)) return helpPart.terms[key];
+    for (let i = help.length - 1; i >= 0; i--) if (Object.hasOwn(help[i].terms, key)) return help[i].terms[key];
+    return null;
+  }
+  function addTerms(span, text) {
+    const plain = function (t) { if (t) span.appendChild(document.createTextNode(t)); };
+    if (!helpOn || !help) { plain(text); return; }
+    const m = text.match(/^(\s*)(.*?)(\s*\(\d+ h.*\)\s*|\s*)$/);
+    const found = m && m[2] ? findHelp(m[2]) : null;
+    if (found) {
+      plain(m[1]);
+      const term = document.createElement("span");
+      term.className = "v-term";
+      term.textContent = m[2];
+      term.help = found;
+      span.appendChild(term);
+      plain(m[3]);
+      return;
+    }
+    const seps = [": ", ", ", " and ", " or ", " with "];
+    for (let i = 0; i < seps.length; i++) {
+      const at = text.replace(/\(\d+ h.*$/, "").indexOf(seps[i]);
+      if (at === -1) continue;
+      addTerms(span, text.slice(0, at)); plain(seps[i]); addTerms(span, text.slice(at + seps[i].length));
+      return;
+    }
+    plain(text);
+  }
+  const tip = document.createElement("div");
+  tip.id = "v-tip"; tip.hidden = true; tip.setAttribute("role", "tooltip");
+  document.body.appendChild(tip);
+  let tipTerm = null, tipTimer = 0;
+  function placeTip() {
+    const r = tipTerm.getBoundingClientRect();
+    if (!r.width || r.bottom < 60 || r.top > window.innerHeight) { hideTip(); return; }
+    const w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(10, Math.min(r.left, document.documentElement.clientWidth - w - 10)) + "px";
+    const below = r.bottom + 8 + h <= window.innerHeight - 8;
+    tip.style.top = (below || r.top < h + 8 ? Math.max(8, Math.min(r.bottom + 8, window.innerHeight - h - 8)) : r.top - h - 8) + "px";
+  }
+  function showTip(term) {
+    clearTimeout(tipTimer);
+    if (tipTerm) tipTerm.classList.remove("on");
+    tipTerm = term;
+    term.classList.add("on");
+    tip.textContent = "";
+    [["", term.textContent], ["What it does", term.help[1]], ["At work", term.help[2]], ["Result", term.help[3]]].forEach(function (x, i) {
+      if (i) tip.appendChild(el("div", "v-tip-label", x[0]));
+      tip.appendChild(el("div", i ? "v-tip-text" : "v-tip-name", x[1]));
+    });
+    tip.hidden = false;
+    placeTip();
+  }
+  function hideTip() {
+    clearTimeout(tipTimer);
+    if (tipTerm) tipTerm.classList.remove("on");
+    tipTerm = null; tip.hidden = true;
+  }
+  const termOf = function (e) { return e.target.closest ? e.target.closest(".v-term") : null; };
+  document.addEventListener("mouseover", function (e) {
+    const t = termOf(e);
+    clearTimeout(tipTimer);
+    if (t) { if (t !== tipTerm) tipTimer = setTimeout(function () { showTip(t); }, tipTerm ? 60 : 180); }
+    else if (tipTerm && !tip.contains(e.target)) tipTimer = setTimeout(hideTip, 250);
+  });
+  document.addEventListener("click", function (e) {
+    const t = termOf(e);
+    if (t) requestAnimationFrame(function () { showTip(t); });
+    else if (!tip.contains(e.target)) hideTip();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideTip(); });
+  window.addEventListener("scroll", function () { if (tipTerm) placeTip(); }, { passive: true });
   function head(node, number) {
     const dot = document.createElement("span");
     dot.className = "ol-dot";
@@ -263,7 +365,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       fill.style.width = (100 * d[1] / max) + "%";
       track.appendChild(fill);
       if (mark !== null) { const k = el("div", "vb-mark"); k.style.left = (100 * mark / max) + "%"; track.appendChild(k); }
-      row.appendChild(el("div", "", d[0])); row.appendChild(track); row.appendChild(el("div", "", d[2]));
+      const label = el("div"); addText(label, d[0]); row.appendChild(label); row.appendChild(track); row.appendChild(el("div", "", d[2]));
       box.appendChild(row);
     });
     if (foot) { const f = el("div", "vb-foot"); addText(f, foot); box.appendChild(f); }
@@ -291,6 +393,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     let count = 0;
     for (let i = 0; i < list.length; i++) {
       const node = list[i];
+      if (helpOn && help && prefix === "") {
+        const name = node.text.toLowerCase();
+        helpPart = help.filter(function (p) { return !node.draw && name.indexOf(p.name) === 0; })[0] || null;
+      }
       if (node.draw) { parent.appendChild(drawing(node)); continue; }
       count++;
       const number = prefix + count;
@@ -742,7 +848,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     wrap.appendChild(bar); wrap.appendChild(view); wrap.appendChild(area); wrap.appendChild(note);
 
     // text that starts with "@wide" is shown as cards, all other text as outline
-    function paint() { if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
+    function paint() {
+      hideTip();
+      helpOn = sec.group === "Strategy"; // callouts only in this tab
+      if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
+      helpOn = false; helpPart = null;
       if (expandedTabs[sec.group]) openInside(view);
     }
     function editing(on) {
@@ -787,7 +897,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
 
     $("v-sections").appendChild(wrap);
-    fsMod.getDoc(dataRef(sec.id)).then(function (snap) {
+    fsMod.getDoc(dataRef(sec.id)).then(async function (snap) {
+      if (sec.group === "Strategy") await loadHelp();
       current = snap.exists() ? (snap.data().text || "") : "";
       paint();
       if (startEditing) editing(true);

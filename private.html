@@ -19,6 +19,31 @@ noindex: true
 #v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text) { font-weight: 400; }
 /* 16px in typing boxes stops iPhone from zooming in when you tap one */
 #v-app input, #v-app textarea { font-size: var(--t-16) !important; }
+/* drawings inside a section: @flow, @bars, @table */
+#v-app .vb { margin: 14px 0 26px; padding: 16px; border: 1px solid var(--rule); border-radius: 14px; color: var(--ink); font-size: var(--t-14); line-height: 1.45; }
+#v-app .vb-title { margin: 0 0 14px; font-size: var(--t-16) !important; font-weight: 600; text-align: center; }
+#v-app .vb-stage { margin: 0 auto; padding: 2px 14px; width: fit-content; color: var(--gold); font-weight: 600; text-align: center; }
+#v-app .vb-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; }
+#v-app .vb-box { flex: 1 1 150px; max-width: 300px; padding: 10px 12px; border: 1px solid rgba(255,255,255,0.28); border-radius: 10px; background: var(--glass); text-align: center; overflow-wrap: anywhere; }
+#v-app .vb-row.one .vb-box { max-width: 420px; }
+#v-app .vb-main { font-weight: 600; }
+#v-app .vb-sub { margin-top: 3px; color: var(--ink-soft); }
+#v-app .vb-tag { display: inline-block; margin-bottom: 4px; padding: 0 8px; border: 1px solid currentColor; border-radius: 999px; }
+#v-app .vb-done { border-color: #5f9e78; } #v-app .vb-done .vb-tag { color: #86c49e; }
+#v-app .vb-now { border: 2px solid var(--gold); } #v-app .vb-now .vb-tag { color: var(--accent-2); }
+#v-app .vb-ask { border-style: dashed; border-color: var(--accent); } #v-app .vb-ask .vb-tag { color: var(--accent); }
+#v-app .vb-stop { border-color: #c0706c; } #v-app .vb-stop .vb-tag { color: #dc9490; }
+#v-app .vb-arrow { padding: 3px 0; color: var(--ink-soft); text-align: center; }
+#v-app .vb-bar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 48px; gap: 10px; align-items: center; margin: 7px 0; }
+#v-app .vb-track { position: relative; height: 14px; border-radius: 4px; background: var(--glass); }
+#v-app .vb-fill { height: 100%; border-radius: 4px; background: #5b87b8; }
+#v-app .vb-mark { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink-soft); }
+#v-app .vb-foot { margin: 10px 0 0; color: var(--ink-soft); }
+#v-app .vb-scroll { overflow-x: auto; }
+#v-app .vb table { border-collapse: collapse; width: 100%; }
+#v-app .vb th, #v-app .vb td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 90px; }
+#v-app .vb th { color: var(--gold); font-weight: 600; }
+@media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
 </style>
 <section class="block wrap">
   <p id="v-status">Loading...</p>
@@ -138,10 +163,89 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     addText(txt, node.text);
     return [dot, num, txt];
   }
+  // ---- drawings: lines between "@flow", "@bars" or "@table" and "@end" ----
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  // flow: one line is one row, "||" puts boxes side by side, "::" starts small text in a box
+  // first sign of a box: + done, * now, ? decision, ! stop.  "=" is a stage name, ">" is text on the arrow
+  const BOX_KINDS = { "+": ["vb-done", "Done"], "*": ["vb-now", "Now"], "?": ["vb-ask", "Decision"], "!": ["vb-stop", "Stop"] };
+  function drawFlow(box, lines) {
+    let label = "", first = true;
+    lines.forEach(function (line) {
+      if (line[0] === ">") { label = line.slice(1).trim(); return; }
+      if (!first) box.appendChild(el("div", "vb-arrow", "\u2193" + (label ? " " + label : "")));
+      first = false; label = "";
+      if (line[0] === "=") { box.appendChild(el("div", "vb-stage", line.slice(1).trim())); return; }
+      const cells = line.split("||");
+      const row = el("div", "vb-row" + (cells.length === 1 ? " one" : ""));
+      cells.forEach(function (cell) {
+        let t = cell.trim();
+        const kind = BOX_KINDS[t[0]];
+        if (kind) t = t.slice(1).trim();
+        const parts = t.split("::");
+        const b = el("div", "vb-box" + (kind ? " " + kind[0] : ""));
+        if (kind) b.appendChild(el("div", "vb-tag", kind[1]));
+        b.appendChild(el("div", "vb-main", parts[0].trim()));
+        if (parts[1]) b.appendChild(el("div", "vb-sub", parts[1].trim()));
+        row.appendChild(b);
+      });
+      box.appendChild(row);
+    });
+  }
+  // bars: "name | number" lines, optional "max: 1", "mark: 0.5", "note: text"
+  function drawBars(box, lines) {
+    let max = 0, mark = null, foot = "";
+    const data = [];
+    lines.forEach(function (line) {
+      const m = line.match(/^(max|mark|note):\s*(.+)$/);
+      if (m && m[1] === "max") max = parseFloat(m[2]);
+      else if (m && m[1] === "mark") mark = parseFloat(m[2]);
+      else if (m) foot = m[2];
+      else { const p = line.split("|"); data.push([p[0].trim(), parseFloat(p[1]), (p[1] || "").trim()]); }
+    });
+    if (!max) max = Math.max.apply(null, data.map(function (d) { return d[1]; }));
+    data.forEach(function (d) {
+      const row = el("div", "vb-bar");
+      const track = el("div", "vb-track");
+      const fill = el("div", "vb-fill");
+      fill.style.width = (100 * d[1] / max) + "%";
+      track.appendChild(fill);
+      if (mark !== null) { const k = el("div", "vb-mark"); k.style.left = (100 * mark / max) + "%"; track.appendChild(k); }
+      row.appendChild(el("div", "", d[0])); row.appendChild(track); row.appendChild(el("div", "", d[2]));
+      box.appendChild(row);
+    });
+    if (foot) box.appendChild(el("div", "vb-foot", foot));
+  }
+  // table: first line is the heading row, "|" splits the cells
+  function drawTable(box, lines) {
+    const scroll = el("div", "vb-scroll");
+    const table = el("table");
+    lines.forEach(function (line, r) {
+      const tr = el("tr");
+      line.split("|").forEach(function (c) { tr.appendChild(el(r === 0 ? "th" : "td", "", c.trim())); });
+      table.appendChild(tr);
+    });
+    scroll.appendChild(table);
+    box.appendChild(scroll);
+  }
+  const DRAW = { flow: drawFlow, bars: drawBars, table: drawTable };
+  function drawing(node) {
+    const box = el("div", "vb");
+    if (node.text) box.appendChild(el("div", "vb-title", node.text));
+    DRAW[node.draw](box, node.lines);
+    return box;
+  }
   function build(list, parent, prefix) {
+    let count = 0;
     for (let i = 0; i < list.length; i++) {
       const node = list[i];
-      const number = prefix + (i + 1);
+      if (node.draw) { parent.appendChild(drawing(node)); continue; }
+      count++;
+      const number = prefix + count;
       if (node.kids.length === 0) {
         const leaf = document.createElement("div");
         leaf.className = "ol-leaf";
@@ -171,6 +275,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const spaces = lines[i].match(/^\s*/)[0].replace(/\t/g, "  ").length;
       const depth = Math.floor(spaces / 2);
       const node = { text: lines[i].trim(), kids: [] };
+      const start = node.text.match(/^@(flow|bars|table)\b\s*(.*)$/);
+      if (start) {
+        node.draw = start[1]; node.text = start[2]; node.lines = [];
+        for (i++; i < lines.length && lines[i].trim() !== "@end"; i++) if (lines[i].trim()) node.lines.push(lines[i].trim());
+      }
       while (stack[stack.length - 1].depth >= depth) stack.pop();
       stack[stack.length - 1].node.kids.push(node);
       stack.push({ depth: depth, node: node });
@@ -192,9 +301,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Today", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
+  const GROUPS = ["Today", "Thesis", "PhD", "Jobs", "Study", "Research", "Notes", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Today", /^Today/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Today", /^Today/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Study", /^Master|^Countries$|^Scholarships$|^Exams/], ["Research", /^Papers|^Portfolio/],
     ["Notes", /^Inbox/], ["Cleanup", /^Empty box/]

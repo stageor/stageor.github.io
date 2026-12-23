@@ -45,6 +45,15 @@ noindex: true
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
+#v-app .vc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+#v-app .vc-card { padding: 16px; border: 1px solid rgba(255,255,255,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
+#v-app .vc-card.wide { grid-column: 1 / -1; }
+#v-app .vc-card h3 { margin: 0 0 10px; font-size: 17px; }
+#v-app .vc-card h4 { margin: 0 0 4px; font-size: 15px; }
+#v-app .vc-card ul { margin: 0; padding-left: 18px; list-style: disc; }
+#v-app .vc-card li { margin: 3px 0; font-size: 14px; line-height: 1.45; }
+#v-app .vc-body { display: grid; gap: 14px; }
+#v-app .vc-card.wide .vc-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; }
 #v-page { max-width: 1320px; }
 #v-toc { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; }
 #v-app #v-toc > summary { font-size: var(--t-16); font-weight: 600; cursor: pointer; }
@@ -285,6 +294,42 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       }
     }
   }
+  // cards: each top line is one card ("@wide" makes it full width), next level is a heading, level after is its points
+  const CARD_COLOURS = ["#f2b72e", "#3fb85a", "#5aa0f0", "#f58a4f", "#2fcfa8", "#9a84f0"];
+  function drawCards(box, text) {
+    box.textContent = "";
+    const grid = el("div", "vc-grid");
+    let list = null, card = null, count = 0;
+    text.split("\n").forEach(function (line) {
+      const t = line.trim();
+      if (!t) return;
+      const depth = Math.floor(line.match(/^\s*/)[0].replace(/\t/g, "  ").length / 2);
+      if (depth === 0 || !card) {
+        const wide = /^@wide\s+/.test(t);
+        const outer = el("div", "vc-card" + (wide ? " wide" : ""));
+        outer.style.borderTopColor = CARD_COLOURS[count % CARD_COLOURS.length];
+        count++;
+        outer.appendChild(el("h3", "", t.replace(/^@wide\s+/, "")));
+        card = el("div", "vc-body");
+        outer.appendChild(card);
+        grid.appendChild(outer);
+        list = null;
+      } else if (depth === 1 || !list) {
+        const part = el("div", "vc-part");
+        const h = el("h4");
+        addText(h, t);
+        part.appendChild(h);
+        list = el("ul");
+        part.appendChild(list);
+        card.appendChild(part);
+      } else {
+        const li = el("li");
+        addText(li, t);
+        list.appendChild(li);
+      }
+    });
+    box.appendChild(grid);
+  }
   function render(box, text, prefix) {
     box.textContent = "";
     const root = { kids: [] };
@@ -322,9 +367,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Thesis", "PhD", "Jobs", "Study", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Strategy", "Thesis", "PhD", "Jobs", "Study", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Suffering Room", /^Today|^Things to accomplish/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Study", /^Master|^Countries$|^Scholarships$|^Exams/],
     ["Cleanup", /^Empty box/]
@@ -654,6 +699,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
     wrap.appendChild(bar); wrap.appendChild(view); wrap.appendChild(area); wrap.appendChild(note);
 
+    // sections in Strategy tab are shown as cards, all others as outline
+    function paint() { if (sec.group === "Strategy") drawCards(view, current); else render(view, current); }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
       saveBtn.hidden = !on; cancelBtn.hidden = !on; editBtn.hidden = on; delBtn.hidden = on;
@@ -672,7 +719,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           title.textContent = newTitle;
           await saveIndex();
         }
-        current = text; render(view, current); editing(false);
+        current = text; paint(); editing(false);
         note.textContent = "Saved.";
       } catch (e) {
         note.textContent = "Could not save.";
@@ -698,7 +745,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     $("v-sections").appendChild(wrap);
     fsMod.getDoc(dataRef(sec.id)).then(function (snap) {
       current = snap.exists() ? (snap.data().text || "") : "";
-      render(view, current);
+      paint();
       if (startEditing) editing(true);
     }).catch(function () { note.textContent = "Could not load this section."; });
     return wrap;

@@ -44,8 +44,22 @@ noindex: true
 #v-app .vb th, #v-app .vb td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 90px; }
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
+/* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
+#v-page { max-width: 1320px; }
+#v-toc { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; }
+#v-app #v-toc > summary { font-size: var(--t-16); font-weight: 600; cursor: pointer; }
+#v-toc-list { margin-top: 8px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; }
+#v-app .toc-group { margin: 10px 0 2px; color: var(--gold); font-size: var(--t-14); font-weight: 600; }
+#v-app .toc-link { display: block; width: 100%; padding: 5px 8px; border: 0; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; background: transparent; color: var(--ink-soft); font: inherit; line-height: 1.35; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+#v-app .toc-link:hover, #v-app .toc-link:focus-visible { color: var(--ink); background: rgba(255,255,255,0.08); }
+#v-app .toc-link.on { color: var(--ink); border-left-color: var(--gold); background: rgba(255,255,255,0.1); }
+@media (min-width: 900px) {
+  #v-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
+  #v-toc { position: sticky; top: 84px; margin: 0; }
+  #v-toc-list { max-height: calc(100vh - 170px); }
+}
 </style>
-<section class="block wrap">
+<section class="block wrap" id="v-page">
   <p id="v-status">Loading...</p>
   <div id="v-signin" hidden>
     <button id="v-signin-btn" type="button" style="padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Sign in with GitHub</button>
@@ -53,7 +67,13 @@ noindex: true
   </div>
   <div id="v-app" hidden>
     <div id="v-tabs" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px"></div>
-    <div id="v-sections"></div>
+    <div id="v-layout">
+      <details id="v-toc" open>
+        <summary>Contents</summary>
+        <nav id="v-toc-list" aria-label="Sections on this page"></nav>
+      </details>
+      <div id="v-sections"></div>
+    </div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,0.35);border-radius:999px;cursor:pointer">Add section</button>
@@ -297,6 +317,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   async function saveIndex() {
     await fsMod.setDoc(indexRef, { list: sections, updated: fsMod.serverTimestamp() });
+    renderToc();
   }
 
 
@@ -322,7 +343,80 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     placeCharts();
+    renderToc();
   }
+  // table of contents: every section, grouped by tab
+  const wideScreen = window.matchMedia("(min-width: 900px)");
+  let tocLinks = {};
+  let tocCurrent = "";
+  let tocPicked = ""; // section just clicked, kept highlighted until page is scrolled by hand
+  function goToSection(sec) {
+    tocPicked = sec.id;
+    activeGroup = sec.group;
+    try { localStorage.setItem("void-tab", sec.group); } catch (e) { /* ignore */ }
+    renderTabs(); applyGroup();
+    if (!wideScreen.matches) $("v-toc").open = false;
+    const w = wraps[sec.id];
+    if (w) window.scrollTo({ top: window.scrollY + w.getBoundingClientRect().top - 84, behavior: "instant" });
+  }
+  function renderToc() {
+    const box = $("v-toc-list");
+    const keep = box.scrollTop;
+    box.textContent = "";
+    tocLinks = {};
+    tocCurrent = "";
+    GROUPS.forEach(function (g) {
+      const inGroup = sections.filter(function (sec) { return sec.group === g; });
+      if (!inGroup.length) return;
+      const name = document.createElement("div");
+      name.className = "toc-group";
+      name.textContent = g;
+      box.appendChild(name);
+      inGroup.forEach(function (sec) {
+        const link = document.createElement("button");
+        link.type = "button";
+        link.className = "toc-link";
+        link.textContent = sec.title || "Untitled";
+        link.addEventListener("click", function () { goToSection(sec); });
+        box.appendChild(link);
+        tocLinks[sec.id] = link;
+      });
+    });
+    box.scrollTop = keep;
+    markToc();
+  }
+  // highlights section being read and keeps it visible inside the panel
+  function markToc() {
+    let now = "";
+    sections.forEach(function (sec) {
+      const w = wraps[sec.id];
+      if (!w || sec.group !== activeGroup) return;
+      if (now === "" || w.getBoundingClientRect().top <= 140) now = sec.id;
+    });
+    if (tocPicked && wraps[tocPicked] && tocLinks[tocPicked]) now = tocPicked;
+    if (now === tocCurrent) return;
+    if (tocLinks[tocCurrent]) { tocLinks[tocCurrent].classList.remove("on"); tocLinks[tocCurrent].removeAttribute("aria-current"); }
+    tocCurrent = now;
+    const link = tocLinks[now];
+    if (!link) return;
+    link.classList.add("on");
+    link.setAttribute("aria-current", "true");
+    const box = $("v-toc-list"), a = link.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (a.top < b.top) box.scrollTop -= b.top - a.top + 30;
+    else if (a.bottom > b.bottom) box.scrollTop += a.bottom - b.bottom + 30;
+  }
+  ["wheel", "touchmove", "keydown", "pointerdown"].forEach(function (name) {
+    window.addEventListener(name, function () { tocPicked = ""; }, { passive: true });
+  });
+  let tocWaiting = false;
+  window.addEventListener("scroll", function () {
+    if (tocWaiting) return;
+    tocWaiting = true;
+    requestAnimationFrame(function () { tocWaiting = false; markToc(); });
+  }, { passive: true });
+  function fitToc() { $("v-toc").open = wideScreen.matches; }
+  wideScreen.addEventListener("change", fitToc);
+  fitToc();
   // two pie charts above the QS top 500 list: name origin of faculty, country of universities
   const NAME_ORIGIN = [["Chinese (incl. Taiwan, HK, SG)", 813], ["English-speaking", 404], ["German / Austrian / Swiss", 346], ["Indian / South Asian", 339], ["Spanish / Latin American", 262], ["Arab / Middle Eastern", 220], ["Italian", 218], ["Dutch / Flemish", 153], ["Korean", 136], ["Polish / Czech / Balkan Slavic", 129], ["French", 123], ["Iranian / Persian", 105], ["Japanese", 101], ["Russian / East Slavic", 100], ["Greek", 89], ["Israeli / Jewish", 79], ["Nordic", 73], ["Southeast Asian", 73], ["Turkish", 68], ["Hungarian / Romanian", 67], ["Portuguese / Brazilian", 55], ["Finnish / Baltic", 52], ["Irish", 37], ["African / other", 20], ["Vietnamese", 17]];
   const UNI_COUNTRY = [["United States", 71], ["United Kingdom", 46], ["China (mainland)", 33], ["Germany", 30], ["Australia", 28], ["Canada", 18], ["Italy", 15], ["Spain", 15], ["France", 14], ["Japan", 13], ["South Korea", 13], ["Netherlands", 13], ["Malaysia", 10], ["India", 10], ["Russia", 9], ["Switzerland", 8], ["Taiwan", 8], ["New Zealand", 8], ["Sweden", 8], ["Belgium", 7], ["Finland", 7], ["Hong Kong", 6], ["Ireland", 6], ["United Arab Emirates", 6], ["Turkiye", 6], ["Saudi Arabia", 5], ["Denmark", 5], ["South Africa", 5], ["Austria", 5], ["Indonesia", 5], ["Portugal", 5], ["Brazil", 4], ["Israel", 4], ["Iran", 4], ["Chile", 3], ["Norway", 3], ["Kazakhstan", 3], ["Colombia", 3], ["Czechia", 3], ["Poland", 3], ["Greece", 3], ["Singapore", 2], ["Argentina", 2], ["Qatar", 2], ["Mexico", 2], ["Thailand", 2], ["Macao", 2], ["Jordan", 2], ["Egypt", 2], ["Pakistan", 2], ["Lebanon", 1], ["Oman", 1], ["Peru", 1], ["Estonia", 1], ["Philippines", 1], ["Brunei", 1], ["Luxembourg", 1], ["Lithuania", 1], ["Belarus", 1], ["Cyprus", 1], ["Uzbekistan", 1], ["Vietnam", 1], ["Costa Rica", 1]];
@@ -434,6 +528,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (g === activeGroup) b.style.background = "rgba(255,255,255,0.18)";
       b.addEventListener("click", function () {
         activeGroup = g;
+        tocPicked = "";
         try { localStorage.setItem("void-tab", g); } catch (e) { /* ignore */ }
         renderTabs(); applyGroup();
       });

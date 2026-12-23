@@ -54,6 +54,9 @@ noindex: true
 #v-app .vc-card li { margin: 3px 0; font-size: 14px; line-height: 1.45; }
 #v-app .vc-body { display: grid; gap: 14px; }
 #v-app .vc-card.wide .vc-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; }
+#v-main { min-width: 0; }
+#v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
+#v-app #v-expand-bar[hidden] { display: none; }
 #v-page { max-width: 1320px; }
 #v-toc { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; }
 #v-app #v-toc > summary { font-size: var(--t-16); font-weight: 600; cursor: pointer; }
@@ -81,7 +84,10 @@ noindex: true
         <summary>Contents</summary>
         <nav id="v-toc-list" aria-label="Sections on this page"></nav>
       </details>
-      <div id="v-sections"></div>
+      <div id="v-main">
+        <div class="ol-bar" id="v-expand-bar"><button type="button" class="ol-toggle" id="v-expand" aria-controls="v-sections">Expand</button></div>
+        <div id="v-sections"></div>
+      </div>
     </div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
@@ -389,7 +395,31 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     placeCharts();
     placePermitCharts();
     renderToc();
+    showExpand();
   }
+  // Expand button, same as on notes page: opens or closes everything in current tab
+  const expandedTabs = {};
+  function openInside(box) { box.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
+  function showExpand() {
+    // a tab that has only checklists or tables has nothing to open
+    $("v-expand-bar").hidden = !sections.some(function (sec) {
+      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table";
+    });
+    $("v-expand").textContent = expandedTabs[activeGroup] ? "Collapse" : "Expand";
+    const header = document.querySelector(".site-header");
+    $("v-expand-bar").style.top = ((header ? header.offsetHeight : 0) + 12) + "px";
+  }
+  window.addEventListener("resize", showExpand);
+  $("v-expand").addEventListener("click", function () {
+    const open = !expandedTabs[activeGroup];
+    expandedTabs[activeGroup] = open;
+    Array.from($("v-sections").children).forEach(function (box) {
+      if (box.style.display === "none") return;
+      box.querySelectorAll("details").forEach(function (d) { d.open = open; });
+    });
+    showExpand();
+    if (!open) window.scrollTo({ top: 0, behavior: "instant" });
+  });
   // table of contents: every section, grouped by tab
   const wideScreen = window.matchMedia("(min-width: 900px)");
   let tocLinks = {};
@@ -699,7 +729,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     wrap.appendChild(bar); wrap.appendChild(view); wrap.appendChild(area); wrap.appendChild(note);
 
     // text that starts with "@wide" is shown as cards, all other text as outline
-    function paint() { if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current); }
+    function paint() { if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
+      if (expandedTabs[sec.group]) openInside(view);
+    }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
       saveBtn.hidden = !on; cancelBtn.hidden = !on; editBtn.hidden = on; delBtn.hidden = on;
@@ -924,6 +956,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           text = snap.exists() ? (snap.data().text || "") : "";
           loaded = true;
           render(view, text, (index + 1) + ".");
+          if (expandedTabs[sec.group]) openInside(view);
         }).catch(function () { inote.textContent = "Could not load."; });
       }
       box.addEventListener("toggle", function () { if (box.open) loadText(); });
@@ -991,6 +1024,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       }
       listBox.textContent = "";
       view.forEach(function (r) { listBox.appendChild(makeRow(r.item, r.i)); });
+      if (expandedTabs[sec.group]) openInside(listBox);
       counts();
     }
     filter.addEventListener("input", renderList);

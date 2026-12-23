@@ -60,6 +60,24 @@ noindex: true
 #v-tip { position: fixed; z-index: 60; width: min(400px, calc(100vw - 20px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 14px 16px; border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; background: #1b1b1e; box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 15px; line-height: 1.5; }
 #v-tip .v-tip-name { font-size: 16px; font-weight: 600; color: var(--gold); }
 #v-tip .v-tip-label { margin-top: 8px; font-size: 14px; font-weight: 600; opacity: 0.7; }
+#v-app .vd-count { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; font-size: 15px; }
+#v-app .vd-count b { font-weight: 600; }
+#v-app .vd-map { overflow-x: auto; margin: 0 0 16px; padding: 10px; border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; }
+#v-app .vd-map svg { display: block; width: 100%; min-width: 940px; height: auto; }
+#v-app .vd-node { cursor: pointer; }
+#v-app .vd-node rect.box { fill: #1b1b1e; stroke: rgba(255,255,255,0.3); }
+#v-app .vd-node.done rect.box { fill: #173322; stroke: #3fb85a; }
+#v-app .vd-node:hover rect.box, #v-app .vd-node:focus-visible rect.box { stroke: var(--gold); stroke-width: 2; }
+#v-app .vd-node:focus { outline: none; }
+#v-app .vd-node text { fill: var(--ink); font-size: 16px; text-anchor: middle; }
+#v-app .vd-row { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.1); font-size: 15px; }
+#v-app .vd-row input { width: 18px; height: 18px; margin: 0; flex: none; align-self: center; accent-color: #3fb85a; cursor: pointer; }
+#v-app .vd-row a { flex: 1 1 180px; min-width: 0; color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.3); text-underline-offset: 4px; }
+#v-app .vd-row .when { flex: none; width: 92px; font-size: 14px; opacity: 0.65; text-align: right; }
+#v-app .vd-row .when:empty { display: none; }
+@media (max-width: 640px) { #v-app .vd-row a { flex-basis: 150px; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
+#v-app .vd-easy { color: #3fb85a; } #v-app .vd-medium { color: #f2b72e; } #v-app .vd-hard { color: #ef6a6b; }
+#v-app .vd-level { flex: none; width: 62px; font-size: 14px; text-align: right; }
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
 #v-app #v-expand-bar[hidden] { display: none; }
@@ -492,9 +510,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Strategy", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Strategy", "DSA", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Cleanup", /^Empty box/]
   ];
@@ -1742,6 +1760,178 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
+  // ---- DSA: map of topics on top, problems with ticks below ----
+  // text: "# Topic | x | y | topics before it", then "Problem | E, M or H | P if LeetCode Premium"
+  const DSA_LEVELS = { E: "Easy", M: "Medium", H: "Hard" };
+  function makeDsaSection(sec) {
+    const ref = fsMod.doc(db, "private", "d_" + sec.id);
+    const NS = "http://www.w3.org/2000/svg";
+    let topics = [], done = {};
+    const wrap = el("div");
+    wrap.style.cssText = "margin-bottom:22px";
+    const bar = el("div");
+    bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
+    const title = el("strong", "", sec.title);
+    title.style.cssText = "flex:1 1 200px;font-size:1.05em";
+    const allBtn = button("Tick all"), noneBtn = button("Untick all");
+    [title, allBtn, noneBtn].forEach(function (x) { bar.appendChild(x); });
+    const counts = el("div", "vd-count");
+    const note = el("p");
+    note.setAttribute("role", "status");
+    note.style.cssText = "margin:0 0 8px";
+    const map = el("div", "vd-map");
+    const listBox = el("div", "outline");
+    [bar, counts, note, map, listBox].forEach(function (x) { wrap.appendChild(x); });
+
+    function read(text) {
+      topics = [];
+      text.split("\n").forEach(function (line) {
+        const c = line.replace(/^#/, "").split("|").map(function (x) { return x.trim(); });
+        if (!c[0]) return;
+        if (line[0] === "#") {
+          topics.push({ name: c[0], x: Number(c[1]), y: Number(c[2]), before: (c[3] || "").split(",").map(function (x) { return x.trim(); }).filter(Boolean), items: [] });
+        } else {
+          const id = c[0] === "Pow(x, n)" ? "powx-n" : c[0].toLowerCase().replace(/[^a-z0-9 ]/g, "").trim().replace(/ +/g, "-");
+          topics[topics.length - 1].items.push({ id: id, name: c[0], level: c[1], premium: c[2] === "P" });
+        }
+      });
+    }
+    function solved(list) { return list.filter(function (q) { return done[q.id]; }).length; }
+    async function save(next) {
+      const old = done;
+      done = next; update();
+      try {
+        await fsMod.setDoc(ref, { done: JSON.stringify(next), updated: fsMod.serverTimestamp() }, { merge: true });
+        note.textContent = "";
+      } catch (e) {
+        if (done === next) { done = old; update(); }
+        note.textContent = "Could not save. Try again.";
+      }
+    }
+    function svg(tag, attrs) {
+      const e = document.createElementNS(NS, tag);
+      Object.keys(attrs).forEach(function (k) { e.setAttribute(k, attrs[k]); });
+      return e;
+    }
+    function drawMap() {
+      map.textContent = "";
+      const height = Math.max.apply(null, topics.map(function (t) { return t.y; })) + 50;
+      const pic = svg("svg", { viewBox: "0 0 1150 " + height, role: "group", "aria-label": "Map of topics" });
+      topics.forEach(function (t) {
+        t.before.forEach(function (name) {
+          const b = topics.filter(function (x) { return x.name === name; })[0];
+          if (!b) return;
+          const y1 = b.y + 29, y2 = t.y - 29, mid = (y1 + y2) / 2;
+          pic.appendChild(svg("path", { d: "M" + b.x + "," + y1 + " C" + b.x + "," + mid + " " + t.x + "," + mid + " " + t.x + "," + y2, fill: "none", stroke: "rgba(255,255,255,0.35)", "stroke-width": 2 }));
+        });
+      });
+      topics.forEach(function (t) {
+        const g = svg("g", { "class": "vd-node", tabindex: 0, role: "button" });
+        g.appendChild(svg("rect", { "class": "box", x: t.x - 106, y: t.y - 29, width: 212, height: 58, rx: 8 }));
+        const name = svg("text", { x: t.x, y: t.y - 5 });
+        name.textContent = t.name;
+        const num = svg("text", { x: t.x, y: t.y + 14, opacity: 0.7 });
+        g.appendChild(name); g.appendChild(num);
+        g.appendChild(svg("rect", { x: t.x - 94, y: t.y + 20, width: 188, height: 4, rx: 2, fill: "rgba(255,255,255,0.15)" }));
+        const fill = svg("rect", { x: t.x - 94, y: t.y + 20, width: 0, height: 4, rx: 2, fill: "#3fb85a" });
+        g.appendChild(fill);
+        function open() {
+          t.box.open = true;
+          window.scrollTo({ top: window.scrollY + t.box.getBoundingClientRect().top - 84, behavior: "instant" });
+        }
+        g.addEventListener("click", open);
+        g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+        t.node = g; t.num = num; t.fill = fill;
+        pic.appendChild(g);
+      });
+      map.appendChild(pic);
+    }
+    function drawList() {
+      listBox.textContent = "";
+      topics.forEach(function (t, i) {
+        const box = el("details", "ol");
+        const head = el("summary");
+        t.count = el("span");
+        t.count.style.cssText = "margin-left:12px;opacity:0.7;font-weight:400";
+        [el("span", "ol-dot"), el("span", "ol-num", String(i + 1)), el("span", "ol-text", t.name), t.count].forEach(function (x) { head.appendChild(x); });
+        const kids = el("div", "ol-kids");
+        t.items.forEach(function (q) {
+          const row = el("div", "vd-row");
+          const tick = el("input");
+          tick.type = "checkbox";
+          tick.setAttribute("aria-label", q.name + " solved");
+          tick.addEventListener("change", function () {
+            const next = Object.assign({}, done);
+            if (tick.checked) next[q.id] = Date.now(); else delete next[q.id];
+            save(next);
+          });
+          const link = el("a", "", q.name + (q.premium ? " (Premium)" : ""));
+          link.href = "https://leetcode.com/problems/" + q.id + "/";
+          link.target = "_blank"; link.rel = "noopener";
+          const level = DSA_LEVELS[q.level];
+          q.tick = tick; q.when = el("span", "when");
+          [tick, link, el("span", "vd-level vd-" + level.toLowerCase(), level), q.when].forEach(function (x) { row.appendChild(x); });
+          kids.appendChild(row);
+        });
+        box.appendChild(head); box.appendChild(kids);
+        t.box = box;
+        listBox.appendChild(box);
+      });
+      if (expandedTabs[sec.group]) openInside(listBox);
+    }
+    // only numbers, ticks and colours change after a tick, so open topics stay open
+    function update() {
+      const all = topics.reduce(function (a, t) { return a.concat(t.items); }, []);
+      counts.textContent = "";
+      const add = function (name, list, cls) {
+        const s = el("span", cls || "", name + " ");
+        s.appendChild(el("b", "", solved(list) + " / " + list.length));
+        counts.appendChild(s);
+      };
+      add("Solved", all);
+      ["E", "M", "H"].forEach(function (k) { add(DSA_LEVELS[k], all.filter(function (q) { return q.level === k; }), "vd-" + DSA_LEVELS[k].toLowerCase()); });
+      topics.forEach(function (t) {
+        const n = solved(t.items), label = n + " / " + t.items.length;
+        t.node.classList.toggle("done", n === t.items.length);
+        t.node.setAttribute("aria-label", t.name + ", " + n + " of " + t.items.length + " solved");
+        t.num.textContent = label; t.count.textContent = label;
+        t.fill.setAttribute("width", 188 * n / t.items.length);
+        t.items.forEach(function (q) {
+          const at = done[q.id];
+          q.tick.checked = !!at;
+          q.when.textContent = at > 1 ? new Date(at).toLocaleDateString("en-IE", { day: "numeric", month: "short", year: "numeric" }) : "";
+        });
+      });
+    }
+    function twice(btn, label, run) {
+      btn.addEventListener("click", function () {
+        if (btn.textContent === label) {
+          btn.textContent = "Sure? Click again";
+          setTimeout(function () { btn.textContent = label; }, 4000);
+          return;
+        }
+        btn.textContent = label;
+        run();
+      });
+    }
+    twice(noneBtn, "Untick all", function () { save({}); });
+    twice(allBtn, "Tick all", function () {
+      const next = Object.assign({}, done);
+      topics.forEach(function (t) { t.items.forEach(function (q) { if (!next[q.id]) next[q.id] = 1; }); });
+      save(next);
+    });
+
+    $("v-sections").appendChild(wrap);
+    fsMod.getDoc(ref).then(function (snap) {
+      const data = snap.exists() ? snap.data() : {};
+      read(data.text || "");
+      done = data.done ? JSON.parse(data.done) : {};
+      if (!topics.length) { note.textContent = "Nothing here yet."; return; }
+      drawMap(); drawList(); update();
+    }).catch(function () { note.textContent = "Could not load this section."; });
+    return wrap;
+  }
+
   // ready-made structure for job search, PhD search and study, created once with one click
   const PRESETS = [
     { key: "today", type: "text", title: "Today and this week",
@@ -1846,7 +2036,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       sections.forEach(function (s) { if (!s.group) s.group = defaultGroup(s); });
       wraps = {};
       sections.forEach(function (s) {
-        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : makeSection(s, false);
+        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : s.type === "dsa" ? makeDsaSection(s) : makeSection(s, false);
         register(s, w);
       });
       renderTabs(); applyGroup();

@@ -77,6 +77,13 @@ noindex: true
 #v-app .vd-row .when:empty { display: none; }
 @media (max-width: 640px) { #v-app .vd-row a { flex-basis: 150px; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
 #v-app .vd-easy { color: #3fb85a; } #v-app .vd-medium { color: #f2b72e; } #v-app .vd-hard { color: #ef6a6b; }
+#v-app .vd-flow { flex: 1 1 100%; margin: 2px 0 4px 30px; }
+#v-app .vd-flow summary { width: fit-content; cursor: pointer; font-size: 14px; color: var(--gold); }
+#v-app .vd-flow > summary::before { content: "\25B8\00A0"; }
+#v-app .vd-flow[open] > summary::before { content: "\25BE\00A0"; }
+#v-app .vd-flow svg { display: block; width: 100%; max-width: 470px; height: auto; margin: 10px 0; }
+#v-app .vd-flow text { fill: var(--ink); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
+@media (max-width: 640px) { #v-app .vd-flow { margin-left: 0; } }
 #v-app .vd-level { flex: none; width: 62px; font-size: 14px; text-align: right; }
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
@@ -1766,7 +1773,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function makeDsaSection(sec) {
     const ref = fsMod.doc(db, "private", "d_" + sec.id);
     const NS = "http://www.w3.org/2000/svg";
-    let topics = [], done = {};
+    let topics = [], done = {}, charts = {};
     const wrap = el("div");
     wrap.style.cssText = "margin-bottom:22px";
     const bar = el("div");
@@ -1846,6 +1853,56 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
       map.appendChild(pic);
     }
+    // flowchart: nodes are [id, kind, x, y, width, height, lines], arrows are [from, to, label, route, lane]
+    function drawFlow(chart, name) {
+      const FILL = { start: "rgba(179,149,74,0.25)", step: "#1b1b1e", ask: "#16263a", yes: "#173322", no: "#3a1a1c" };
+      const LINE = { start: "#b3954a", step: "rgba(255,255,255,0.4)", ask: "#6fa3dc", yes: "#3fb85a", no: "#ef6a6b" };
+      const pic = svg("svg", { viewBox: "0 0 " + chart.w + " " + chart.h, role: "img", "aria-label": "Flowchart: " + name });
+      const at = {};
+      chart.nodes.forEach(function (n) { at[n[0]] = { x: n[2], y: n[3], w: n[4] / 2, h: n[5] / 2 }; });
+      function write(x, y, words, colour) {
+        const t = svg("text", { x: x, y: y });
+        if (colour) t.style.fill = colour;
+        t.textContent = words;
+        pic.appendChild(t);
+      }
+      chart.arrows.forEach(function (r) {
+        const a = at[r[0]], b = at[r[1]], route = r[3];
+        let path, label;
+        if (route === "down") {
+          path = [[a.x, a.y + a.h], [b.x, b.y - b.h]];
+          label = [a.x + 20, a.y + a.h + 13];
+        } else if (route === "loop") {
+          path = [[a.x - a.w, a.y], [r[4], a.y], [r[4], b.y], [b.x - b.w, b.y]];
+          label = [r[4] + 20, a.y - 13];
+        } else {
+          const side = route === "right" ? 1 : -1;
+          path = [[a.x + side * a.w, a.y]];
+          if (a.y === b.y) path.push([b.x - side * b.w, b.y]);
+          else path.push([b.x, a.y], [b.x, b.y - b.h]);
+          label = [a.x + side * (a.w + 20), a.y - 13];
+        }
+        pic.appendChild(svg("polyline", { points: path.join(" "), fill: "none", stroke: "rgba(255,255,255,0.5)", "stroke-width": 1.5 }));
+        const end = path[path.length - 1], from = path[path.length - 2];
+        const dx = Math.sign(end[0] - from[0]), dy = Math.sign(end[1] - from[1]);
+        const back = [end[0] - dx * 9, end[1] - dy * 9];
+        pic.appendChild(svg("polygon", { points: [end, [back[0] + dy * 5, back[1] + dx * 5], [back[0] - dy * 5, back[1] - dx * 5]].join(" "), fill: "#c6c4bf" }));
+        if (r[2]) write(label[0], label[1], r[2], "#b3954a");
+      });
+      chart.nodes.forEach(function (n) {
+        const p = at[n[0]], look = { fill: FILL[n[1]], stroke: LINE[n[1]], "stroke-width": 1.5 };
+        if (n[1] === "ask") {
+          look.points = [[p.x, p.y - p.h], [p.x + p.w, p.y], [p.x, p.y + p.h], [p.x - p.w, p.y]].join(" ");
+          pic.appendChild(svg("polygon", look));
+        } else {
+          look.x = p.x - p.w; look.y = p.y - p.h; look.width = p.w * 2; look.height = p.h * 2;
+          look.rx = n[1] === "step" ? 6 : p.h;
+          pic.appendChild(svg("rect", look));
+        }
+        n[6].forEach(function (words, i) { write(p.x, p.y + (i - (n[6].length - 1) / 2) * 20, words); });
+      });
+      return pic;
+    }
     function drawList() {
       listBox.textContent = "";
       topics.forEach(function (t, i) {
@@ -1871,6 +1928,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           const level = DSA_LEVELS[q.level];
           q.tick = tick; q.when = el("span", "when");
           [tick, link, el("span", "vd-level vd-" + level.toLowerCase(), level), q.when].forEach(function (x) { row.appendChild(x); });
+          if (charts[q.id]) {
+            const flow = el("details", "vd-flow");
+            flow.appendChild(el("summary", "", "Flowchart"));
+            flow.appendChild(drawFlow(charts[q.id], q.name));
+            row.appendChild(flow);
+          }
           kids.appendChild(row);
         });
         box.appendChild(head); box.appendChild(kids);
@@ -1926,6 +1989,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const data = snap.exists() ? snap.data() : {};
       read(data.text || "");
       done = data.done ? JSON.parse(data.done) : {};
+      charts = data.charts ? JSON.parse(data.charts) : {};
       if (!topics.length) { note.textContent = "Nothing here yet."; return; }
       drawMap(); drawList(); update();
     }).catch(function () { note.textContent = "Could not load this section."; });

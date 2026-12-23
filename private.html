@@ -1461,13 +1461,13 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         if (t.done) lines.push("Done: " + fullTime(t.done), "Time taken: " + hoursBetween(t.added, t.done));
         lines.forEach(function (x) {
           const l = el("div", "", x);
-          l.style.cssText = "font-size:0.9em;opacity:0.75";
+          l.style.cssText = "font-size:6pt;line-height:1.4;opacity:0.75";
           body.appendChild(l);
         });
         if (!t.done) {
           const live = el("div", "", "Open for: " + hoursBetween(t.added, Date.now()));
           live.dataset.added = t.added;
-          live.style.cssText = "font-size:0.9em;opacity:0.75";
+          live.style.cssText = "font-size:6pt;line-height:1.4;opacity:0.75";
           body.appendChild(live);
         }
         edit.addEventListener("click", function () {

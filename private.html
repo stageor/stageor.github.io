@@ -367,11 +367,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Strategy", "Thesis", "PhD", "Jobs", "Study", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Strategy", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
   const GROUP_RULES = [
     ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
-    ["Study", /^Master|^Countries$|^Scholarships$|^Exams/],
     ["Cleanup", /^Empty box/]
   ];
   function defaultGroup(sec) {

@@ -125,7 +125,6 @@ noindex: true
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
       <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add section</button>
-      <button id="v-struct-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
       <button id="v-addtable-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add table</button>
       <button id="v-addlist-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add list</button>
       <button id="v-tidy-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Tidy up</button>
@@ -144,7 +143,7 @@ const CONFIG = {
   appId: "1:1037267089287:web:f8a48e1f18dac3f4a8c522"
 };
 const OWNER_GITHUB_ID = "220018026"; // GitHub account: stageor
-const FIRST_TITLE = "Companies in Ireland with sponsorship";
+const FIRST_TITLE = "New section";
 
 const $ = function (id) { return document.getElementById(id); };
 const show = function (id, on) { $(id).hidden = !on; };
@@ -2014,107 +2013,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
-  // ready-made structure for job search, PhD search and study, created once with one click
-  const PRESETS = [
-    { key: "today", type: "text", title: "Today and this week",
-      text: "Today\n  add here\nThis week\n  add here\nWaiting for a reply\n  add here\nDeadlines coming up\n  add here\n" },
-    { key: "phdcalls", type: "list", title: "Funded PhD calls",
-      statuses: ["Open", "Preparing", "Applied", "Interview", "Offer", "Rejected", "Closed"],
-      template: "Link:\nSupervisor:\nDeadline:\nDocuments needed:\n  CV\n  Research proposal\n  Reference letters\nNotes:\n",
-      items: [
-        ["UL Changemakers PhD Scholarship", "Preparing", "2027-02-19", "Call closes 19 Feb 2027\nPlan: ask Pepijn Van de Ven to endorse as primary supervisor\nNotes:\n"],
-        ["Queen's University Belfast: safety, interpretability and robustness of foundation models", "Preparing", "2027-02-05", "Supervisor: Dr Chen Feng\nDeadline 5 Feb 2027\nNotes:\n"],
-        ["Leiden University LIACS: Responsible AI for Online Safety (vacancy 17032)", "Preparing", "2026-12-13", "Deadline was 13 Dec 2026, update the status of this one\nNotes:\n"],
-        ["University of Melbourne: strategy recognition and transfer for AI agents", "Closed", "2026-11-20", "Expression of interest closed 20 Nov 2026\nStart early to mid 2027\nNotes:\n"],
-        ["Aalborg University: human-centred AI (Prof. Niels van Berkel)", "Closed", "2026-11-13", "Advert closed 13 Nov 2026\nCold emailing Prof. van Berkel about future openings\nNotes:\n"]
-      ] },
-    { key: "professors", type: "list", title: "Professors to contact (PhD)",
-      statuses: ["To research", "Reading papers", "Email drafted", "Emailed", "Replied", "Meeting", "No reply", "Not a fit"],
-      template: "University:\nPage:\nEmail:\nResearch area:\nPapers to read (1 or 2 recent):\n  paper 1\n  paper 2\nWhy it fits me:\nEmail draft:\nSent on:\nReply:\n",
-      items: [
-        ["Pepijn Van de Ven (University of Limerick)", "Meeting", "", "MSc dissertation supervisor, office D2043\nPREPAIR programme: he will consider me\nNotes:\n"],
-        ["Ciaran Eising (University of Limerick)", "Replied", "", "Automotive perception, computer vision\nWanted as second reader for the dissertation\nKeep door open for collaboration or PhD\nNotes:\n"],
-        ["Jim Buckley (University of Limerick)", "To research", "", "Possible PhD supervisor\nNotes:\n"],
-        ["Patrick Denny (University of Limerick)", "To research", "", "Possible PhD supervisor\nNotes:\n"],
-        ["Niels van Berkel (Aalborg University)", "Email drafted", "", "Human-centred AI\nCold email about future openings\nNotes:\n"],
-        ["Chen Feng (Queen's University Belfast)", "To research", "2027-02-05", "Foundation models: safety, interpretability, robustness\nNotes:\n"]
-      ] },
-    { key: "qs400", type: "list", title: "QS top 400 universities and AI/ML faculty",
-      statuses: ["Not started", "Faculty listed", "Papers read", "Emails sent", "Done"],
-      template: "Faculty:\n  Name - title - research area\n", items: [] },
-    { key: "companies", type: "list", title: "Companies in Ireland with sponsorship",
-      statuses: ["Not checked", "Shortlist", "Applied", "Interview", "Offer", "Rejected", "Not hiring"],
-      template: "Website:\nCareers page:\nRoles to apply for:\nContact person:\nApplied on:\nNotes:\n", items: [] },
-    { key: "applications", type: "list", title: "Jobs and internships",
-      statuses: ["Preparing", "Applied", "Interview", "Offer", "Rejected", "Withdrawn"],
-      template: "Company:\nRole:\nLink:\nDeadline:\nCV version:\nContact:\nNotes:\n",
-      items: [
-        ["Logitech (Cork): Data Science Intern, 12-month contract", "Preparing", "", "Final CV PDF needed\nNotes:\n"],
-        ["University of Limerick: Grammatical Evolution internship with Prof. Conor Ryan (Lero)", "Preparing", "", "Follow up once final results are out\nNotes:\n"]
-      ] },
-    { key: "people", type: "list", title: "People and contacts",
-      statuses: ["Warm", "Follow up due", "Dormant"],
-      template: "Role:\nHow we met:\nLast contact:\nNext step:\nNotes:\n",
-      items: [
-        ["Tim Crowe (CEO and co-founder, WrxFlo)", "Warm", "", "Met at a UL@Work talk, connected on LinkedIn\nIdea: short call about a real operational problem for the MSc dissertation\nNotes:\n"],
-        ["Jennifer Kelly (COO and co-founder, WrxFlo)", "Warm", "", "Engaged with my LinkedIn post\nNotes:\n"],
-        ["Conor Ryan (Deputy Director of Lero, CS6271)", "Warm", "", "Invited me to apply for a Grammatical Evolution internship\nNotes:\n"],
-        ["Pepijn Van de Ven (MSc supervisor, UL)", "Warm", "", "Agreed by email to supervise the dissertation\nNotes:\n"],
-        ["Ciaran Eising (UL)", "Warm", "", "Met his researchers Hayes and Ruan\nNotes:\n"]
-      ] },
-    { key: "permit", type: "text", title: "Permit and visa (CSEP)",
-      text: "Critical Skills Employment Permit\n  Goal: sponsorship, move from business analyst to engineering early\n  Checks to do\n    current minimum salary for my occupation\n    my occupation on the eligible list\n    employer requirements\n    how study time in Ireland counts\nQuestions to ask employers\n  do you sponsor a permit\n  do you hire graduates on sponsorship\n" }
-  ];
-
-  async function createStructure() {
-    let made = 0;
-    for (let k = 0; k < PRESETS.length; k++) {
-      const p = PRESETS[k];
-      if (sections.some(function (s) { return s.id === p.key; })) continue;
-      if (p.type === "text") {
-        await fsMod.setDoc(fsMod.doc(db, "private", "s_" + p.key), { text: p.text, updated: fsMod.serverTimestamp() });
-        sections.push({ id: p.key, title: p.title, group: defaultGroup(p) });
-      } else {
-        const batch = fsMod.writeBatch(db);
-        const list = p.items.map(function (it) {
-          const id = newId();
-          batch.set(fsMod.doc(db, "private", "i_" + id), { text: it[3], updated: fsMod.serverTimestamp() });
-          return { id: id, title: it[0], status: it[1], due: it[2] };
-        });
-        batch.set(fsMod.doc(db, "private", "l_" + p.key), { items: list, updated: fsMod.serverTimestamp() });
-        await batch.commit();
-        sections.push({ id: p.key, title: p.title, type: "list", group: defaultGroup(p), statuses: p.statuses, template: p.template });
-      }
-      made++;
-    }
-    await saveIndex();
-    return made;
-  }
-
-  // runs once: old "Today" tab becomes "Suffering Room" and gets its checklist
-  async function openSufferingRoom() {
-    const old = sections.filter(function (s) { return s.group === "Today"; });
-    if (!old.length) return;
-    if (!sections.some(function (s) { return s.type === "checklist"; })) {
-      const id = newId();
-      const now = Date.now();
-      const items = ["Build the website specifically for PhD", "Build the website specifically for job",
-        "Build the website specifically for PhD applications", "Build the website specifically for semester preparation"]
-        .map(function (t) { return { id: newId(), text: t, added: now, done: 0 }; });
-      await fsMod.setDoc(fsMod.doc(db, "private", "k_" + id), { items: items, updated: fsMod.serverTimestamp() });
-      sections.unshift({ id: id, title: "Things to accomplish", type: "checklist", group: "Suffering Room" });
-    }
-    old.forEach(function (s) { s.group = "Suffering Room"; });
-    if (activeGroup === "Today") activeGroup = "Suffering Room";
-    await saveIndex();
-  }
-
   async function load() {
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
-      await openSufferingRoom();
       sections.forEach(function (s) {
         if (!s.group) s.group = defaultGroup(s);
         // tab names that exist only in database get their own tab, before Thesis
@@ -2163,16 +2066,6 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       $("v-note").textContent = "Done. Everything is in its tab.";
     } catch (e) {
       $("v-note").textContent = "Could not tidy up.";
-    }
-  });
-  $("v-struct-btn").addEventListener("click", async function () {
-    $("v-note").textContent = "Creating...";
-    try {
-      const made = await createStructure();
-      await load();
-      $("v-note").textContent = made ? "Created " + made + " sections." : "Everything already exists.";
-    } catch (e) {
-      $("v-note").textContent = "Could not create the structure.";
     }
   });
   $("v-addtable-btn").addEventListener("click", async function () {

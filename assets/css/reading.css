@@ -1,0 +1,54 @@
+/* ---------------------------------------------------------
+   Reading mode: warm dark paper, cream text, soft lines.
+   Loaded after glass.css. Colours only, sizes stay in glass.css.
+--------------------------------------------------------- */
+:root {
+  --bg:       #1a1714;  /* warm charcoal, softer than pure black */
+  --surface:  rgba(255, 232, 200, 0.05);
+  --ink:      #d0c4b0;  /* cream, little blue in it */
+  --ink-soft: #a39883;
+  --rule:     rgba(255, 232, 200, 0.11);
+  --accent:       #c2b48e;
+  --accent-soft:  rgba(255, 232, 200, 0.09);
+  --accent-2:     #cbad7a;
+  --accent-2-soft:rgba(203, 173, 122, 0.13);
+  --gold:         #bb9a5c;
+  --glass:        rgba(255, 232, 200, 0.04);
+  --glass-strong: rgba(255, 232, 200, 0.07);
+  --glass-edge:   rgba(255, 232, 200, 0.10);
+  --glass-blur:   blur(22px) saturate(105%);
+}
+
+::selection { background: rgba(203, 173, 122, 0.28); color: var(--ink); }
+
+/* more air between lines */
+p, li, .outline { line-height: 1.75; }
+@media (max-width: 760px) { p, .prose p, .post-body p, .page-body p, .entry-card p { line-height: 1.75; } }
+
+/* header and footer in same warm tone */
+.site-header { background: rgba(30, 26, 22, 0.86); }
+.site-header.scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); }
+.site-footer { background: rgba(30, 26, 22, 0.55); }
+
+/* panels: flat and quiet, no shine on top edge */
+.prose, .project, .entry-card, .post-body, .page-body, .ambassador, .edu-row, .book-card, .folder-bar {
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+}
+.entry-card:hover, .folder-bar:hover { border-color: rgba(255, 232, 200, 0.2); }
+
+/* buttons, chips, code */
+.btn-dark, .btn-primary { background: rgba(255, 232, 200, 0.09); }
+.btn-dark:hover, .btn-primary:hover { background: rgba(255, 232, 200, 0.15); }
+.plink { background: rgba(255, 232, 200, 0.05); box-shadow: none; }
+.plink:hover { background: rgba(255, 232, 200, 0.1); border-color: rgba(255, 232, 200, 0.2); }
+.ts-cloud li { background: color-mix(in srgb, var(--c) 13%, rgba(255, 232, 200, 0.04)); }
+.snippets pre, .post-body pre { background: rgba(0, 0, 0, 0.22); }
+.ol-toggle { background: rgba(46, 40, 34, 0.94); }
+#kw-tip { background: #26211c; border-color: rgba(255, 232, 200, 0.18); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+
+/* outline dots */
+.outline details.ol > summary .ol-dot { box-shadow: 0 0 0 3px rgba(255, 232, 200, 0.1); }
+.outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(187, 154, 92, 0.25); }
+
+/* white picture on private page is dimmed to paper tone */
+#v-app #v-banner { filter: brightness(0.74) sepia(0.28); }

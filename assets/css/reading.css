@@ -1,54 +1,101 @@
 /* ---------------------------------------------------------
-   Reading mode: warm dark paper, cream text, soft lines.
-   Loaded after glass.css. Colours only, sizes stay in glass.css.
+   Reading mode: white page, dark grey text, orange accent.
+   Serif (Spectral) for reading text, clean sans for titles,
+   menus, buttons and labels. Loaded after glass.css.
 --------------------------------------------------------- */
 :root {
-  --bg:       #1a1714;  /* warm charcoal, softer than pure black */
-  --surface:  rgba(255, 232, 200, 0.05);
-  --ink:      #d0c4b0;  /* cream, little blue in it */
-  --ink-soft: #a39883;
-  --rule:     rgba(255, 232, 200, 0.11);
-  --accent:       #c2b48e;
-  --accent-soft:  rgba(255, 232, 200, 0.09);
-  --accent-2:     #cbad7a;
-  --accent-2-soft:rgba(203, 173, 122, 0.13);
-  --gold:         #bb9a5c;
-  --glass:        rgba(255, 232, 200, 0.04);
-  --glass-strong: rgba(255, 232, 200, 0.07);
-  --glass-edge:   rgba(255, 232, 200, 0.10);
-  --glass-blur:   blur(22px) saturate(105%);
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, "Noto Sans Devanagari", "Helvetica Neue", Arial, sans-serif;
+  --font-read: "Spectral", "Noto Sans Devanagari", Georgia, "Times New Roman", serif;
+  --radius: 12px;
+
+  --bg:       #ffffff;
+  --surface:  #ffffff;
+  --ink:      #363737;
+  --ink-soft: #6f7070;
+  --rule:     #e6e6e6;
+  --orange:       #ff6719;  /* buttons, dots, bars */
+  --accent:       #c2480b;  /* darker orange, readable as text on white */
+  --accent-soft:  #fff0e8;
+  --accent-2:     #c2480b;
+  --accent-2-soft:#fff0e8;
+  --gold:         #c2480b;
+  --glass:        #ffffff;
+  --glass-strong: #f7f7f7;
+  --glass-edge:   #e6e6e6;
+  --glass-blur:   none;
 }
 
-::selection { background: rgba(203, 173, 122, 0.28); color: var(--ink); }
+html { color-scheme: light; }
+::selection { background: #ffd9c7; color: var(--ink); }
 
-/* more air between lines */
-p, li, .outline { line-height: 1.75; }
-@media (max-width: 760px) { p, .prose p, .post-body p, .page-body p, .entry-card p { line-height: 1.75; } }
+/* titles: bold sans */
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-sans); font-weight: 700; letter-spacing: -0.01em; }
 
-/* header and footer in same warm tone */
-.site-header { background: rgba(30, 26, 22, 0.86); }
-.site-header.scrolled { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22); }
-.site-footer { background: rgba(30, 26, 22, 0.55); }
+/* reading text: serif */
+p, li, blockquote, dd, .outline .ol-text, .outline .ol-words, .kw, #kw-tip { font-family: var(--font-read); }
+p, li, .post-body li, .page-body li { color: var(--ink); }
+p, li, blockquote, .outline { line-height: 1.6; }
+.prose p, .project p, .post-body p, .post-body li, .page-body p, .page-body li, .post-body blockquote,
+.ambassador p, .hero-title-row p.lede { font-size: var(--t-17); }
+.entry-card p, .outline .ol-leaf, .outline .ol-words, .outline .ol-words .kw, .kw-words, .kw-words .kw, .bug-list li { font-size: var(--t-16); }
+@media (max-width: 760px) { p, .prose p, .post-body p, .page-body p, .entry-card p { line-height: 1.6; } }
 
-/* panels: flat and quiet, no shine on top edge */
-.prose, .project, .entry-card, .post-body, .page-body, .ambassador, .edu-row, .book-card, .folder-bar {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-}
-.entry-card:hover, .folder-bar:hover { border-color: rgba(255, 232, 200, 0.2); }
+/* labels, menus, buttons, tables, outline titles stay sans */
+.site-header nav a, .site-footer p, .btn, .plink, .ts-cloud li, .edu-list li, .edu-name, .book-meta strong,
+.outline summary .ol-text, .outline .ol-num, .eyebrow, .meta, .sub-meta, .tag, .stack, .kw-meta, .kw-count,
+.folder-back, table, th, td, button, select, input { font-family: var(--font-sans); }
+.kw.code, .kw-code, pre, code, kbd, .mono { font-family: var(--font-mono); }
+.kw.code { font-size: var(--t-14); }
 
-/* buttons, chips, code */
-.btn-dark, .btn-primary { background: rgba(255, 232, 200, 0.09); }
-.btn-dark:hover, .btn-primary:hover { background: rgba(255, 232, 200, 0.15); }
-.plink { background: rgba(255, 232, 200, 0.05); box-shadow: none; }
-.plink:hover { background: rgba(255, 232, 200, 0.1); border-color: rgba(255, 232, 200, 0.2); }
-.ts-cloud li { background: color-mix(in srgb, var(--c) 13%, rgba(255, 232, 200, 0.04)); }
-.snippets pre, .post-body pre { background: rgba(0, 0, 0, 0.22); }
-.ol-toggle { background: rgba(46, 40, 34, 0.94); }
-#kw-tip { background: #26211c; border-color: rgba(255, 232, 200, 0.18); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4); }
+/* links inside text: dark and underlined */
+a.underline, .post-body a, .page-body a, .prose-text p a, .project .links a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a.underline:hover, .post-body a:hover, .page-body a:hover, .prose-text p a:hover { color: var(--accent); }
 
-/* outline dots */
-.outline details.ol > summary .ol-dot { box-shadow: 0 0 0 3px rgba(255, 232, 200, 0.1); }
-.outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(187, 154, 92, 0.25); }
+.outline .ol-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.outline .ol-link:hover { color: var(--accent); }
+.post-body th, .post-body td, .page-body th, .page-body td { overflow-wrap: normal; word-break: normal; }
 
-/* white picture on private page is dimmed to paper tone */
-#v-app #v-banner { filter: brightness(0.74) sepia(0.28); }
+/* header and footer */
+.site-header, .site-header.scrolled { background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--rule); box-shadow: none; }
+.site-header nav a { color: var(--ink); }
+.site-header nav a.active { font-weight: 700; }
+.site-header nav a:hover { color: var(--accent); }
+.site-header nav a::after { height: 2px; background: var(--ink); }
+.site-footer { background: #f0f0f0; border-top: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+.site-footer p, .site-footer .links a { color: #636464; }
+.site-footer .links a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* panels: white with thin grey line */
+.prose, .project, .entry-card, .post-body, .page-body, .ambassador, .edu-row, .book-card, .folder-bar, .bug-list li { box-shadow: none; }
+.entry-card:hover, .folder-bar:hover { border-color: #c9c9c9; background: #ffffff; }
+.project-art, .ambassador-photo { box-shadow: none; }
+.book-cover { box-shadow: 0 4px 14px rgba(0, 0, 0, 0.16); }
+
+/* buttons */
+.btn { border-radius: 8px; }
+.btn-dark, .btn-primary { background: var(--orange); color: #ffffff; font-weight: 600; border: 1px solid var(--orange); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.btn-dark:hover, .btn-primary:hover { background: #e5550f; border-color: #e5550f; box-shadow: none; }
+.btn-ghost { background: #ffffff; border-color: var(--rule); }
+.btn-ghost:hover { border-color: #c9c9c9; }
+.plink { background: #ffffff; border-color: var(--rule); box-shadow: none; }
+.plink:hover { background: #f7f7f7; border-color: #c9c9c9; }
+.plogo.ring { box-shadow: 0 0 0 1px var(--rule); }
+.ts-cloud li { background: #f5f5f5; border-color: var(--rule); }
+.ol-toggle { background: #ffffff; border-color: #d4d4d4; font-weight: 600; }
+.ol-toggle:hover { border-color: var(--orange); color: var(--accent); }
+
+/* code */
+.snippets pre, .post-body pre { background: #f7f7f7; color: var(--ink); border: 1px solid var(--rule); }
+.post-body code { background: #f0f0f0; }
+.post-body pre code { background: none; }
+
+/* outline dots and keyword tip */
+.outline .ol-dot { background: #b5b5b5; }
+.outline details.ol > summary .ol-dot { background: #868787; box-shadow: 0 0 0 3px rgba(54, 55, 55, 0.1); }
+.outline details.ol[open] > summary .ol-dot { background: var(--orange); box-shadow: 0 0 0 3px rgba(255, 103, 25, 0.2); }
+.kw.has-m { border-bottom-color: #ffa477; }
+#kw-tip { background: #ffffff; border-color: #d4d4d4; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.14); }
+
+/* photos and logos in their own colours again */
+.prose .avatar, .ambassador-photo, .project-art, .book-cover, .badge, .post-body img, .page-body img,
+.edu-logo, .plogo, #v-app #v-banner { filter: none; }

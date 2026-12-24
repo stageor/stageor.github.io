@@ -24,19 +24,19 @@ noindex: true
 #v-app .vb-title { margin: 0 0 14px; font-size: var(--t-16) !important; font-weight: 600; text-align: center; }
 #v-app .vb-stage { margin: 0 auto; padding: 2px 14px; width: fit-content; color: var(--gold); font-weight: 600; text-align: center; }
 #v-app .vb-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: 10px; }
-#v-app .vb-box { flex: 1 1 150px; max-width: 300px; padding: 10px 12px; border: 1px solid rgba(255,232,200,0.28); border-radius: 10px; background: var(--glass); text-align: center; overflow-wrap: anywhere; }
+#v-app .vb-box { flex: 1 1 150px; max-width: 300px; padding: 10px 12px; border: 1px solid rgba(54,55,55,0.28); border-radius: 10px; background: var(--glass); text-align: center; overflow-wrap: anywhere; }
 #v-app .vb-row.one .vb-box { max-width: 420px; }
 #v-app .vb-main { font-weight: 600; }
 #v-app .vb-sub { margin-top: 3px; color: var(--ink-soft); }
 #v-app .vb-tag { display: inline-block; margin-bottom: 4px; padding: 0 8px; border: 1px solid currentColor; border-radius: 999px; }
-#v-app .vb-done { border-color: #5f9e78; } #v-app .vb-done .vb-tag { color: #86c49e; }
+#v-app .vb-done { border-color: #5f9e78; } #v-app .vb-done .vb-tag { color: #2e7d4f; }
 #v-app .vb-now { border: 2px solid var(--gold); } #v-app .vb-now .vb-tag { color: var(--accent-2); }
 #v-app .vb-ask { border-style: dashed; border-color: var(--accent); } #v-app .vb-ask .vb-tag { color: var(--accent); }
-#v-app .vb-stop { border-color: #c0706c; } #v-app .vb-stop .vb-tag { color: #dc9490; }
+#v-app .vb-stop { border-color: #c0706c; } #v-app .vb-stop .vb-tag { color: #c0392b; }
 #v-app .vb-arrow { padding: 3px 0; color: var(--ink-soft); text-align: center; }
 #v-app .vb-bar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 48px; gap: 10px; align-items: center; margin: 7px 0; }
-#v-app .vb-track { position: relative; height: 14px; border-radius: 4px; background: var(--glass); }
-#v-app .vb-fill { height: 100%; border-radius: 4px; background: #8a9a94; }
+#v-app .vb-track { position: relative; height: 14px; border-radius: 4px; background: #f0f0f0; }
+#v-app .vb-fill { height: 100%; border-radius: 4px; background: #ff6719; }
 #v-app .vb-mark { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink-soft); }
 #v-app .vb-foot { margin: 10px 0 0; color: var(--ink-soft); }
 #v-app .vb-scroll { overflow-x: auto; }
@@ -46,7 +46,7 @@ noindex: true
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
 #v-app .vc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
-#v-app .vc-card { padding: 16px; border: 1px solid rgba(255,232,200,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
+#v-app .vc-card { padding: 16px; border: 1px solid rgba(54,55,55,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
 #v-app .vc-card.wide { grid-column: 1 / -1; }
 #v-app .vc-card h3 { margin: 0 0 10px; font-size: 17px; }
 #v-app .vc-card h4 { margin: 0 0 4px; font-size: 15px; }
@@ -54,29 +54,29 @@ noindex: true
 #v-app .vc-card li { margin: 3px 0; font-size: 14px; line-height: 1.45; }
 #v-app .vc-body { display: grid; gap: 14px; }
 #v-app .vc-card.wide .vc-body { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 18px 24px; }
-#v-app .v-advice { color: #8c8c91; font-style: italic; font-weight: 400; }
-#v-app .v-term { cursor: help; text-decoration: underline dotted rgba(255,232,200,0.35); text-underline-offset: 4px; }
+#v-app .v-advice { color: #6f7070; font-style: italic; font-weight: 400; }
+#v-app .v-term { cursor: help; text-decoration: underline dotted rgba(54,55,55,0.35); text-underline-offset: 4px; }
 #v-app .v-term.on { color: var(--gold); text-decoration-color: var(--gold); }
-#v-tip { position: fixed; z-index: 60; width: min(400px, calc(100vw - 20px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 14px 16px; border: 1px solid rgba(255,232,200,0.28); border-radius: 12px; background: #25201b; box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 15px; line-height: 1.5; }
+#v-tip { position: fixed; z-index: 60; width: min(400px, calc(100vw - 20px)); max-height: calc(100vh - 16px); overflow-y: auto; padding: 14px 16px; border: 1px solid rgba(54,55,55,0.28); border-radius: 12px; background: #ffffff; box-shadow: 0 10px 30px rgba(0,0,0,0.6); font-size: 15px; line-height: 1.5; }
 #v-tip .v-tip-name { font-size: 16px; font-weight: 600; color: var(--gold); }
 #v-tip .v-tip-label { margin-top: 8px; font-size: 14px; font-weight: 600; opacity: 0.7; }
 #v-app .vd-count { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0 0 12px; font-size: 15px; }
 #v-app .vd-count b { font-weight: 600; }
-#v-app .vd-map { overflow-x: auto; margin: 0 0 16px; padding: 10px; border: 1px solid rgba(255,232,200,0.2); border-radius: 12px; }
+#v-app .vd-map { overflow-x: auto; margin: 0 0 16px; padding: 10px; border: 1px solid rgba(54,55,55,0.2); border-radius: 12px; }
 #v-app .vd-map svg { display: block; width: 100%; min-width: 940px; height: auto; }
 #v-app .vd-node { cursor: pointer; }
-#v-app .vd-node rect.box { fill: #25201b; stroke: rgba(255,232,200,0.3); }
-#v-app .vd-node.done rect.box { fill: #22301f; stroke: #7ba877; }
+#v-app .vd-node rect.box { fill: #ffffff; stroke: rgba(54,55,55,0.3); }
+#v-app .vd-node.done rect.box { fill: #edf7ef; stroke: #3a8f5c; }
 #v-app .vd-node:hover rect.box, #v-app .vd-node:focus-visible rect.box { stroke: var(--gold); stroke-width: 2; }
 #v-app .vd-node:focus { outline: none; }
 #v-app .vd-node text { fill: var(--ink); font-size: 16px; text-anchor: middle; }
-#v-app .vd-row { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(255,232,200,0.1); font-size: 15px; }
-#v-app .vd-row input { width: 18px; height: 18px; margin: 0; flex: none; align-self: center; accent-color: #7ba877; cursor: pointer; }
-#v-app .vd-row a { flex: 1 1 180px; min-width: 0; color: inherit; text-decoration: underline; text-decoration-color: rgba(255,232,200,0.3); text-underline-offset: 4px; }
+#v-app .vd-row { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(54,55,55,0.1); font-size: 15px; }
+#v-app .vd-row input { width: 18px; height: 18px; margin: 0; flex: none; align-self: center; accent-color: #3a8f5c; cursor: pointer; }
+#v-app .vd-row a { flex: 1 1 180px; min-width: 0; color: inherit; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.3); text-underline-offset: 4px; }
 #v-app .vd-row .when { flex: none; width: 92px; font-size: 14px; opacity: 0.65; text-align: right; }
 #v-app .vd-row .when:empty { display: none; }
 @media (max-width: 640px) { #v-app .vd-row a { flex-basis: 150px; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
-#v-app .vd-easy { color: #7ba877; } #v-app .vd-medium { color: #d0ab5e; } #v-app .vd-hard { color: #c77f78; }
+#v-app .vd-easy { color: #2e7d4f; } #v-app .vd-medium { color: #a86200; } #v-app .vd-hard { color: #c8372d; }
 #v-app .vd-flow { flex: 1 1 100%; margin: 2px 0 4px 30px; }
 #v-app .vd-flow summary { width: fit-content; cursor: pointer; font-size: 14px; color: var(--gold); }
 #v-app .vd-flow > summary::before { content: "\25B8\00A0"; }
@@ -95,8 +95,8 @@ noindex: true
 #v-toc-list { margin-top: 8px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; }
 #v-app .toc-group { margin: 10px 0 2px; color: var(--gold); font-size: var(--t-14); font-weight: 600; }
 #v-app .toc-link { display: block; width: 100%; padding: 5px 8px; border: 0; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; background: transparent; color: var(--ink-soft); font: inherit; line-height: 1.35; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
-#v-app .toc-link:hover, #v-app .toc-link:focus-visible { color: var(--ink); background: rgba(255,232,200,0.08); }
-#v-app .toc-link.on { color: var(--ink); border-left-color: var(--gold); background: rgba(255,232,200,0.1); }
+#v-app .toc-link:hover, #v-app .toc-link:focus-visible { color: var(--ink); background: rgba(54,55,55,0.08); }
+#v-app .toc-link.on { color: var(--ink); border-left-color: var(--gold); background: rgba(54,55,55,0.1); }
 @media (min-width: 900px) {
   #v-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
   #v-toc { position: sticky; top: 84px; margin: 0; }
@@ -106,7 +106,7 @@ noindex: true
 <section class="block wrap" id="v-page">
   <p id="v-status">Loading...</p>
   <div id="v-signin" hidden>
-    <button id="v-signin-btn" type="button" style="padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Sign in with GitHub</button>
+    <button id="v-signin-btn" type="button" style="padding:10px 18px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Sign in with GitHub</button>
     <p id="v-msg" role="alert" style="margin-top:12px;min-height:1.5em"></p>
   </div>
   <div id="v-app" hidden>
@@ -124,12 +124,12 @@ noindex: true
     </div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Add section</button>
-      <button id="v-struct-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
-      <button id="v-addtable-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Add table</button>
-      <button id="v-addlist-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Add list</button>
-      <button id="v-tidy-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Tidy up</button>
-      <button id="v-out-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer">Sign out</button>
+      <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add section</button>
+      <button id="v-struct-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Create my structure</button>
+      <button id="v-addtable-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add table</button>
+      <button id="v-addlist-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add list</button>
+      <button id="v-tidy-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Tidy up</button>
+      <button id="v-out-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Sign out</button>
     </div>
   </div>
 </section>
@@ -148,7 +148,7 @@ const FIRST_TITLE = "Companies in Ireland with sponsorship";
 
 const $ = function (id) { return document.getElementById(id); };
 const show = function (id, on) { $(id).hidden = !on; };
-const BTN = "padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.35);border-radius:999px;cursor:pointer";
+const BTN = "padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer";
 
 if (!CONFIG.apiKey || !CONFIG.projectId) {
   $("v-status").textContent = "Not set up yet.";
@@ -203,8 +203,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // "(8/10 light red)" in a line is shown as a coloured score badge
   const SCORE_COLOURS = {
-    "dark red": ["#7d2f2a", "#f0e2cf"], "light red": ["#c97a70", "#1a1714"], "orange": ["#cf9550", "#1a1714"],
-    "yellow": ["#d8c070", "#1a1714"], "green": ["#7fae7a", "#1a1714"]
+    "dark red": ["#8b0000", "#ffffff"], "light red": ["#ff9c93", "#1f1f1f"], "orange": ["#ffb566", "#1f1f1f"],
+    "yellow": ["#ffe37a", "#1f1f1f"], "green": ["#93d6a5", "#1f1f1f"]
   };
   // "~~closed call~~" in a line is shown struck through and dimmed
   // "[[advice]]" in a line is shown in brackets, grey and italic
@@ -463,7 +463,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
   }
   // cards: each top line is one card ("@wide" makes it full width), next level is a heading, level after is its points
-  const CARD_COLOURS = ["#d0ab5e", "#7ba877", "#7d9bbd", "#cf8f66", "#74b3a0", "#a297c9"];
+  const CARD_COLOURS = ["#ff6719", "#3a8f5c", "#4a86c8", "#d9a020", "#2a9d8a", "#7d6bd0"];
   function drawCards(box, text) {
     box.textContent = "";
     const grid = el("div", "vc-grid");
@@ -661,7 +661,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   // employment permits 2025. Sector numbers: government table "Permits by sector 2025". Sponsor sizes: counted from the company table on this page
   const PERMIT_SECTOR = [["Health and social care", 7948], ["Tech and communication", 3630], ["Hotels, restaurants and food service", 3499], ["Manufacturing (food, pharma, medical devices, electronics)", 3105], ["Other services", 2087], ["Construction", 2031], ["Farming, forestry and fishing", 1915], ["Professional, scientific and consulting", 1455], ["Finance and insurance", 1424], ["Transport and storage", 1363], ["Shops and wholesale", 622], ["Arts, entertainment and recreation", 593], ["Education", 464], ["Electricity and gas", 342], ["No sector entered", 186], ["Mining and quarrying", 98], ["Admin and support services", 94], ["Water and waste", 86], ["Public administration", 54], ["Real estate", 40], ["Private households", 8]];
   const PERMIT_SPONSOR = [["Just 1 permit all year, 4,740 companies:", 4740], ["2 to 5 permits, 2,636 companies:", 7276], ["6 to 10 permits, 478 companies:", 3585], ["11 to 20 permits, 242 companies:", 3563], ["21 to 50 permits, 165 companies:", 5258], ["51 to 100 permits, 48 companies:", 3436], ["Over 100 permits, 19 companies:", 3184]];
-  const PIE_COLOURS = ["#7d9bbd", "#cf8f66", "#74b3a0", "#d0ab5e", "#c996ab", "#7ba877", "#a297c9", "#c77f78", "#9b948a"];
+  const PIE_COLOURS = ["#7fb2ea", "#ff945c", "#6bcbb2", "#f2c45a", "#eda3c5", "#82c791", "#b0a3f2", "#f08f8d", "#bdbdbd"];
   function makePie(heading, unit, full, noteText) {
     const total = full.reduce(function (a, x) { return a + x[1]; }, 0);
     const top = full.slice(0, 8);
@@ -689,7 +689,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const path = document.createElementNS(NS, "path");
       path.setAttribute("d", "M100,100 L" + x1.toFixed(2) + "," + y1.toFixed(2) + " A90,90 0 " + (frac > 0.5 ? 1 : 0) + " 1 " + x2.toFixed(2) + "," + y2.toFixed(2) + " Z");
       path.setAttribute("fill", PIE_COLOURS[i]);
-      path.setAttribute("stroke", "rgba(0,0,0,0.45)");
+      path.setAttribute("stroke", "#ffffff");
       path.setAttribute("stroke-width", "1.5");
       const tip = document.createElementNS(NS, "title");
       tip.textContent = sl[0] + ": " + sl[1] + " " + unit + " (" + (frac * 100).toFixed(1) + "%)";
@@ -748,7 +748,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     if (!box) {
       box = document.createElement("div");
       box.id = "v-charts";
-      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(255,232,200,0.2);border-radius:12px";
+      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(54,55,55,0.2);border-radius:12px";
       box.appendChild(makePie("Nationality percentage of the faculty in the top 500", "people", NAME_ORIGIN, "4,079 listed people. Guessed from names only, so it shows likely name origin, not citizenship. Rough estimate."));
       box.appendChild(makePie("Country percentage of the universities in the top 500", "universities", UNI_COUNTRY, "502 universities, counted by the country in each item title."));
     }
@@ -764,7 +764,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     if (!box) {
       box = document.createElement("div");
       box.id = "v-permit-charts";
-      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(255,232,200,0.2);border-radius:12px";
+      box.style.cssText = "display:flex;flex-wrap:wrap;gap:28px;margin:0 0 22px;padding:14px;border:1px solid rgba(54,55,55,0.2);border-radius:12px";
       box.appendChild(makePie("Which industry did the permits go to?", "permits", PERMIT_SECTOR, "31,044 permits in 2025, official government sectors. Tech, finance and professional services together are 6,509 permits, about 1 in 5. This is the share of permits, not your personal chance."));
       box.appendChild(makePie("How big a sponsor was the employer?", "permits", PERMIT_SPONSOR, "31,042 permits from the company table below. Only 232 companies (under 3%) got more than 20 permits each, but together they got 38% of all permits. More than half of the 8,328 companies got just one."));
     }
@@ -782,7 +782,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     present.forEach(function (g) {
       const n = sections.filter(function (sec) { return sec.group === g; }).length;
       const b = button(g + " " + n);
-      if (g === activeGroup) b.style.background = "rgba(255,232,200,0.18)";
+      if (g === activeGroup) b.style.background = "rgba(54,55,55,0.18)";
       b.addEventListener("click", function () {
         activeGroup = g;
         tocPicked = "";
@@ -870,7 +870,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const titleInput = document.createElement("input");
     titleInput.type = "text";
     titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const editBtn = button("Edit");
     const saveBtn = button("Save", true);
     const cancelBtn = button("Cancel", true);
@@ -883,7 +883,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const area = document.createElement("textarea");
     area.rows = 16;
     area.hidden = true;
-    area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const note = document.createElement("p");
     note.setAttribute("role", "status");
     note.style.cssText = "margin-top:8px;min-height:1.5em";
@@ -979,12 +979,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function chip(text) {
     const c = document.createElement("span");
     c.textContent = text;
-    c.style.cssText = "margin-left:12px;font-size:0.7em;padding:2px 10px;border:1px solid rgba(255,232,200,0.35);border-radius:999px;opacity:0.85;white-space:nowrap";
+    c.style.cssText = "margin-left:12px;font-size:0.7em;padding:2px 10px;border:1px solid rgba(54,55,55,0.35);border-radius:999px;opacity:0.85;white-space:nowrap";
     return c;
   }
   function selectBox(options, value, allLabel) {
     const sel = document.createElement("select");
-    sel.style.cssText = "padding:4px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    sel.style.cssText = "padding:4px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     if (allLabel) { const o = document.createElement("option"); o.value = ""; o.textContent = allLabel; sel.appendChild(o); }
     options.forEach(function (t) { const o = document.createElement("option"); o.value = t; o.textContent = t; sel.appendChild(o); });
     sel.value = value || "";
@@ -1008,7 +1008,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const titleInput = document.createElement("input");
     titleInput.type = "text";
     titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const renameBtn = button("Rename");
     const renameSave = button("Save name", true);
     const addBtn = button("Add item");
@@ -1021,7 +1021,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const filter = document.createElement("input");
     filter.type = "search";
     filter.placeholder = "Filter by name";
-    filter.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    filter.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const statusFilter = selectBox(statuses, "", "All statuses");
     const sortSel = selectBox(["Due date", "Status"], "", "Manual order");
     tools.appendChild(filter);
@@ -1033,7 +1033,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const importArea = document.createElement("textarea");
     importArea.rows = 10;
     importArea.placeholder = "Paste here. Each line with no indent becomes one item. Lines indented under it become that item's text.";
-    importArea.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    importArea.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const importRow = document.createElement("div");
     importRow.style.cssText = "display:flex;gap:10px;margin-top:8px";
     const importGo = button("Create items");
@@ -1089,11 +1089,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       ibar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0";
       const iTitle = document.createElement("input");
       iTitle.type = "text"; iTitle.hidden = true;
-      iTitle.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+      iTitle.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
       const stSel = selectBox(statuses, item.status, "");
       const dueIn = document.createElement("input");
       dueIn.type = "date"; dueIn.value = item.due || "";
-      dueIn.style.cssText = "padding:3px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(255,232,200,0.25);border-radius:10px;color-scheme:dark";
+      dueIn.style.cssText = "padding:3px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(54,55,55,0.25);border-radius:10px;color-scheme:light";
       const eBtn = button("Edit"), sBtn = button("Save", true), cBtn = button("Cancel", true), dBtn = button("Delete");
       ibar.appendChild(iTitle);
       if (statuses.length) ibar.appendChild(stSel);
@@ -1103,7 +1103,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       view.className = "outline";
       const area = document.createElement("textarea");
       area.rows = 12; area.hidden = true;
-      area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+      area.style.cssText = "width:100%;padding:8px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
       const inote = document.createElement("p");
       inote.setAttribute("role", "status");
       inote.style.cssText = "min-height:1.5em";
@@ -1321,7 +1321,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     title.style.cssText = "flex:1 1 200px;font-size:1.05em";
     const titleInput = document.createElement("input");
     titleInput.type = "text"; titleInput.hidden = true;
-    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    titleInput.style.cssText = "flex:1 1 200px;padding:4px 8px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const renameBtn = button("Rename");
     const renameSave = button("Save name", true);
     const importBtn = button("Import CSV file");
@@ -1332,7 +1332,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
     const tools = document.createElement("div");
     tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
-    const FIELD = "padding:4px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    const FIELD = "padding:4px 8px;font:inherit;color:inherit;background:var(--bg);border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     const search = document.createElement("input");
     search.type = "search"; search.placeholder = "Search";
     search.style.cssText = FIELD + ";flex:1 1 200px;background:transparent";
@@ -1486,7 +1486,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       columns.forEach(function (c, i) {
         const th = document.createElement("th");
         th.textContent = c + (sortCol === i ? (sortDir > 0 ? " \u25B2" : " \u25BC") : "");
-        th.style.cssText = "text-align:" + (i < textCols ? "left" : "right") + ";padding:6px 8px;border-bottom:1px solid rgba(255,232,200,0.3);cursor:pointer;white-space:nowrap" + (i === mi ? ";background:rgba(255,232,200,0.12)" : "");
+        th.style.cssText = "text-align:" + (i < textCols ? "left" : "right") + ";padding:6px 8px;border-bottom:1px solid rgba(54,55,55,0.3);cursor:pointer;white-space:nowrap" + (i === mi ? ";background:rgba(54,55,55,0.12)" : "");
         th.addEventListener("click", function () {
           if (sortCol === i) sortDir = -sortDir; else { sortCol = i; sortDir = i < textCols ? 1 : -1; }
           page = 0; draw();
@@ -1499,7 +1499,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         const tr = document.createElement("tr");
         r.forEach(function (v, i) {
           const td = document.createElement("td");
-          td.style.cssText = "padding:5px 8px;border-bottom:1px solid rgba(255,232,200,0.08);text-align:" + (i < textCols ? "left" : "right") + (i < textCols && !isLink(i) && columns[i] !== "Mark" ? ";min-width:" + (i === 0 ? "220" : i === 1 ? "180" : "160") + "px" : ";white-space:nowrap") + (i === mi ? ";background:rgba(255,232,200,0.08)" : "");
+          td.style.cssText = "padding:5px 8px;border-bottom:1px solid rgba(54,55,55,0.08);text-align:" + (i < textCols ? "left" : "right") + (i < textCols && !isLink(i) && columns[i] !== "Mark" ? ";min-width:" + (i === 0 ? "220" : i === 1 ? "180" : "160") + "px" : ";white-space:nowrap") + (i === mi ? ";background:rgba(54,55,55,0.08)" : "");
           if (isLink(i)) {
             const direct = /^https?:\/\//.test(String(v));
             if (direct || columns[i] === "Careers") {
@@ -1628,7 +1628,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   function makeChecklistSection(sec) {
     const ref = fsMod.doc(db, "private", "k_" + sec.id);
-    const FIELD = "flex:1 1 200px;min-width:0;padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(255,232,200,0.25);border-radius:10px";
+    const FIELD = "flex:1 1 200px;min-width:0;padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.25);border-radius:10px";
     let items = [];
     let ready = false;
     let editId = "";
@@ -1685,10 +1685,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       listBox.textContent = "";
       items.forEach(function (t) {
         const row = el("div");
-        row.style.cssText = "display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(255,232,200,0.12)";
+        row.style.cssText = "display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid rgba(54,55,55,0.12)";
         const tick = el("input");
         tick.type = "checkbox"; tick.checked = !!t.done; tick.id = "ck-" + t.id;
-        tick.style.cssText = "width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#7ba877;cursor:pointer";
+        tick.style.cssText = "width:20px;height:20px;margin:3px 0 0;flex:none;accent-color:#3a8f5c;cursor:pointer";
         tick.addEventListener("change", function () {
           tick.disabled = true;
           patch(t.id, { done: tick.checked ? Date.now() : 0 });
@@ -1847,7 +1847,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           const b = topics.filter(function (x) { return x.name === name; })[0];
           if (!b) return;
           const y1 = b.y + 29, y2 = t.y - 29, mid = (y1 + y2) / 2;
-          pic.appendChild(svg("path", { d: "M" + b.x + "," + y1 + " C" + b.x + "," + mid + " " + t.x + "," + mid + " " + t.x + "," + y2, fill: "none", stroke: "rgba(255,232,200,0.35)", "stroke-width": 2 }));
+          pic.appendChild(svg("path", { d: "M" + b.x + "," + y1 + " C" + b.x + "," + mid + " " + t.x + "," + mid + " " + t.x + "," + y2, fill: "none", stroke: "rgba(54,55,55,0.35)", "stroke-width": 2 }));
         });
       });
       topics.forEach(function (t) {
@@ -1857,8 +1857,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         name.textContent = t.name;
         const num = svg("text", { x: t.x, y: t.y + 14, opacity: 0.7 });
         g.appendChild(name); g.appendChild(num);
-        g.appendChild(svg("rect", { x: t.x - 94, y: t.y + 20, width: 188, height: 4, rx: 2, fill: "rgba(255,232,200,0.15)" }));
-        const fill = svg("rect", { x: t.x - 94, y: t.y + 20, width: 0, height: 4, rx: 2, fill: "#7ba877" });
+        g.appendChild(svg("rect", { x: t.x - 94, y: t.y + 20, width: 188, height: 4, rx: 2, fill: "rgba(54,55,55,0.15)" }));
+        const fill = svg("rect", { x: t.x - 94, y: t.y + 20, width: 0, height: 4, rx: 2, fill: "#3a8f5c" });
         g.appendChild(fill);
         function open() {
           t.box.open = true;
@@ -1873,8 +1873,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
     // flowchart: nodes are [id, kind, x, y, width, height, lines], arrows are [from, to, label, route, lane]
     function drawFlow(chart, name) {
-      const FILL = { start: "rgba(179,149,74,0.25)", step: "#25201b", ask: "#232b33", yes: "#22301f", no: "#3a2420" };
-      const LINE = { start: "#bb9a5c", step: "rgba(255,232,200,0.4)", ask: "#8ea9c2", yes: "#7ba877", no: "#c77f78" };
+      const FILL = { start: "#fff0e8", step: "#ffffff", ask: "#edf4fb", yes: "#edf7ef", no: "#fdeeec" };
+      const LINE = { start: "#ff6719", step: "#b5b5b5", ask: "#4a86c8", yes: "#3a8f5c", no: "#d0564c" };
       const pic = svg("svg", { viewBox: "0 0 " + chart.w + " " + chart.h, role: "img", "aria-label": "Flowchart: " + name });
       const at = {};
       chart.nodes.forEach(function (n) { at[n[0]] = { x: n[2], y: n[3], w: n[4] / 2, h: n[5] / 2 }; });
@@ -1900,12 +1900,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           else path.push([b.x, a.y], [b.x, b.y - b.h]);
           label = [a.x + side * (a.w + 20), a.y - 13];
         }
-        pic.appendChild(svg("polyline", { points: path.join(" "), fill: "none", stroke: "rgba(255,232,200,0.5)", "stroke-width": 1.5 }));
+        pic.appendChild(svg("polyline", { points: path.join(" "), fill: "none", stroke: "rgba(54,55,55,0.5)", "stroke-width": 1.5 }));
         const end = path[path.length - 1], from = path[path.length - 2];
         const dx = Math.sign(end[0] - from[0]), dy = Math.sign(end[1] - from[1]);
         const back = [end[0] - dx * 9, end[1] - dy * 9];
-        pic.appendChild(svg("polygon", { points: [end, [back[0] + dy * 5, back[1] + dx * 5], [back[0] - dy * 5, back[1] - dx * 5]].join(" "), fill: "#c6c4bf" }));
-        if (r[2]) write(label[0], label[1], r[2], "#bb9a5c");
+        pic.appendChild(svg("polygon", { points: [end, [back[0] + dy * 5, back[1] + dx * 5], [back[0] - dy * 5, back[1] - dx * 5]].join(" "), fill: "#868787" }));
+        if (r[2]) write(label[0], label[1], r[2], "#c2480b");
       });
       chart.nodes.forEach(function (n) {
         const p = at[n[0]], look = { fill: FILL[n[1]], stroke: LINE[n[1]], "stroke-width": 1.5 };

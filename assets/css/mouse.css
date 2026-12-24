@@ -1,0 +1,74 @@
+/* ---------------------------------------------------------
+   Quiet motion and glass. Works together with assets/js/mouse.js.
+   White, graphite and soft light only; no bright colours.
+--------------------------------------------------------- */
+
+/* frosted glass bar at the top */
+.site-header, .site-header.scrolled {
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* first block of a page fades in, the rest rises while scrolling */
+  .prose, .hero.listing, .post-head, .post-body, .page-body { animation: arrive 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
+  .post-body { animation-delay: 0.08s; }
+  @keyframes arrive { from { opacity: 0; transform: translateY(14px); } }
+  .rise { opacity: 0; transform: translateY(26px); }
+  .rise.rise-in { opacity: 1; transform: none; transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+}
+
+#glass-pointer, #photo-light { pointer-events: none; opacity: 0; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  /* small glass drop that glides behind the cursor and settles on buttons */
+  #glass-pointer {
+    position: fixed; left: 0; top: 0; z-index: 9999; will-change: transform, width, height;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(110, 114, 120, 0.13) 55%, rgba(255, 255, 255, 0.06));
+    -webkit-backdrop-filter: saturate(150%) brightness(1.03); backdrop-filter: saturate(150%) brightness(1.03);
+    box-shadow:
+      inset 0 0 0 0.5px rgba(255, 255, 255, 0.7),
+      inset 0 1px 1.5px rgba(255, 255, 255, 0.95),
+      inset 0 -2px 5px rgba(60, 64, 70, 0.12),
+      0 0 0 0.5px rgba(0, 0, 0, 0.18),
+      0 6px 18px rgba(0, 0, 0, 0.17);
+  }
+
+  /* boxes: lift gently, and a thin line of light follows the mouse along the edge */
+  .prose, .project, .entry-card, .ambassador, .edu-row, .book-card, .folder-bar { transition: box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.6s ease; }
+  .lit { position: relative; }
+  .lit.is-lit { box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 18px 50px -12px rgba(0, 0, 0, 0.13); border-color: rgba(0, 0, 0, 0.07); background: #ffffff; }
+  .lit::before {
+    content: ""; position: absolute; inset: -1px; z-index: 1; padding: 1px; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(40, 42, 46, 0.55), rgba(40, 42, 46, 0) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: 0; transition: opacity 0.6s ease;
+  }
+  .lit.is-lit::before { opacity: 1; }
+
+  /* photos: lean a little, with a soft light moving over the surface */
+  .avatar, .ambassador-photo, .project .project-art, .book-cover, #v-app #v-banner { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, opacity 0.6s ease; }
+  .prose .avatar.is-leaning, .ambassador-photo.is-leaning, .project .project-art.is-leaning, .book-cover.is-leaning, #v-app #v-banner.is-leaning {
+    transition: box-shadow 0.6s ease, opacity 0.6s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12), 0 26px 50px -8px rgba(0, 0, 0, 0.3);
+  }
+  #photo-light {
+    position: absolute; z-index: 5; overflow: hidden; transition: opacity 0.35s ease;
+    background: radial-gradient(circle at var(--lx, 50%) var(--ly, 30%), rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.10) 32%, rgba(255, 255, 255, 0) 62%);
+  }
+
+  /* buttons, links and small names stay calm: the glass does the work */
+  .btn, .plink, .ts-cloud li, .site-header nav a { transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.45s ease; }
+  .btn-dark:hover, .btn-primary:hover { background: #f25c0f; border-color: #f25c0f; box-shadow: 0 8px 22px -6px rgba(0, 0, 0, 0.28); }
+  .plink:hover, .ts-cloud li:hover { background: #ffffff; border-color: rgba(0, 0, 0, 0.12); box-shadow: 0 8px 22px -8px rgba(0, 0, 0, 0.22); }
+  .site-header nav a:hover { color: var(--ink); }
+  .site-header nav a:not(.active):hover::after { right: 100%; }
+  .badge-link .badge { transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .badge-link:hover { transform: none; }
+  .badge-link:hover .badge { transform: scale(1.06); }
+}
+
+@media print { .rise { opacity: 1 !important; transform: none !important; } #glass-pointer, #photo-light { display: none !important; } }

@@ -1,0 +1,58 @@
+/* ---------------------------------------------------------
+   Lettering for whole site. Loaded last, on every page.
+   show = name and titles, read = text, sans = menu, buttons, labels
+--------------------------------------------------------- */
+:root {
+  --font-show: "Cormorant Garamond", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-read: "EB Garamond", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: "Jost", "Noto Sans Devanagari", -apple-system, "Segoe UI", sans-serif;
+  --w-name: 300; --w-title: 400; --w-small: 500;
+  --fit: 0.166; --fit-s: 0.181; --tight: -0.028em;
+  --s-page: clamp(52px, 6.6vw, 90px); --s-post: clamp(42px, 4.9vw, 66px); --s-title: clamp(40px, 4.4vw, 60px);
+  --s-sub: 32px; --s-item: 25px; --s-read: 19px; --s-ui: 15px; --lead: 1.58;
+}
+@media (max-width: 900px) { :root { --s-title: 40px; --s-sub: 28px; --s-item: 23px; } }
+@media (max-width: 600px) { :root { --w-name: 400; --s-page: 44px; --s-post: 36px; --s-title: 34px; --s-sub: 25px; --s-item: 21px; --s-read: 18px; } }
+body { font-variant-numeric: lining-nums; }
+
+/* titles */
+.hero-name { font-weight: var(--w-name); letter-spacing: var(--tight); font-size: calc(min(100vw - 56px, 1120px) * var(--fit)); }
+@media (max-width: 600px) { .hero-name { font-size: calc((100vw - 42px) * var(--fit-s)); } }
+.block-head h2, .hero.listing h1, .post-head h1, .page-body h1 { font-weight: var(--w-title); letter-spacing: -0.018em; line-height: 1.04; }
+.ambassador .ambassador-title, .project h3, .edu-name, .book-meta strong, .ts-cloud li, .ts-cloud li:hover, .entry-card h3,
+.post-body h2, .page-body h2, .post-body h3, .page-body h3 { font-weight: var(--w-small); letter-spacing: -0.006em; }
+.book-meta strong { font-size: calc(var(--s-item) - 3px); }
+.entry-card h3 { font-size: calc(var(--s-item) + 3px); line-height: 1.14; }
+.post-body h2, .page-body h2 { font-size: var(--s-sub); }
+.post-body h3, .page-body h3 { font-size: calc(var(--s-read) + 4px); }
+.site-header .brand { text-transform: none; font-family: var(--font-show); font-weight: var(--w-small); font-size: calc(var(--s-item) - 1px); letter-spacing: -0.005em; }
+
+/* text */
+.prose p, .ambassador p, .project p, .post-body p, .post-body li, .page-body p, .page-body li, .post-body blockquote, .hero-title-row p.lede { font-size: var(--s-read); line-height: var(--lead); }
+.ambassador .ambassador-note, .entry-card p { font-size: calc(var(--s-read) - 2px); }
+
+/* menu, buttons, labels */
+.site-header nav a, .btn:not(.header-cta), .iiba-btn, .plink, .site-footer p, .site-footer .links a, .ts-group h3, .project .stack, .project .links a,
+.eyebrow, .hero.listing .eyebrow, .post-head .eyebrow, .post-head .sub-meta, .entry-card .meta, .entry-card .tag, .book-meta span { font-size: var(--s-ui); font-weight: 400; }
+.site-header nav a.active { font-weight: 500; }
+@media (min-width: 601px) { .site-header .header-cta { font-size: var(--s-ui); font-weight: 400; } }
+
+/* notes */
+.outline .ol-leaf, .outline .ol-words, .outline .ol-words .kw, .kw-words, .kw-words .kw, .bug-list li, #kw-tip { font-size: 18px; }
+.outline .ol-words .kw.code, .kw-words .kw.code { font-size: 14px; }
+.outline > details.ol > summary { font-size: 18px; font-weight: 500; }
+.outline > details.ol > .ol-kids > details.ol > summary { font-size: 17px; font-weight: 500; }
+.kw-sec-label { font-size: 18px; font-weight: 500; }
+
+/* Void page: same lettering, its own colours stay */
+#v-app .outline .ol-text, #v-app .outline .ol-leaf .ol-text { font-family: var(--font-read); font-size: calc(var(--s-read) - 1px); font-weight: 400; line-height: 1.4; }
+#v-app .outline details.ol > summary .ol-text { font-weight: 500; }
+html #v-app .outline > details.ol > summary .ol-text { font-family: var(--font-show); font-weight: 600; font-size: var(--s-item); line-height: 1.2; letter-spacing: -0.005em; }
+html #v-app strong { font-family: var(--font-show); font-weight: var(--w-small); font-size: calc(var(--s-sub) + 2px) !important; letter-spacing: -0.012em; line-height: 1.15; }
+html #v-app .toc-group { font-family: var(--font-show); font-weight: 600; font-size: calc(var(--s-item) - 4px); letter-spacing: 0; }
+html #v-app #v-toc > summary { font-family: var(--font-show); font-weight: 600; font-size: calc(var(--s-item) - 2px) !important; }
+html #v-app .toc-link, html #v-app button, html #v-app select, html #v-app .vd-count, html #v-app .vd-key, html #v-app .vd-out, html #v-app .vd-level, html #v-app .vd-row .when { font-family: var(--font-sans); font-size: 15px !important; font-weight: 400; }
+html #v-app .vd-row { font-family: var(--font-sans); font-size: 17px; }
+html #v-app .vd-node text { font-family: var(--font-sans); font-size: 17px; }
+html #v-app .vd-node .vd-inplan text { font-size: 14px; }
+html #v-app .ol-num { font-family: var(--font-sans); font-weight: 400; font-size: 15px; }

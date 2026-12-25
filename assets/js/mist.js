@@ -1,6 +1,7 @@
 /* opening screen of home page
-   a cloud covers the page, the name shines through it as light.
-   the mouse (or a finger) pushes the cloud aside and the page comes out from behind it.
+   view from a plane window: the wing glides forward, a sea of clouds drifts slowly behind.
+   the clouds are real 3d shapes, worked out live by the graphics card, no photo or video is loaded.
+   the mouse (or a finger) pushes the clouds aside and the page comes out from behind them.
    shown once per visit and again on refresh; skipped when the device asks for less motion.
    the small script in head.html decides whether to show it */
 (function () {
@@ -15,7 +16,6 @@
 
   if (!root.classList.contains("mist-on")) return;
 
-  var name = document.querySelector(".hero-name");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var layer, canvas, gl, half, raf = 0, over = false;
 
@@ -37,7 +37,7 @@
   }
   function onResize() { if (canvas) size(); }
 
-  if (!name || calm) { finish(); return; }
+  if (calm) { finish(); return; }
 
   /* ---------- screen ---------- */
   var touch = matchMedia("(hover: none)").matches;
@@ -45,7 +45,7 @@
   layer.id = "mist";
   layer.innerHTML =
     '<canvas aria-hidden="true"></canvas>' +
-    '<div class="mist-foot"><p>' + (touch ? "Swipe through the cloud" : "Move your mouse through the cloud") + '</p>' +
+    '<div class="mist-foot"><p>' + (touch ? "Swipe through the clouds" : "Move your mouse over the clouds") + '</p>' +
     '<button type="button">Enter site</button></div>';
   document.body.appendChild(layer);
   canvas = layer.querySelector("canvas");
@@ -57,7 +57,6 @@
     root.classList.add("mist-live");
     var leave = function () { root.classList.add("mist-open"); layer.classList.add("is-leaving"); setTimeout(finish, 1300); };
     ["pointermove", "pointerdown", "wheel", "keydown"].forEach(function (n) { addEventListener(n, leave, { once: true, passive: true }); });
-    setTimeout(leave, 4000);
     return;
   }
 
@@ -101,6 +100,11 @@
     gl.viewport(0, 0, to ? to.w : canvas.width, to ? to.h : canvas.height);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
+
+  /* ---------- how it feels: change these numbers ---------- */
+  var SPEED = 0.05,        /* how fast the clouds drift by, bigger is faster */
+      OPENING = 6500;      /* how long the clouds take to clear, in thousandths of a second */
+  var LOOK = "const float FO=1.12,HZ=.755;";       /* width of the view, height of the horizon */
 
   /* ---------- the programs ---------- */
   var P;
@@ -154,38 +158,80 @@
         "c=mix(c,g,vec3(.6,.6,0.));c.z=texture(s,l).z*.5+(texture(s,l+px*vec2(2,0)).z+texture(s,l-px*vec2(2,0)).z+texture(s,l+px*vec2(0,2)).z+texture(s,l-px*vec2(0,2)).z)*.125;" +
         "c.xy+=u*dt;c.xy/=1.+(back+length(c.xy)*5.5)*dt;" +
         "vec2 p=vec2(uv.x*asp,uv.y);float d=seg(p,a,b)/r;c.z=min(1.1,c.z/(1.+heal*dt)+k*exp(-d*d));o=vec4(c,1.);}"),
-      show: program(
-        "uniform sampler2D s,n,x;uniform vec2 at;uniform float asp,t,go,far,ready;" +
-        "float cloud(vec2 p,out float fine){" +
-        "vec2 w=vec2(texture(n,p*.11+vec2(t*.0030,.2)).z,texture(n,p*.11+vec2(.6,-t*.0026)).z)-.47;" +
-        "float big=texture(n,p*.150+w*.26+vec2(t*.0046,-t*.0012)).x;" +
-        "float mid=texture(n,p*.31+w*.40+vec2(t*.0085,t*.0020)).y;" +
-        "fine=texture(n,p*.62+w*.75+vec2(t*.0150,t*.0058)).z;" +
-        "return clamp((big*.56+mid*.27+fine*.34-.50)*2.05,0.,1.);}" +
+      /* small round lumps in 3d, painted once, slice by slice: r big lumps, g fine lumps */
+      lumps: program(
+        "uniform float z;" +
+        "vec3 h3(vec3 p,float s){p=mod(p,s);vec3 q=fract(p*vec3(.1031,.1030,.0973)+s*.017);q+=dot(q,q.yxz+33.33);return fract((q.xxy+q.yxx)*q.zyx);}" +
+        "float ball(vec3 p,float s){p*=s;vec3 i=floor(p),f=fract(p);float m=1.;for(int c=-1;c<=1;c++)for(int b=-1;b<=1;b++)for(int a=-1;a<=1;a++){vec3 g=vec3(a,b,c),d=g+h3(i+g,s)-f;m=min(m,dot(d,d));}return 1.-m;}" +
+        "void main(){vec3 p=vec3(uv,z);" +
+        "o=vec4(ball(p,4.)*.60+ball(p+.3,8.)*.28+ball(p+.6,16.)*.12,ball(p+.1,7.)*.55+ball(p+.4,14.)*.30+ball(p+.8,24.)*.15,0.,1.);}"),
+      /* how high the clouds stand at every place, seen from above: heaps of balls */
+      heaps: program(
+        "vec3 h2(vec2 p,float s){p=mod(p,s);vec3 q=fract(vec3(p.xyx)*vec3(.1031,.1030,.0973)+s*.013);q+=dot(q,q.yzx+33.33);return fract((q.xxy+q.yzz)*q.zyx);}" +
+        "float heap(vec2 p,float s,float lo,float hi){p*=s;vec2 i=floor(p),f=fract(p);float m=0.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=vec2(x,y);vec3 k=h2(i+g,s);vec2 d=g+k.xy-f;float r=mix(lo,hi,k.z);m=max(m,sqrt(max(0.,r*r-dot(d,d)))*(.45+.55*k.z)/hi);}return m;}" +
+        "void main(){float a=heap(uv,7.,.55,1.25),b=heap(uv+.37,15.,.45,1.1),c=heap(uv+.71,31.,.4,1.);o=vec4(max(a,b*.62+a*.22)+c*.13,0.,0.,1.);}"),
+      /* the view: sky, sun and clouds. rgb is colour, a is how far away the cloud is */
+      sky: program(LOOK +
+        "uniform sampler2D was,h;uniform highp sampler3D l;uniform float asp,mixin,seed;uniform vec2 cam,went;" +
+        "float body(vec3 p,float t){vec2 q=p.xz+cam;float far=log2(max(t*.22,1.));" +
+        "float a=textureLod(h,q*.074,far).x,b=textureLod(h,q*.0231+.31,far).x;" +
+        "vec3 w=vec3(q.x,p.y,q.y);" +
+        "return -2.95+2.15*a*(.58+.62*b)-p.y+(textureLod(l,w*.36,far).x-.62)*1.25+(textureLod(l,w*1.05,far).y-.6)*.32;}" +
+        "void main(){vec2 s=(uv-vec2(.5,HZ))*vec2(asp,1.)*FO;vec3 rd=normalize(vec3(s,1.));" +
+        "vec3 sun=normalize(vec3(-.66,.50,.56));" +
+        /* sky */
+        "float up=max(s.y,0.);vec3 haze=vec3(.900,.905,.910);" +
+        "vec3 col=mix(haze,vec3(.545,.735,.865),smoothstep(.0,.13,up));col=mix(col,vec3(.105,.330,.560),smoothstep(.06,.34,up));" +
+        "vec2 sp=(uv-vec2(.17,.965))*vec2(asp,1.);float sd=length(sp),an=atan(sp.y,sp.x);" +
+        "float ray=pow(abs(cos(an*4.+.4)),26.)*.55+pow(abs(cos(an*7.+1.1)),40.)*.35;" +
+        "float glow=exp(-sd*4.2)*.34+exp(-sd*sd*900.)*1.2+ray*exp(-sd*15.)*.75;" +
+        "col+=vec3(1.,.965,.90)*glow;" +
+        /* clouds: walk along the ray, big steps through clear air, small ones inside */
+        "float T=60.,seen=1.,dep=0.;vec3 sum=vec3(0.);" +
+        "if(rd.y<-.012){float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))+seed);" +
+        "float t=max(.6,-.55/rd.y);t+=j*(.05+t*.018);" +
+        "for(int i=0;i<96;i++){vec3 p=rd*t;if(p.y<-3.6||t>46.||seen<.02)break;float d=body(p,t);" +
+        "float st=.026+t*.011;" +
+        "if(d>0.){float den=min(d*11.,1.);" +
+        "float sh=0.,k=.07+t*.006;for(int n=0;n<4;n++){sh+=clamp(body(p+sun*k,t)*5.,0.,1.)*k;k*=2.05;}" +
+        "float lit=exp(-sh*4.6)*.80+exp(-sh*1.0)*.20;" +
+        "float high=smoothstep(-2.7,-1.05,p.y);" +
+        "" +
+        "vec3 c=vec3(.650,.540,.410)*lit+mix(vec3(.120,.215,.350),vec3(.325,.440,.580),high);" +
+        "float a=1.-exp(-den*st*20.);" +
+        "c=mix(c,haze,1.-exp(-max(t-3.,0.)*.075));" +
+        "sum+=seen*a*c;dep+=seen*a*t;seen*=1.-a;t+=st;}" +
+        "else t+=max(st,min(-d*.62,.10+t*.12));}" +
+        "float got=1.-seen;T=got>.02?dep/got:46.;" +
+        "vec3 floorc=mix(vec3(.40,.50,.61),haze,1.-exp(-t*.075));" +
+        "col=sum+seen*mix(floorc,haze,smoothstep(30.,46.,t));" +
+        "col=mix(col,haze+vec3(1.,.965,.9)*glow*.5,smoothstep(-.075,-.012,rd.y));" +
+        "col+=vec3(1.,.95,.86)*exp(-sd*2.2)*.07;}" +
+        /* blend with the last picture, moved to where this piece of cloud was then */
+        "vec3 b=rd*T+vec3(went.x,0.,went.y);vec2 pu=b.xy/max(b.z,.01)/(vec2(asp,1.)*FO)+vec2(.5,HZ);" +
+        "float m=mixin;if(pu.x<0.||pu.x>1.||pu.y<0.||pu.y>1.)m=1.;" +
+        "vec3 old=texture(was,pu).rgb;vec3 gap=abs(old-col);m=max(m,min(.22,max(gap.r,max(gap.g,gap.b))*.3));" +
+        "o=vec4(mix(old,col,m),T);}"),
+      show: program(LOOK +
+        "uniform sampler2D s,n,sky,wing;uniform vec2 at,fly;uniform float asp,t,go,far;" +
         "void main(){vec3 c=texture(s,uv).xyz;vec2 p=vec2(uv.x*asp,uv.y);float dist=length(p-at);" +
-        "vec2 q=p-c.xy;vec2 z=at+(q-at)*(1.-.34*go);" +
-        "float f,f2,f3;float d=cloud(z,f);float e=cloud(z+vec2(.035,.060),f2),e2=cloud(z+vec2(.10,.17),f3);" +
+        "vec2 q=p-c.xy*.20;vec2 z=at+(q-at)*(1.-.20*go);vec2 su=clamp(z/vec2(asp,1.),.001,.999);" +
+        "vec3 col=texture(sky,su).rgb;" +
+        "float puff=dot(col,vec3(.3,.5,.2));" +
         /* wiped part, plus the opening that runs outwards from the pointer */
         "float open=smoothstep(0.,1.,(go*(far+1.)-dist)/1.);" +
         "float wipe=max(c.z,open*1.05)+smoothstep(.12,.85,go)*.75;" +
-        "float wisp=texture(n,p*.46+(vec2(f,f3)-.47)*.30+c.xy*-.35+vec2(t*.016,t*.006)).z*.62+texture(n,p*1.05-c.xy*.5+vec2(t*.02,-t*.008)).z*.38;" +
-        "float hole=wipe*2.05-clamp(d*.36+(wisp-.25)*2.3,0.,1.45);" +
+        "vec2 bend=(texture(n,p*.21+vec2(t*.004,.3)).xz-.47)*.30;" +
+        "float wisp=texture(n,p*.46+bend+c.xy*-.35+vec2(t*.010,t*.004)).z*.62+texture(n,p*1.05-c.xy*.5+vec2(t*.012,-t*.005)).z*.38;" +
+        "float hole=wipe*2.05-clamp(puff*.34+(wisp-.25)*2.3,0.,1.45);" +
         "float cover=(1.-smoothstep(0.,.92,hole))*(1.-smoothstep(.45,1.,go));" +
-        /* light comes from upper right, the page behind lights every thin edge */
-        "float shade=exp(-(e*.95+e2*.75));float edge=clamp((d-e)*1.9,-.5,1.);" +
-        "float beam=exp(-dot((p-vec2(asp*.62,.80))*vec2(.85,1.25),(p-vec2(asp*.62,.80))*vec2(.85,1.25))*1.5);" +
-        "float tone=clamp(shade*.80+edge*.34+beam*.24-.10+(f-.47)*.22,0.,1.);" +
-        "vec3 deep=vec3(.240,.282,.328),mid=vec3(.405,.458,.510),soft=vec3(.655,.702,.742),high=vec3(.930,.943,.952);" +
-        "vec3 col=mix(deep,mid,smoothstep(0.,.34,tone));col=mix(col,soft,smoothstep(.28,.68,tone));col=mix(col,high,smoothstep(.62,1.,tone));" +
-        "float rim=smoothstep(-.5,.5,hole)*smoothstep(0.,.4,wipe);col=mix(col,vec3(1.),rim*.80);" +
-        /* the name: sharp while the cloud is still, turning to smoke where it is carried away */
-        "vec2 sway=(vec2(texture(n,p*.32+t*.011).x,texture(n,p*.32-t*.009+.5).y)-.45)*.011;vec2 tuv=vec2((q.x+sway.x)/asp,q.y+sway.y);float torn=length(c.xy);" +
-        "float word=textureLod(x,tuv,min(6.,torn*34.)).r;float halo=textureLod(x,tuv,5.2).r*.55+textureLod(x,tuv,6.6).r*.75;" +
-        "float veil=smoothstep(.92,.34,d*.75+f*.32);float glow=ready*(1.-smoothstep(.02,.24,torn));" +
-        "col=mix(col,vec3(1.),clamp(halo*.42*glow,0.,.6));" +
-        "col=mix(col,vec3(1.),clamp(word*glow*mix(.55,1.,veil),0.,1.));" +
-        "col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;" +
-        "o=vec4(col*cover,cover);}")
+        "float rim=smoothstep(-.5,.5,hole)*smoothstep(0.,.4,wipe);col=mix(col,vec3(.975,.982,.99),rim*.80);" +
+        "vec4 a=vec4(col*cover,cover);" +
+        /* the wing is solid: the mouse does not touch it, it flies on when the page opens */
+        "vec4 w=texture(wing,uv-fly)*(1.-smoothstep(.30,.75,go));" +
+        "a=w+a*(1.-w.a);" +
+        "a.rgb+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.*a.a;" +
+        "o=a;}")
     };
   } catch (err) { finish(); return; }
 
@@ -198,37 +244,95 @@
   var noise = target(512, 512, gl.LINEAR, gl.REPEAT);
   gl.useProgram(P.noise.p); draw(noise);
 
-  var word = gl.createTexture(), W = 1, H = 1, asp = 1, light = 1, vel, prs, dvg, crl, cry;
+  var heaps = target(1024, 1024, gl.LINEAR, gl.REPEAT);
+  gl.useProgram(P.heaps.p); draw(heaps);
+  gl.bindTexture(gl.TEXTURE_2D, heaps.t); gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
 
-  /* write the name exactly where the page has it, so light turns into the real title */
-  function paintName() {
-    var k = Math.min(2, 2048 / W), c = document.createElement("canvas"), g = c.getContext("2d");
-    c.width = Math.round(W * k); c.height = Math.round(H * k);
-    g.fillStyle = "#000"; g.fillRect(0, 0, c.width, c.height);
-    g.scale(k, k); g.fillStyle = "#fff"; g.textBaseline = "alphabetic";
-    var css = getComputedStyle(name);
-    g.font = css.fontStyle + " " + css.fontWeight + " " + css.fontSize + " " + css.fontFamily;
-    var up = g.measureText("S").fontBoundingBoxAscent, range = document.createRange();
-    var walk = document.createTreeWalker(name, NodeFilter.SHOW_TEXT), node;
-    while ((node = walk.nextNode())) {
-      for (var i = 0; i < node.length; i++) {
-        if (/\s/.test(node.data[i])) continue;
-        range.setStart(node, i); range.setEnd(node, i + 1);
-        var r = range.getBoundingClientRect();
-        if (r.width) g.fillText(node.data[i], r.left, r.top + up);
-      }
+  var lumps = gl.createTexture(), LN = 80;
+  gl.bindTexture(gl.TEXTURE_3D, lumps);
+  gl.texStorage3D(gl.TEXTURE_3D, 4, gl.RGBA8, LN, LN, LN);
+  gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_3D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  (function () {
+    var f = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, LN, LN); gl.useProgram(P.lumps.p);
+    for (var i = 0; i < LN; i++) {
+      gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, lumps, 0, i);
+      gl.uniform1f(P.lumps.u.z, (i + 0.5) / LN); gl.drawArrays(gl.TRIANGLES, 0, 3);
     }
-    gl.bindTexture(gl.TEXTURE_2D, word);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.deleteFramebuffer(f);
+    gl.bindTexture(gl.TEXTURE_3D, lumps); gl.generateMipmap(gl.TEXTURE_3D);
+  })();
+
+  var wing = gl.createTexture(), view, viewAge = 0, W = 1, H = 1, asp = 1, light = 1, vel, prs, dvg, crl, cry;
+
+  /* the wing, drawn by hand: numbers are places on an 800 by 520 sheet, right edge and top fixed */
+  function paintWing() {
+    var k = Math.min(devicePixelRatio || 1, 2, 2600 / W), c = document.createElement("canvas"), g = c.getContext("2d");
+    c.width = Math.round(W * k); c.height = Math.round(H * k); g.scale(k, k);
+    var z = Math.max(W / 800 * (W > H ? 1 : 1.75), W > H ? H / 620 : 0), top = H * (1 - 0.755) - 126 * z;
+    g.translate(W + W * 0.03, top); g.scale(z, z); g.translate(-800, 0);
+    function shape(list, fill) {
+      g.beginPath(); g.moveTo(list[0][0], list[0][1]);
+      for (var i = 1; i < list.length; i++) {
+        var q = list[i];
+        if (q.length === 2) g.lineTo(q[0], q[1]); else if (q.length === 4) g.quadraticCurveTo(q[0], q[1], q[2], q[3]); else g.bezierCurveTo(q[0], q[1], q[2], q[3], q[4], q[5]);
+      }
+      g.closePath(); g.fillStyle = fill; g.fill();
+    }
+    function shade(x1, y1, x2, y2, stops) { var f = g.createLinearGradient(x1, y1, x2, y2); stops.forEach(function (s) { f.addColorStop(s[0], s[1]); }); return f; }
+    function seam(x1, y1, x2, y2, col, w) { g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.strokeStyle = col; g.lineWidth = w; g.stroke(); }
+
+    /* long pods under the wing that hold the flaps */
+    function pod(x, y, l, h) {
+      shape([[x, y], [x + l * .10, y - h * .62, x + l * .36, y - h * .80], [x + l, y - h * 1.02], [x + l, y - h * .10], [x + l * .72, y + h * .34, x + l * .5, y + h * .36], [x + l * .22, y + h * .36, x, y]],
+        shade(0, y - h, 0, y + h * .42, [[0, "#7f91a3"], [.34, "#66798d"], [.72, "#47586b"], [1, "#35445a"]]));
+      g.beginPath(); g.moveTo(x + 2, y - .6); g.quadraticCurveTo(x + l * .12, y - h * .60, x + l * .40, y - h * .78); g.strokeStyle = "rgba(222,232,240,.55)"; g.lineWidth = .8; g.stroke();
+    }
+    pod(589, 169, 120, 20);
+    pod(690, 206, 150, 25);
+
+    /* upturned tip */
+    shape([[472, 98.5], [457, 95, 447, 86.5], [441, 82, 435.4, 80.2], [437.5, 87, 443, 93.5], [446.5, 97.8, 445, 100.5], [441, 104.5, 433, 108.2], [444, 107.6, 451, 103.6], [460, 100.8, 474, 102.4]],
+      shade(436, 80, 462, 106, [[0, "#6f8193"], [.45, "#8ea0b0"], [1, "#5d7084"]]));
+
+    /* wing: upper face, then the back edge */
+    shape([[462, 97], [520, 103.5], [640, 117.5], [840, 141], [840, 206], [742, 178], [650, 151], [560, 125], [500, 108.5], [466, 101.5]],
+      shade(640, 112, 622, 152, [[0, "#c9d5df"], [.10, "#a9b9c7"], [.45, "#8c9eb0"], [.80, "#73869a"], [1, "#5f7286"]]));
+    /* light falls off towards the plane body */
+    shape([[462, 97], [520, 103.5], [640, 117.5], [840, 141], [840, 206], [742, 178], [650, 151], [560, 125], [500, 108.5], [466, 101.5]],
+      shade(470, 0, 830, 0, [[0, "rgba(236,243,248,.30)"], [.35, "rgba(200,214,226,.10)"], [1, "rgba(40,58,80,.34)"]]));
+    /* flaps, a shade darker, along the back */
+    shape([[548, 117.2], [650, 140.5], [742, 164], [840, 190], [840, 206], [742, 178], [650, 151], [560, 125]],
+      shade(548, 0, 760, 0, [[0, "rgba(48,65,86,0)"], [.5, "rgba(48,65,86,.34)"], [1, "rgba(42,58,79,.48)"]]));
+    seam(548, 117.2, 840, 190, "rgba(38,54,74,.38)", .7);
+    seam(549, 118.2, 840, 191.2, "rgba(226,235,242,.26)", .6);
+    /* front strip and panel joints */
+    seam(505, 104.2, 840, 146.8, "rgba(46,63,84,.30)", .55);
+    [[540, 106.4, 531, 114.6], [588, 112.0, 578, 124.2], [640, 118.2, 629, 135.8], [697, 125.0, 686, 149.6], [762, 132.8, 752, 166.8]].forEach(function (q) {
+      seam(q[0], q[1], q[2], q[3], "rgba(44,61,82,.26)", .5); seam(q[0] + .7, q[1], q[2] + .7, q[3], "rgba(232,240,246,.16)", .4);
+    });
+    [[612, 142.4, 618, 133.2], [706, 169.6, 714, 156.6], [782, 191.4, 791, 176.8]].forEach(function (q) { seam(q[0], q[1], q[2], q[3], "rgba(30,44,63,.50)", .7); });
+    /* sun on the front edge, dark line under the back edge */
+    g.beginPath(); g.moveTo(462, 97); g.lineTo(520, 103.5); g.lineTo(640, 117.5); g.lineTo(840, 141); g.strokeStyle = "rgba(255,255,255,.80)"; g.lineWidth = .9; g.stroke();
+    g.beginPath(); g.moveTo(500, 108.6); g.lineTo(560, 125); g.lineTo(650, 151); g.lineTo(742, 178); g.lineTo(840, 206); g.strokeStyle = "rgba(34,48,68,.65)"; g.lineWidth = .9; g.stroke();
+
+    gl.bindTexture(gl.TEXTURE_2D, wing);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   }
 
+  /* the clouds are worked out on a smaller sheet, how small depends on the computer */
+  function skySize() {
+    var dots = 620000 * light, h = Math.round(Math.min(H * 1.25, Math.sqrt(dots / asp))), w = Math.round(h * asp);
+    if (view) [view.read, view.write].forEach(function (v) { gl.deleteTexture(v.t); gl.deleteFramebuffer(v.f); });
+    view = pair(w, h); viewAge = 0;
+  }
   function sharpness() {
-    var d = Math.min(devicePixelRatio || 1, W > 1700 ? 1 : 1.5) * light;
+    var d = Math.min(devicePixelRatio || 1, W > 1700 ? 1 : 1.5);
     canvas.width = Math.round(W * d); canvas.height = Math.round(H * d);
   }
   function size() {
@@ -237,7 +341,7 @@
     var sh = 120, sw = Math.max(48, Math.round(sh * asp)), ch = 240, cw = Math.max(96, Math.round(ch * asp));
     vel = pair(sw, sh); prs = pair(sw, sh); dvg = target(sw, sh, gl.LINEAR, gl.CLAMP_TO_EDGE); crl = target(sw, sh, gl.LINEAR, gl.CLAMP_TO_EDGE);
     cry = pair(cw, ch);
-    paintName();
+    skySize(); paintWing();
   }
 
   /* ---------- pointer ---------- */
@@ -268,10 +372,12 @@
   }
 
   /* ---------- every frame ---------- */
-  var last = performance.now(), LONG = 2900, frames = 0;
+  var last = performance.now(), LONG = OPENING, frames = 0, slow = 0, cam = [0, 0];
   function frame(now) {
     /* slow computer: draw the cloud with fewer dots so it still moves smoothly */
-    if (++frames === 30 && now - began > 1150 && light === 1) { light = 0.55; sharpness(); }
+    frames++;
+    if (frames > 8) slow = slow * 0.92 + (now - last) * 0.08;
+    if (frames > 40 && slow > 24 && light > 0.2) { light *= 0.6; skySize(); frames = 0; slow = 0; }
     var dt = Math.min(0.033, Math.max(0.004, (now - last) / 1000)); last = now;
     var px = [1 / vel.w, 1 / vel.h], u, i;
     var mx = at.x - at.px, my = at.y - at.py, step = Math.hypot(mx, my), pace = step / dt;
@@ -298,15 +404,28 @@
     var g = opened ? Math.min(1, (now - opened) / LONG) : 0;
     var go = 0.5 * g * g * (3 - 2 * g) + 0.5 * (1 - Math.pow(1 - g, 1.6));
     var ax = opened ? at.sx : at.x, ay = opened ? at.sy : at.y;
-    u = use(P.show, { s: cry.read.t, n: noise.t, x: word });
+
+    /* the plane moves on: a little forward and to the right, a touch quicker while the page opens */
+    var move = dt * SPEED * (1 + 2.5 * g), went = [move * 0.50, move * 0.87];
+    cam[0] += went[0]; cam[1] += went[1];
+    gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_3D, lumps);
+    u = use(P.sky, { was: view.read.t, h: heaps.t });
+    gl.uniform1i(u.l, 2); gl.uniform1f(u.asp, asp); gl.uniform1f(u.mixin, Math.max(0.09, 1 / ++viewAge)); gl.uniform1f(u.seed, (viewAge * 0.618034) % 1);
+    gl.uniform2f(u.cam, cam[0], cam[1]); gl.uniform2f(u.went, went[0], went[1]); draw(view.write); view.swap();
+
+    /* wing: creeps forward and breathes with the air, then flies out ahead */
+    var age = (now - began) / 1000, away = g * g * (3 - 2 * g);
+    var fx = -0.030 * Math.exp(-age / 26) + 0.0022 * Math.sin(age * 0.21) + away * 0.34, fy = -0.012 * Math.exp(-age / 26) + 0.0034 * Math.sin(age * 0.29 + 1) + away * 0.10;
+
+    u = use(P.show, { s: cry.read.t, n: noise.t, sky: view.read.t, wing: wing });
+    gl.uniform2f(u.fly, fx, fy);
     gl.uniform2f(u.at, ax, ay); gl.uniform1f(u.asp, asp); gl.uniform1f(u.t, (now - began) / 1000 + 40); gl.uniform1f(u.go, go);
     gl.uniform1f(u.far, Math.hypot(Math.max(ax, asp - ax), Math.max(ay, 1 - ay)));
-    gl.uniform1f(u.ready, Math.min(1, Math.max(0, (now - began - 250) / 1500)));
     draw(null);
     if (!root.classList.contains("mist-live")) root.classList.add("mist-live");
 
     /* a little stirring opens the page; nobody is ever stuck here */
-    if (!opened && ((firstMove && path > 2.1 && now - firstMove > 1300) || (firstMove && now - firstMove > 6000) || now - began > 11000)) enter();
+    if (!opened && ((firstMove && path > 3 && now - firstMove > 2600) || (firstMove && now - firstMove > 9000))) enter();
     if (g >= 1) { finish(); return; }
     raf = requestAnimationFrame(frame);
   }
@@ -314,10 +433,5 @@
   function start() { if (over) return; size(); began = last = performance.now(); raf = requestAnimationFrame(frame); }
   layer.querySelector("button").addEventListener("click", function (e) { e.stopPropagation(); enter(); });
   canvas.addEventListener("webglcontextlost", finish);
-  if (document.fonts && document.fonts.load) {
-    var css = getComputedStyle(name), wait = new Promise(function (ok) { setTimeout(ok, 1500); });
-    Promise.race([document.fonts.load(css.fontWeight + " 40px " + css.fontFamily, "Stanley George").then(function () { return document.fonts.ready; }), wait]).then(start, start);
-  } else start();
-  /* font came late: write the name again in the right letters */
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { if (vel && !over && !opened) paintName(); });
+  start();
 })();

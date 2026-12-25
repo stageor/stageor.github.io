@@ -72,10 +72,17 @@ noindex: true
 #v-app .vd-node text { fill: var(--ink); font-size: 16px; text-anchor: middle; }
 #v-app .vd-row { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(54,55,55,0.1); font-size: 15px; }
 #v-app .vd-row input { width: 18px; height: 18px; margin: 0; flex: none; align-self: center; accent-color: #3a8f5c; cursor: pointer; }
-#v-app .vd-row a { flex: 1 1 180px; min-width: 0; color: inherit; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.3); text-underline-offset: 4px; }
+#v-app .vd-name { flex: 1 1 180px; min-width: 0; }
+#v-app .v-jump { color: inherit; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.3); text-underline-offset: 4px; cursor: pointer; }
+#v-app .v-jump:hover, #v-app .v-jump:focus-visible { color: var(--gold); text-decoration-color: var(--gold); outline: none; }
+#v-app .vd-out { margin-left: 8px; color: var(--ink-soft); font-size: 14px; white-space: nowrap; }
+#v-app .vd-out a { color: inherit; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.3); text-underline-offset: 4px; }
+#v-app .vd-out a:hover, #v-app .vd-out a:focus-visible { color: var(--gold); }
+#v-app .v-found { border-radius: 8px; animation: v-found 2.6s ease; }
+@keyframes v-found { 0%, 45% { background: #ffe9dc; box-shadow: 0 0 0 6px #ffe9dc; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 #v-app .vd-row .when { flex: none; width: 92px; font-size: 14px; opacity: 0.65; text-align: right; }
 #v-app .vd-row .when:empty { display: none; }
-@media (max-width: 640px) { #v-app .vd-row a { flex-basis: 150px; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
+@media (max-width: 640px) { #v-app .vd-name { flex-basis: 150px; } #v-app .vd-out { display: block; margin-left: 0; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
 #v-app .vd-easy { color: #2e7d4f; } #v-app .vd-medium { color: #a86200; } #v-app .vd-hard { color: #c8372d; }
 #v-app .vd-flow { flex: 1 1 100%; margin: 2px 0 4px 30px; }
 #v-app .vd-flow summary { width: fit-content; cursor: pointer; font-size: 14px; color: var(--gold); }
@@ -596,6 +603,51 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     if (w && w.previousElementSibling && /charts$/.test(w.previousElementSibling.id)) w = w.previousElementSibling; // start at its pie charts
     if (w) window.scrollTo({ top: window.scrollY + w.getBoundingClientRect().top - 84, behavior: "instant" });
   }
+  // ---- same problem in DSA list and in a plan: click on its name goes from one to the other ----
+  let dsaRows = {};  // problem name -> its row in DSA list
+  let planRows = {}; // problem name -> its line in a plan
+  function jumpTo(place) {
+    if (!place || !place.row.isConnected) return;
+    goToSection(place.sec);
+    for (let d = place.row.parentElement.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
+    const top = place.row.getBoundingClientRect().top;
+    window.scrollTo({ top: window.scrollY + top - Math.max(110, window.innerHeight * 0.3), behavior: "instant" });
+    document.querySelectorAll(".v-found").forEach(function (x) { x.classList.remove("v-found"); });
+    void place.row.offsetWidth; // starts the highlight again on a second click
+    place.row.classList.add("v-found");
+    const link = place.row.querySelector(".v-jump");
+    if (link) link.focus({ preventScroll: true });
+  }
+  function jumpLink(name, hint, find) {
+    const a = el("a", "v-jump", name);
+    a.href = "#";
+    a.title = hint;
+    a.addEventListener("click", function (e) { e.preventDefault(); jumpTo(find()); });
+    return a;
+  }
+  // runs again each time a plan or DSA list is drawn, so new lines get their link by themselves
+  function linkDsa() {
+    if (!Object.keys(dsaRows).length) return;
+    planRows = {};
+    sections.forEach(function (sec) {
+      if (sec.type || !wraps[sec.id]) return;
+      wraps[sec.id].querySelectorAll(".ol-leaf > .ol-text").forEach(function (txt) {
+        const key = txt.textContent.trim().toLowerCase();
+        if (!dsaRows[key]) return;
+        if (!planRows[key]) planRows[key] = { sec: sec, row: txt.parentNode };
+        if (txt.querySelector(".v-jump")) return;
+        const name = txt.textContent.trim();
+        txt.textContent = "";
+        txt.appendChild(jumpLink(name, "Open in DSA", function () { return dsaRows[key]; }));
+      });
+    });
+    Object.keys(dsaRows).forEach(function (key) {
+      const d = dsaRows[key], linked = !!d.name.querySelector(".v-jump");
+      if (linked === !!planRows[key]) return;
+      d.name.textContent = "";
+      d.name.appendChild(planRows[key] ? jumpLink(d.label, "Back to plan", function () { return planRows[key]; }) : document.createTextNode(d.label));
+    });
+  }
   function renderToc() {
     const box = $("v-toc-list");
     const keep = box.scrollTop;
@@ -896,6 +948,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
       helpOn = false; helpPart = null;
       if (expandedTabs[sec.group]) openInside(view);
+      linkDsa();
     }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
@@ -1939,12 +1992,17 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
             if (tick.checked) next[q.id] = Date.now(); else delete next[q.id];
             save(next);
           });
-          const link = el("a", "", q.name + (q.premium ? " (Premium)" : ""));
+          const label = q.name + (q.premium ? " (Premium)" : "");
+          const cell = el("span", "vd-name"), name = el("span", "", label);
+          const out = el("span", "vd-out", "("), link = el("a", "", "View on LeetCode");
           link.href = "https://leetcode.com/problems/" + q.id + "/";
           link.target = "_blank"; link.rel = "noopener";
+          out.appendChild(link); out.appendChild(document.createTextNode(")"));
+          cell.appendChild(name); cell.appendChild(out);
+          dsaRows[q.name.toLowerCase()] = { sec: sec, row: row, name: name, label: label };
           const level = DSA_LEVELS[q.level];
           q.tick = tick; q.when = el("span", "when");
-          [tick, link, el("span", "vd-level vd-" + level.toLowerCase(), level), q.when].forEach(function (x) { row.appendChild(x); });
+          [tick, cell, el("span", "vd-level vd-" + level.toLowerCase(), level), q.when].forEach(function (x) { row.appendChild(x); });
           if (charts[q.id]) {
             const flow = el("details", "vd-flow");
             flow.appendChild(el("summary", "", "Flowchart"));
@@ -2008,7 +2066,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       done = data.done ? JSON.parse(data.done) : {};
       charts = data.charts ? JSON.parse(data.charts) : {};
       if (!topics.length) { note.textContent = "Nothing here yet."; return; }
-      drawMap(); drawList(); update();
+      drawMap(); drawList(); update(); linkDsa();
     }).catch(function () { note.textContent = "Could not load this section."; });
     return wrap;
   }
@@ -2023,7 +2081,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         // tab names that exist only in database get their own tab, before Thesis
         if (GROUPS.indexOf(s.group) === -1) GROUPS.splice(GROUPS.indexOf("Thesis"), 0, s.group);
       });
-      wraps = {};
+      wraps = {}; dsaRows = {}; planRows = {};
       sections.forEach(function (s) {
         const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : s.type === "dsa" ? makeDsaSection(s) : makeSection(s, false);
         register(s, w);

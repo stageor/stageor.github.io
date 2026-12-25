@@ -205,6 +205,43 @@ body_class: home
   </div>
 
   <div class="project">
+    <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A payment of 53.40 next to an order of 54.90, with 1.50 missing">
+      <rect width="384" height="288" fill="#f4f6f7"/>
+      <g fill="#cfd5da">
+        <rect x="58" y="50" width="104" height="7" rx="3.5"/>
+        <rect x="282" y="50" width="44" height="7" rx="3.5"/>
+        <rect x="58" y="76" width="132" height="7" rx="3.5"/>
+        <rect x="292" y="76" width="34" height="7" rx="3.5"/>
+        <rect x="58" y="232" width="120" height="7" rx="3.5"/>
+        <rect x="286" y="232" width="40" height="7" rx="3.5"/>
+      </g>
+      <rect y="100" width="384" height="36" fill="#14181c"/>
+      <rect y="136" width="384" height="36" fill="#fff"/>
+      <rect y="172" width="384" height="36" fill="#f9e3d8"/>
+      <g font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500">
+        <text x="58" y="122.8" fill="#fff">payment</text>
+        <text x="326" y="122.8" fill="#fff" text-anchor="end">53.40</text>
+        <text x="58" y="158.8" fill="#14181c">order 2039</text>
+        <text x="326" y="158.8" fill="#14181c" text-anchor="end">54.90</text>
+        <text x="58" y="194.8" fill="#9a3f1b">missing</text>
+        <text x="326" y="194.8" fill="#9a3f1b" text-anchor="end">1.50</text>
+      </g>
+    </svg>
+    <div>
+      <h3>AI Payment Reconciler</h3>
+      <span class="stack">Python · PostgreSQL · Docker · Ollama</span>
+      <p>
+        Customers pay with a wrong order number, half a name or only the word "blanket". This tool
+        finds which order each payment belongs to. Simple rules in SQL match the easy ones, a free
+        local model reads the messy ones, and a small program checks every suggestion. When it is
+        not sure, it asks a person. I tested it three times on 47 new payments. It was right 43, 44
+        and 43 times, and it never made a wrong match. Simple rules alone get 15.
+      </p>
+      <div class="links"><a class="underline" href="https://stageor.github.io/ai-payment-reconciler/">Try it live</a> <a class="underline" href="https://github.com/stageor/ai-payment-reconciler" style="margin-left: 1.4rem;">View code</a></div>
+    </div>
+  </div>
+
+  <div class="project">
     <img class="project-art img-fade" src="https://images.pexels.com/photos/4597280/pexels-photo-4597280.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Server racks in a data center" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.classList.add('is-loaded')">
     <div>
       <h3>Spotify data platform on Azure</h3>

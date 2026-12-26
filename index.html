@@ -229,15 +229,16 @@ body_class: home
     </svg>
     <div>
       <h3>AI Payment Reconciler</h3>
-      <span class="stack">Python · PostgreSQL · Docker · Ollama</span>
+      <span class="stack">Python · FastAPI · PostgreSQL · Docker · Azure</span>
       <p>
         Customers pay with a wrong order number, half a name or only the word "blanket". This tool
-        finds which order each payment belongs to. Simple rules in SQL match the easy ones, a free
-        local model reads the messy ones, and a small program checks every suggestion. When it is
-        not sure, it asks a person. I tested it three times on 47 new payments. It was right 43, 44
-        and 43 times, and it never made a wrong match. Simple rules alone get 15.
+        finds which order each payment belongs to. Simple rules in SQL match the easy ones, an AI
+        model reads the messy ones, and a small program checks every suggestion. When it is not
+        sure, it asks a person. I tested it three times on 47 new payments. It was right 44 times
+        in each run, and no money went to a wrong order. Simple rules alone get 15. The app runs on
+        Azure and sleeps when nobody uses it, so the first visit can take up to a minute.
       </p>
-      <div class="links"><a class="underline" href="https://stageor.github.io/ai-payment-reconciler/">Try it live</a> <a class="underline" href="https://github.com/stageor/ai-payment-reconciler" style="margin-left: 1.4rem;">View code</a></div>
+      <div class="links" style="display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem;"><a class="underline" href="https://payment-reconciler.nicerock-7ddcf843.canadacentral.azurecontainerapps.io">Open the app</a> <a class="underline" href="https://stageor.github.io/ai-payment-reconciler/">Play against it</a> <a class="underline" href="https://github.com/stageor/ai-payment-reconciler">View code</a></div>
     </div>
   </div>
 

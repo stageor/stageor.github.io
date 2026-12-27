@@ -123,14 +123,11 @@ noindex: true
   body.v-threading #v-toc { display: none; }
   body.v-threading #v-app #v-title { font-size: clamp(44px, 7vw, 100px); }
 }
-/* course curriculum: colour says how often it is asked */
+/* course curriculum: colour says how often it is asked. green often, orange sometimes, yellow rarely */
 #v-app { --f-high: #35b04a; --f-mid: #ec7200; --f-low: #d8a200; }
-#v-app .cc-count { margin: 0 0 0.55rem; font-family: var(--font-sans); color: var(--ink-soft); }
-#v-app .cc-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
-#v-app .cc-key li { font-size: var(--t-15); font-weight: 500; }
-#v-app .cc-key .f-high, #v-app .kw.f-high, #v-app .ol.f-high > summary > .ol-num, #v-app .ol.f-high > summary > .ol-text { color: var(--f-high); }
-#v-app .cc-key .f-mid, #v-app .kw.f-mid, #v-app .ol.f-mid > summary > .ol-num, #v-app .ol.f-mid > summary > .ol-text { color: var(--f-mid); }
-#v-app .cc-key .f-low, #v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
+#v-app .kw.f-high, #v-app .ol.f-high > summary > .ol-num, #v-app .ol.f-high > summary > .ol-text { color: var(--f-high); }
+#v-app .kw.f-mid, #v-app .ol.f-mid > summary > .ol-num, #v-app .ol.f-mid > summary > .ol-text { color: var(--f-mid); }
+#v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
 #v-app .ol-words .kw { font-weight: 500; }
 #v-app .ol-words .kw .code { color: inherit; }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
@@ -634,11 +631,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
     });
     const add = function (a, b) { ["+", "", "-"].forEach(function (k) { a[k] += b[k]; }); };
-    let subs = 0, topics = 0, words = 0;
     titles.forEach(function (t) {
       t.kids.forEach(function (s) {
-        s.kids.forEach(function (p) { p.level = mostly(p.words); s.votes[p.level]++; add(s.words, p.words); topics++; words += p.list.length; });
-        s.level = mostly(s.votes, s.words); t.votes[s.level]++; add(t.words, s.words); subs++;
+        s.kids.forEach(function (p) { p.level = mostly(p.words); s.votes[p.level]++; add(s.words, p.words); });
+        s.level = mostly(s.votes, s.words); t.votes[s.level]++; add(t.words, s.words);
       });
       t.level = mostly(t.votes, t.words);
     });
@@ -660,10 +656,6 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       return span;
     };
     box.textContent = "";
-    box.appendChild(el("p", "cc-count", titles.length + " titles, " + subs + " subtopics, " + topics + " topics, " + words.toLocaleString("en-IE") + " keywords"));
-    const key = el("ul", "cc-key");
-    [["f-high", "Green: asked often"], ["f-mid", "Orange: asked sometimes"], ["f-low", "Yellow: asked rarely"]].forEach(function (k) { key.appendChild(el("li", k[0], k[1])); });
-    box.appendChild(key);
     titles.forEach(function (t, i) {
       const a = fold(String(i + 1), t, "ol-title");
       t.kids.forEach(function (s, j) {
@@ -782,10 +774,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const lists = sections.filter(function (x) { return x.group === sec.group && x.type === "checklist"; });
     return lists.length === 1 || /^Things to accomplish/i.test(sec.title || "");
   }
+  // course curriculum shows only its list: no name, no buttons, no Expand
+  function isCourse(sec) { return sec.group === "Course Curriculum" && /^Course Curriculum/.test(sec.title || ""); }
   function applyGroup() {
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
-      if (w) w.classList.toggle("v-bare", isBare(sec));
+      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec));
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     if (thread && thread.sec.group !== activeGroup) closeThread();
@@ -800,7 +794,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function showExpand() {
     // a tab that has only checklists or tables has nothing to open
     $("v-expand-bar").hidden = !sections.some(function (sec) {
-      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table";
+      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && !isCourse(sec);
     });
     $("v-expand").textContent = expandedTabs[activeGroup] ? "Collapse" : "Expand";
     const header = document.querySelector(".site-header");
@@ -1146,6 +1140,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     wrap.style.cssText = "margin-bottom:22px";
 
     const bar = document.createElement("div");
+    bar.className = "v-bar";
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
     title.textContent = sec.title;

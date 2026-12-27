@@ -91,14 +91,15 @@ noindex: true
 #v-app .va-names li.on > a { color: var(--ink); font-weight: 600; }
 #v-app .va-names li > ul { display: none; margin: 0 0 6px 4px; padding-left: 11px; border-left: 1px solid var(--rule); }
 #v-app .va-names li.on > ul { display: block; } #v-app .va-names li > ul a { padding: 3px 0; }
-@media (min-width: 1150px) {
+@media (min-width: 1000px) {
   #v-app .v-side > .v-bar { margin-left: 0; }
-  #v-app .v-side > .outline:not([hidden]) { display: grid; grid-template-columns: minmax(0, 47rem) 200px; justify-content: space-between; gap: 36px; align-items: start; }
+  #v-app .v-side > .outline:not([hidden]) { display: grid; grid-template-columns: minmax(0, 47rem) 172px; justify-content: space-between; gap: 26px; align-items: start; }
   #v-app .v-side .va { width: 100%; margin: 0; } #v-app .v-side .va-list { display: none; }
   #v-app .va-side { position: sticky; z-index: auto; top: 92px; transform: none; }
   #v-app .va-dots { display: none; }
-  #v-app .va-names { display: block; position: static; width: auto; max-height: calc(100vh - 116px); padding: 0 4px 0 15px; transform: none; border: 0; border-left: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+  #v-app .va-names { display: block; position: static; width: auto; max-height: calc(100vh - 116px); padding: 0 4px 0 13px; transform: none; border: 0; border-left: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
 }
+@media (min-width: 1240px) { #v-app .v-side > .outline:not([hidden]) { grid-template-columns: minmax(0, 47rem) 210px; gap: 36px; } }
 /* small icon buttons: pencil and bin. bin turns red and asks once more */
 :is(#v-app, #v-thread) .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
 :is(#v-app, #v-thread) .v-ic[hidden] { display: none; }

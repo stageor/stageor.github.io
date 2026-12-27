@@ -168,6 +168,44 @@ body_class: home
   </div>
 
   <div class="project">
+    <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A payment of 53.40 next to an order of 54.90, with 1.50 missing">
+      <rect width="384" height="288" fill="#f4f6f7"/>
+      <g fill="#cfd5da">
+        <rect x="58" y="50" width="104" height="7" rx="3.5"/>
+        <rect x="282" y="50" width="44" height="7" rx="3.5"/>
+        <rect x="58" y="76" width="132" height="7" rx="3.5"/>
+        <rect x="292" y="76" width="34" height="7" rx="3.5"/>
+        <rect x="58" y="232" width="120" height="7" rx="3.5"/>
+        <rect x="286" y="232" width="40" height="7" rx="3.5"/>
+      </g>
+      <rect y="100" width="384" height="36" fill="#14181c"/>
+      <rect y="136" width="384" height="36" fill="#fff"/>
+      <rect y="172" width="384" height="36" fill="#f9e3d8"/>
+      <g font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500">
+        <text x="58" y="122.8" fill="#fff">payment</text>
+        <text x="326" y="122.8" fill="#fff" text-anchor="end">53.40</text>
+        <text x="58" y="158.8" fill="#14181c">order 2039</text>
+        <text x="326" y="158.8" fill="#14181c" text-anchor="end">54.90</text>
+        <text x="58" y="194.8" fill="#9a3f1b">missing</text>
+        <text x="326" y="194.8" fill="#9a3f1b" text-anchor="end">1.50</text>
+      </g>
+    </svg>
+    <div>
+      <h3>AI Payment Reconciler</h3>
+      <span class="stack">Python · FastAPI · PostgreSQL · Docker · Azure</span>
+      <p>
+        Customers pay with a wrong order number, half a name or only the word "blanket". This tool
+        finds which order each payment belongs to. Simple rules in SQL match the easy ones, an AI
+        model reads the messy ones, and a small program checks every suggestion. When it is not
+        sure, it asks a person. I tested it three times on 47 new payments. It was right 44 times
+        in each run, and no money went to a wrong order. Simple rules alone get 15. The app runs on
+        Azure and sleeps when nobody uses it, so the first visit can take up to a minute.
+      </p>
+      <div class="links" style="display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem;"><a class="underline" href="https://payment-reconciler.nicerock-7ddcf843.canadacentral.azurecontainerapps.io">Open the app</a> <a class="underline" href="https://stageor.github.io/ai-payment-reconciler/">Play against it</a> <a class="underline" href="https://github.com/stageor/ai-payment-reconciler">View code</a></div>
+    </div>
+  </div>
+
+  <div class="project">
     <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Code where line 58 broke, but the real mistake is on line 51">
       <rect width="384" height="288" fill="#f4f6f7"/>
       <g fill="#cfd5da">
@@ -205,40 +243,34 @@ body_class: home
   </div>
 
   <div class="project">
-    <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A payment of 53.40 next to an order of 54.90, with 1.50 missing">
+    <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Of 20 customers who leave, my model reaches 10, three simple facts reach 6 and calling at random reaches 1">
       <rect width="384" height="288" fill="#f4f6f7"/>
-      <g fill="#cfd5da">
-        <rect x="58" y="50" width="104" height="7" rx="3.5"/>
-        <rect x="282" y="50" width="44" height="7" rx="3.5"/>
-        <rect x="58" y="76" width="132" height="7" rx="3.5"/>
-        <rect x="292" y="76" width="34" height="7" rx="3.5"/>
-        <rect x="58" y="232" width="120" height="7" rx="3.5"/>
-        <rect x="286" y="232" width="40" height="7" rx="3.5"/>
-      </g>
-      <rect y="100" width="384" height="36" fill="#14181c"/>
-      <rect y="136" width="384" height="36" fill="#fff"/>
-      <rect y="172" width="384" height="36" fill="#f9e3d8"/>
-      <g font-family="Inter, system-ui, sans-serif" font-size="13.5" font-weight="500">
-        <text x="58" y="122.8" fill="#fff">payment</text>
-        <text x="326" y="122.8" fill="#fff" text-anchor="end">53.40</text>
-        <text x="58" y="158.8" fill="#14181c">order 2039</text>
-        <text x="326" y="158.8" fill="#14181c" text-anchor="end">54.90</text>
-        <text x="58" y="194.8" fill="#9a3f1b">missing</text>
-        <text x="326" y="194.8" fill="#9a3f1b" text-anchor="end">1.50</text>
+      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500">
+        <text x="24" y="57" fill="#9a3f1b">my model</text>
+        <text x="360" y="57" text-anchor="end" fill="#9a3f1b">10 of 20</text>
+        <path fill="#cfd5da" d="M24.0,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
+        <path fill="#9a3f1b" d="M24.0,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
+        <text x="24" y="126" fill="#14181c">three simple facts</text>
+        <text x="360" y="126" text-anchor="end" fill="#14181c">6 of 20</text>
+        <path fill="#cfd5da" d="M238.6,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M24.0,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
+        <path fill="#5b636b" d="M24.0,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
+        <text x="24" y="195" fill="#14181c">at random</text>
+        <text x="360" y="195" text-anchor="end" fill="#14181c">1 of 20</text>
+        <path fill="#cfd5da" d="M59.8,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M24.0,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
+        <path fill="#5b636b" d="M24.0,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
       </g>
     </svg>
     <div>
-      <h3>AI Payment Reconciler</h3>
-      <span class="stack">Python · FastAPI · PostgreSQL · Docker · Azure</span>
+      <h3>Customer Churn at Scale</h3>
+      <span class="stack">Python · PySpark · scikit-learn · GitHub Actions</span>
       <p>
-        Customers pay with a wrong order number, half a name or only the word "blanket". This tool
-        finds which order each payment belongs to. Simple rules in SQL match the easy ones, an AI
-        model reads the messy ones, and a small program checks every suggestion. When it is not
-        sure, it asks a person. I tested it three times on 47 new payments. It was right 44 times
-        in each run, and no money went to a wrong order. Simple rules alone get 15. The app runs on
-        Azure and sleeps when nobody uses it, so the first visit can take up to a minute.
+        Which customers of a music service will leave next month, and whom should the company call
+        first? My model learned from 23 million payments and 410 million days of listening. I tested
+        it on eight months that it had never seen, with about 824,000 customers each. If the company
+        calls only 5 of 100 customers, it reaches 52% of those who leave. With three simple facts it
+        reaches 32%. The data doesn't say if a call makes them stay.
       </p>
-      <div class="links" style="display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem;"><a class="underline" href="https://payment-reconciler.nicerock-7ddcf843.canadacentral.azurecontainerapps.io">Open the app</a> <a class="underline" href="https://stageor.github.io/ai-payment-reconciler/">Play against it</a> <a class="underline" href="https://github.com/stageor/ai-payment-reconciler">View code</a></div>
+      <div class="links"><a class="underline" href="https://stageor.github.io/Customer-Churn-Analysis/">Try it live</a> <a class="underline" href="https://github.com/stageor/Customer-Churn-Analysis" style="margin-left: 1.4rem;">View code</a></div>
     </div>
   </div>
 
@@ -306,38 +338,6 @@ body_class: home
         is not proven yet.
       </p>
       <div class="links"><a class="underline" href="https://stageor.github.io/wind-forecast-challenger/">Try it live</a> <a class="underline" href="https://github.com/stageor/wind-forecast-challenger" style="margin-left: 1.4rem;">View code</a></div>
-    </div>
-  </div>
-
-  <div class="project">
-    <svg class="project-art" viewBox="0 0 384 288" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Of 20 customers who leave, my model reaches 10, three simple facts reach 6 and calling at random reaches 1">
-      <rect width="384" height="288" fill="#f4f6f7"/>
-      <g font-family="Inter, system-ui, sans-serif" font-size="12.5" font-weight="500">
-        <text x="24" y="57" fill="#9a3f1b">my model</text>
-        <text x="360" y="57" text-anchor="end" fill="#9a3f1b">10 of 20</text>
-        <path fill="#cfd5da" d="M24.0,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,95a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-        <path fill="#9a3f1b" d="M24.0,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,75a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-        <text x="24" y="126" fill="#14181c">three simple facts</text>
-        <text x="360" y="126" text-anchor="end" fill="#14181c">6 of 20</text>
-        <path fill="#cfd5da" d="M238.6,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M24.0,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,164a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-        <path fill="#5b636b" d="M24.0,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,144a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-        <text x="24" y="195" fill="#14181c">at random</text>
-        <text x="360" y="195" text-anchor="end" fill="#14181c">1 of 20</text>
-        <path fill="#cfd5da" d="M59.8,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M24.0,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M59.8,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M95.5,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M131.3,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M167.1,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M202.9,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M238.6,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M274.4,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M310.2,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0M345.9,233a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-        <path fill="#5b636b" d="M24.0,213a7,7 0 1,0 14,0a7,7 0 1,0 -14,0"/>
-      </g>
-    </svg>
-    <div>
-      <h3>Customer Churn at Scale</h3>
-      <span class="stack">Python · PySpark · scikit-learn · GitHub Actions</span>
-      <p>
-        Which customers of a music service will leave next month, and whom should the company call
-        first? My model learned from 23 million payments and 410 million days of listening. I tested
-        it on eight months that it had never seen, with about 824,000 customers each. If the company
-        calls only 5 of 100 customers, it reaches 52% of those who leave. With three simple facts it
-        reaches 32%. The data doesn't say if a call makes them stay.
-      </p>
-      <div class="links"><a class="underline" href="https://stageor.github.io/Customer-Churn-Analysis/">Try it live</a> <a class="underline" href="https://github.com/stageor/Customer-Churn-Analysis" style="margin-left: 1.4rem;">View code</a></div>
     </div>
   </div>
 

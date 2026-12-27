@@ -30,10 +30,7 @@
 .wrap, .site-header .wrap, .site-footer .wrap { padding-left: var(--edge); padding-right: var(--edge); }
 .home section.block.wrap { padding: var(--air) var(--edge); border-top: 0 !important; }
 
-/* header: the name looks like c++ code */
 .site-header .wrap { padding-top: 1.05rem; padding-bottom: 1.05rem; }
-.site-header .brand { text-transform: none; letter-spacing: -0.02em; font-family: var(--font-mono); font-weight: 500; font-size: 19px; font-variant-ligatures: none; }
-.brand-dots { color: #2f6fb0; }
 .site-header .btn-dark { border-radius: 999px; }
 .btn-dark, .btn-primary { background: var(--ink); border-color: var(--ink); }
 .btn-dark:hover, .btn-primary:hover { background: #333a41; border-color: #333a41; }
@@ -127,7 +124,7 @@
 /* phone: everything one step quieter, first screen shows name, face and first lines together */
 @media (max-width: 600px) {
   .site-header .wrap { flex-wrap: nowrap; gap: 1.15rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .site-header .brand { flex: 0 1 auto; margin-right: auto; font-size: 15px; letter-spacing: -0.03em; }
+  .site-header .brand { flex: 0 1 auto; margin-right: auto; }
   .site-header nav { order: 0; flex: 0 0 auto; gap: 1.15rem; }
   .site-header nav a { padding-bottom: 0.15rem; }
   .site-header nav a:first-child { display: none; }          /* name on the left already goes home */
@@ -214,13 +211,36 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
   .entry-card p { font-size: 15px; margin-bottom: 0.6rem; }
 }
 
-/* code letters are wider, so small phones need a tighter menu */
-@media (max-width: 430px) {
-  .site-header .brand { font-size: 14px; }
-  .site-header .wrap, .site-header nav { gap: 0.8rem; }
+/* small phones need a tighter menu beside the code name */
+@media (max-width: 430px) { .site-header .wrap, .site-header nav { gap: 0.75rem; } }
+@media (max-width: 415px) {
+  .site-header .wrap, .site-header nav { gap: 0.65rem; }
+  .site-header nav a { font-size: 13px; }
 }
-@media (max-width: 370px) {
-  .site-header .brand { font-size: 12px; }
-  .site-header .wrap, .site-header nav { gap: 0.55rem; }
+@media (max-width: 380px) {
+  .site-header .wrap, .site-header nav { gap: 0.5rem; }
   .site-header nav a { font-size: 12px; }
 }
+
+/* name in the menu: one line of c++ in a small code editor, on every page */
+.site-header .brand {
+  display: inline-flex; align-items: center; padding: 0.62em 0.95em; border-radius: 9px; background: #14181c; color: #d4d4d4;
+  font-family: var(--font-mono); font-weight: 500; font-size: 15px; line-height: 1.2; letter-spacing: 0; text-transform: none; font-variant-ligatures: none;
+}
+.code-line { display: inline-block; white-space: pre; overflow: hidden; max-width: 30ch; }
+.c-space { color: #4ec9b0; } .c-name { color: #9cdcfe; } .c-sign { color: #d4d4d4; } .c-text { color: #f0a883; }
+.code-cursor { flex: none; width: 0.55em; height: 1.2em; margin-left: 0.18em; background: #aeb6bd; animation: cursor-blink 1.1s steps(1) infinite; }
+@keyframes cursor-blink { 50% { opacity: 0; } }
+/* homepage types the line one time */
+.home .code-line { animation: type-line 1.7s steps(30) 0.3s backwards; }
+@keyframes type-line { from { max-width: 0; } }
+@media (max-width: 760px) {
+  .site-header .brand { font-size: 13px; padding: 0.6em 0.7em; border-radius: 8px; }
+  .site-header .brand { flex: none; margin-right: auto; }
+  .code-print { display: none; }
+  .code-line { max-width: 17ch; }
+  .home .code-line { animation-duration: 1s; animation-timing-function: steps(17); }
+}
+@media (max-width: 415px) { .site-header .brand { font-size: 12px; } }
+@media (max-width: 380px) { .site-header .brand { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .home .code-line, .code-cursor { animation: none; } }

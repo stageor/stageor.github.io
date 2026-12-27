@@ -30,22 +30,18 @@
 .wrap, .site-header .wrap, .site-footer .wrap { padding-left: var(--edge); padding-right: var(--edge); }
 .home section.block.wrap { padding: var(--air) var(--edge); border-top: 0 !important; }
 
-/* header: the name stays out until the big one has left the screen */
+/* header: the name looks like c++ code */
 .site-header .wrap { padding-top: 1.05rem; padding-bottom: 1.05rem; }
-.site-header .brand { text-transform: none; letter-spacing: -0.01em; font-family: var(--font-show); font-weight: 300; font-size: 19px; }
-.site-header .brand { transition: opacity 0.5s ease, transform 0.7s var(--settle); }
-.name-in-view .site-header .brand { opacity: 0; transform: translateY(6px); }
+.site-header .brand { text-transform: none; letter-spacing: -0.02em; font-family: var(--font-mono); font-weight: 500; font-size: 19px; font-variant-ligatures: none; }
+.brand-dots { color: #2f6fb0; }
 .site-header .btn-dark { border-radius: 999px; }
 .btn-dark, .btn-primary { background: var(--ink); border-color: var(--ink); }
 .btn-dark:hover, .btn-primary:hover { background: #333a41; border-color: #333a41; }
 
 /* first screen */
-.home #about.block.wrap { padding-top: clamp(3.4rem, 13vh, 8.6rem); }
-.hero-name {
-  font-family: var(--font-show); font-weight: 300; letter-spacing: -0.035em;
-  font-size: calc(min(100vw - 56px, 1120px) * 0.148); line-height: 0.98; white-space: nowrap;
-  margin: 0 0 clamp(2.8rem, 9vh, 5.4rem) -0.045em; color: var(--ink);
-}
+.home #about.block.wrap { padding-top: clamp(3rem, 8vh, 5rem); }
+/* name for google and screen readers, eyes see it in the menu */
+.only-for-readers { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .prose { grid-template-columns: var(--col) minmax(0, 1fr); gap: var(--gap); padding: 0; border: 0; background: none; border-radius: 0; }
 .prose .avatar { border-radius: 14px; }
 .avatar-col { top: 7rem; }
@@ -131,7 +127,7 @@
 /* phone: everything one step quieter, first screen shows name, face and first lines together */
 @media (max-width: 600px) {
   .site-header .wrap { flex-wrap: nowrap; gap: 1.15rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .site-header .brand { flex: 0 1 auto; margin-right: auto; font-size: 17px; letter-spacing: -0.01em; }
+  .site-header .brand { flex: 0 1 auto; margin-right: auto; font-size: 15px; letter-spacing: -0.03em; }
   .site-header nav { order: 0; flex: 0 0 auto; gap: 1.15rem; }
   .site-header nav a { padding-bottom: 0.15rem; }
   .site-header nav a:first-child { display: none; }          /* name on the left already goes home */
@@ -142,9 +138,8 @@
     --mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='2.5' y='4.5' width='19' height='15' rx='2.5'/%3E%3Cpath d='M3.5 7l8.5 6 8.5-6'/%3E%3C/svg%3E");
   }
 
-  .home #about.block.wrap { padding-top: 3.4rem; }
+  .home #about.block.wrap { padding-top: 2rem; }
   .home section.block { scroll-margin-top: 30px; }
-  .hero-name { font-size: calc((100vw - 42px) * 0.163); margin-bottom: 2rem; }
   .prose, .project, .ts-group, .ambassador-portrait, .edu-split { grid-template-columns: 1fr; }
   .prose { gap: 1.9rem; }
   .avatar-col { display: grid; grid-template-columns: minmax(0, 1fr) 5.2rem; gap: 1.2rem 1.4rem; align-items: end; }
@@ -217,4 +212,15 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
   .entry-card h3 { font-size: 20px; margin-bottom: 0.4rem; }
   .entry-card .meta { margin-bottom: 0.5rem; }
   .entry-card p { font-size: 15px; margin-bottom: 0.6rem; }
+}
+
+/* code letters are wider, so small phones need a tighter menu */
+@media (max-width: 430px) {
+  .site-header .brand { font-size: 14px; }
+  .site-header .wrap, .site-header nav { gap: 0.8rem; }
+}
+@media (max-width: 370px) {
+  .site-header .brand { font-size: 12px; }
+  .site-header .wrap, .site-header nav { gap: 0.55rem; }
+  .site-header nav a { font-size: 12px; }
 }

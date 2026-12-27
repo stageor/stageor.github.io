@@ -447,3 +447,6 @@ button, small, sub, sup, code, pre, kbd, samp, .mono, th, td, figcaption { font-
 @media (max-width: 760px) {
   .outline .ol-num { margin-top: 0; line-height: 1.35; }
 }
+
+/* same code look of the name on the private page, which does not load elegant.css */
+.site-header .brand { font-family: var(--font-mono); text-transform: none; letter-spacing: 0; }

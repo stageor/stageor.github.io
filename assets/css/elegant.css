@@ -91,6 +91,7 @@
 /* projects, education, books: no boxes */
 .project { grid-template-columns: var(--col) minmax(0, 1fr); gap: var(--gap); padding: 3rem 0; margin: 0; border: 0; border-top: 1px solid var(--rule); background: none; border-radius: 0; }
 .project + .project { border-top: 1px solid var(--rule); }
+.project { scroll-margin-top: 30px; }   /* menu on top must not cover card when someone comes back to it */
 .project-art { border-radius: 14px; }
 .project p { max-width: 43rem; }
 .edu-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); }

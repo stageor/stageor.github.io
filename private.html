@@ -75,6 +75,30 @@ noindex: true
 #v-app .va .va-fold > div { padding: 10px 16px 6px; } #v-app .va .va-fold li { font-size: var(--t-15) !important; line-height: 1.6; }
 #v-app .va .va-fold + :not(.va-fold) { margin-top: 1.6em; }
 @media (max-width: 600px) { #v-app .va .va-box, #v-app .va blockquote { padding: 12px 14px; } #v-app .va h2 { margin-top: 2em; } }
+/* small contents bar on right side of an article: names on a wide screen, short lines at the edge on a small one */
+#v-app .va-side { position: fixed; z-index: 30; top: 50%; right: 0; transform: translateY(-50%); font-family: var(--font-sans); }
+#v-app .va-dots { display: flex; flex-direction: column; align-items: flex-end; width: 20px; padding: 7px 4px 7px 0; border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; background: #ffffff; box-shadow: 0 2px 10px rgba(20,24,28,0.08); cursor: pointer; }
+#v-app .va-side li, #v-app .va-side a, #v-app .va-side b { font-family: var(--font-sans); }
+#v-app .va-dots { position: relative; } #v-app .va-dots::before { content: ""; position: absolute; inset: -8px 0 -8px -10px; } /* easier to tap */
+#v-app .va-dots i { width: 8px; height: 2px; margin: 5px 0; border-radius: 2px; background: #bcc3c9; transition: width 0.2s, background 0.2s; }
+#v-app .va-dots i.on { width: 14px; background: var(--ink); }
+#v-app .va-names { display: none; position: absolute; top: 50%; right: 26px; width: min(290px, calc(100vw - 56px)); max-height: 74vh; padding: 14px 16px; overflow-y: auto; overscroll-behavior: contain; transform: translateY(-50%); border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; box-shadow: 0 8px 30px rgba(20,24,28,0.16); }
+#v-app .va-side.open .va-names { display: block; }
+#v-app .va-names > b { display: block; margin-bottom: 6px; color: var(--gold); font-size: var(--t-14); font-weight: 600; }
+#v-app .va-names ul { margin: 0; padding: 0; list-style: none; }
+#v-app .va-names a { display: block; padding: 5px 0; color: var(--ink-soft); font-size: var(--t-14); line-height: 1.4; text-decoration: none; }
+#v-app .va-names a:hover, #v-app .va-names a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+#v-app .va-names li.on > a { color: var(--ink); font-weight: 600; }
+#v-app .va-names li > ul { display: none; margin: 0 0 6px 4px; padding-left: 11px; border-left: 1px solid var(--rule); }
+#v-app .va-names li.on > ul { display: block; } #v-app .va-names li > ul a { padding: 3px 0; }
+@media (min-width: 1150px) {
+  #v-app .v-side > .v-bar { margin-left: 0; }
+  #v-app .v-side > .outline:not([hidden]) { display: grid; grid-template-columns: minmax(0, 47rem) 200px; justify-content: space-between; gap: 36px; align-items: start; }
+  #v-app .v-side .va { width: 100%; margin: 0; } #v-app .v-side .va-list { display: none; }
+  #v-app .va-side { position: sticky; z-index: auto; top: 92px; transform: none; }
+  #v-app .va-dots { display: none; }
+  #v-app .va-names { display: block; position: static; width: auto; max-height: calc(100vh - 116px); padding: 0 4px 0 15px; transform: none; border: 0; border-left: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+}
 /* small icon buttons: pencil and bin. bin turns red and asks once more */
 :is(#v-app, #v-thread) .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
 :is(#v-app, #v-thread) .v-ic[hidden] { display: none; }
@@ -630,6 +654,74 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
     box.appendChild(grid);
   }
+  // ---- contents bar on right side of an article: made when first line is "@article side" ----
+  const sides = {}; // section id, and function that shows where reader is
+  function goToRow(row) {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - 90, behavior: calm ? "auto" : "smooth" });
+  }
+  function closeSides(e) {
+    document.querySelectorAll(".va-side.open").forEach(function (box) {
+      if (e && box.contains(e.target)) return;
+      box.classList.remove("open");
+      box.querySelector(".va-dots").setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", closeSides);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSides(); });
+  function makeSide(parts) {
+    const label = "\u0907\u0938 \u0932\u0947\u0916 \u092e\u0947\u0902";
+    const box = el("nav", "va-side"), dots = el("button", "va-dots"), names = el("div", "va-names"), list = el("ul");
+    box.setAttribute("aria-label", label);
+    dots.type = "button";
+    dots.setAttribute("aria-label", label);
+    dots.setAttribute("aria-expanded", "false");
+    dots.addEventListener("click", function () { dots.setAttribute("aria-expanded", String(box.classList.toggle("open"))); keepSeen(); });
+    const line = function (row, text) {
+      const li = el("li"), a = el("a", "", text);
+      a.href = "#";
+      a.addEventListener("click", function (e) { e.preventDefault(); closeSides(); goToRow(row); });
+      li.appendChild(a);
+      return li;
+    };
+    const spots = parts.map(function (part, i) {
+      const li = line(part.row, (i + 1) + ". " + part.name), dot = el("i"), inside = el("ul");
+      const subs = part.subs.map(function (h) { const x = line(h, h.textContent); inside.appendChild(x); return { row: h, li: x }; });
+      if (subs.length) li.appendChild(inside);
+      list.appendChild(li); dots.appendChild(dot);
+      return { row: part.row, li: li, dot: dot, subs: subs };
+    });
+    names.appendChild(el("b", "", label)); names.appendChild(list);
+    box.appendChild(dots); box.appendChild(names);
+    const lastAbove = function (rows) {
+      let at = -1;
+      rows.forEach(function (x, i) { if (x.row.getBoundingClientRect().top <= 130) at = i; });
+      return at;
+    };
+    let seen = "";
+    // moves only list of names, never whole page
+    function keepSeen() {
+      const now = names.querySelectorAll("li.on > a"), a = now[now.length - 1];
+      if (!a || !names.offsetHeight) return;
+      const r = a.getBoundingClientRect(), n = names.getBoundingClientRect();
+      if (r.top < n.top + 20) names.scrollTop -= n.top + 40 - r.top;
+      else if (r.bottom > n.bottom - 20) names.scrollTop += r.bottom - n.bottom + 40;
+    }
+    function mark() {
+      if (!box.offsetParent && getComputedStyle(box).position !== "fixed") return;
+      const at = Math.max(0, lastAbove(spots)), under = lastAbove(spots[at].subs), key = at + "." + under;
+      if (key === seen) return;
+      seen = key;
+      spots.forEach(function (x, i) {
+        x.li.classList.toggle("on", i === at); x.dot.classList.toggle("on", i === at);
+        x.subs.forEach(function (y, j) { y.li.classList.toggle("on", i === at && j === under); });
+      });
+      keepSeen();
+    }
+    return { box: box, mark: mark };
+  }
+  function markSide() { sections.forEach(function (sec) { if (sec.group === activeGroup && sides[sec.id]) sides[sec.id].mark(); }); }
+
   // ---- article: first line is "@article". "##" part, "###" heading inside a part, empty line ends a paragraph.
   // "- " list, "1. " numbered list (two spaces for a list inside it), "> " words to say or send, "! " box to remember,
   // "+++ name" starts a folded box and "+++" ends it. "__words__" important line, "**words**" bold. @flow, @bars, @table work too ----
@@ -648,6 +740,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     box.textContent = "";
     const page = el("div", "va");
     const lines = text.split("\n").slice(1);
+    const withSide = /^@article\s+side\b/.test(text);
     const parts = [];
     let to = page, para = [], lists = [], tip = null;
     const endPara = function () { if (para.length) { const p = el("p"); addRich(p, para.join(" ")); to.appendChild(p); para = []; } };
@@ -664,10 +757,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         to.appendChild(drawing(node));
       } else if (/^###\s/.test(t)) {
         endAll(); const h = el("h3"); addRich(h, t.slice(4)); to.appendChild(h);
+        if (parts.length) parts[parts.length - 1].subs.push(h);
       } else if (/^##\s/.test(t)) {
         endAll(); to = page;
         const name = t.slice(3).trim(), h = el("h2");
-        parts.push({ row: h, name: name });
+        parts.push({ row: h, name: name, subs: [] });
         h.appendChild(el("span", "va-no", parts.length + ". ")); h.appendChild(document.createTextNode(name)); page.appendChild(h);
       } else if (/^\+\+\+/.test(t)) {
         endAll(); to = page;
@@ -701,8 +795,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const li = el("li"), a = el("a", "", part.name);
       a.href = "#";
       a.addEventListener("click", function (e) {
-        e.preventDefault();
-        window.scrollTo({ top: window.scrollY + part.row.getBoundingClientRect().top - 90, behavior: "smooth" });
+        e.preventDefault(); goToRow(part.row);
       });
       li.appendChild(a); names.appendChild(li);
     });
@@ -710,6 +803,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     page.insertBefore(list, page.firstChild);
     page.insertBefore(el("p", "va-meta", "\u092a\u0922\u093c\u0928\u0947 \u092e\u0947\u0902 \u0932\u0917\u092d\u0917 " + Math.max(1, Math.round(words / 200)) + " \u092e\u093f\u0928\u091f"), list);
     box.appendChild(page);
+    if (!withSide || !parts.length) return null;
+    const side = makeSide(parts);
+    box.appendChild(side.box);
+    return side;
   }
   // course curriculum: text starts with "@curriculum". "#" title, "##" subtopic, "###" topic,
   // then one line of keywords with ";" between them. first sign of a keyword: "+" asked often, "-" asked rarely, no sign asked sometimes
@@ -1019,6 +1116,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // highlights section being read and keeps it visible inside the panel
   function markToc() {
+    markSide();
     let now = "";
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
@@ -1293,7 +1391,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       const isArticle = /^\s*@article\b/.test(current);
       wrap.classList.toggle("v-article", isArticle);
       articles[sec.id] = isArticle;
-      if (isArticle) drawArticle(view, current.trim());
+      sides[sec.id] = isArticle ? drawArticle(view, current.trim()) : null;
+      wrap.classList.toggle("v-side", !!sides[sec.id]);
+      if (isArticle) markSide();
       else if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
       else if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
       helpOn = false; helpPart = null;

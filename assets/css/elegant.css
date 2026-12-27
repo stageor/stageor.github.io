@@ -1,6 +1,6 @@
 /* ---------------------------------------------------------
    Elegant look: big light serif, large titles, no boxes, more air.
-   Loaded last on every page except the private one.
+   Loaded last on every page.
    Remove its <link> in head.html to go back.
 --------------------------------------------------------- */
 :root {

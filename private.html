@@ -6,14 +6,11 @@ sitemap: false
 noindex: true
 ---
 <style>
-/* Void page text sizes: same four steps as rest of site (values are at the end of glass.css) */
+/* Void page text sizes: same as rest of site. outline sizes come from glass.css, like on Notes page */
 #v-app { font-size: var(--t-15); line-height: 1.5; }
-#v-app .outline { font-size: var(--t-15); }
-#v-app strong { font-size: var(--t-17) !important; font-weight: 600; }
-#v-app .outline > details.ol > summary { font-size: var(--t-16); font-weight: 600; }
-#v-app .ol .outline > details.ol > summary,
-#v-app .ol details.ol > summary { font-size: var(--t-15) !important; font-weight: 500; }
-#v-app button, #v-app select, #v-app table, #v-app th, #v-app td, #v-app p,
+#v-app strong { font-family: var(--font-show); font-size: var(--s-sub) !important; font-weight: 300; letter-spacing: -0.013em; line-height: 1.18; }
+#v-app .ol .outline details.ol > summary { font-size: var(--t-15); font-weight: 500; }
+#v-app button, #v-app select, #v-app table, #v-app th, #v-app td, #v-app p:not(.ol-words),
 #v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text),
 #v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text) span { font-size: var(--t-14) !important; }
 #v-app summary > span:not(.ol-dot):not(.ol-num):not(.ol-text) { font-weight: 400; }
@@ -36,7 +33,7 @@ noindex: true
 #v-app .vb-arrow { padding: 3px 0; color: var(--ink-soft); text-align: center; }
 #v-app .vb-bar { display: grid; grid-template-columns: minmax(110px, 34%) 1fr 48px; gap: 10px; align-items: center; margin: 7px 0; }
 #v-app .vb-track { position: relative; height: 14px; border-radius: 4px; background: #f0f0f0; }
-#v-app .vb-fill { height: 100%; border-radius: 4px; background: #ff6719; }
+#v-app .vb-fill { height: 100%; border-radius: 4px; background: var(--accent); }
 #v-app .vb-mark { position: absolute; top: -4px; bottom: -4px; border-left: 2px dashed var(--ink-soft); }
 #v-app .vb-foot { margin: 10px 0 0; color: var(--ink-soft); }
 #v-app .vb-scroll { overflow-x: auto; }
@@ -44,6 +41,16 @@ noindex: true
 #v-app .vb th, #v-app .vb td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 90px; }
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
+/* course curriculum: colour says how often it is asked */
+#v-app { --f-high: #35b04a; --f-mid: #ec7200; --f-low: #d8a200; }
+#v-app .cc-count { margin: 0 0 0.55rem; font-family: var(--font-sans); color: var(--ink-soft); }
+#v-app .cc-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
+#v-app .cc-key li { font-size: var(--t-15); font-weight: 500; }
+#v-app .cc-key .f-high, #v-app .kw.f-high, #v-app .ol.f-high > summary > .ol-num, #v-app .ol.f-high > summary > .ol-text { color: var(--f-high); }
+#v-app .cc-key .f-mid, #v-app .kw.f-mid, #v-app .ol.f-mid > summary > .ol-num, #v-app .ol.f-mid > summary > .ol-text { color: var(--f-mid); }
+#v-app .cc-key .f-low, #v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
+#v-app .ol-words .kw { font-weight: 500; }
+#v-app .ol-words .kw .code { color: inherit; }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
 #v-app .vc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 #v-app .vc-card { padding: 16px; border: 1px solid rgba(54,55,55,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
@@ -67,11 +74,11 @@ noindex: true
 #v-app .vd-node { cursor: pointer; }
 #v-app .vd-node rect.box { fill: #ffffff; stroke: rgba(54,55,55,0.3); }
 #v-app .vd-node.done rect.box { fill: #edf7ef; stroke: #3a8f5c; }
-#v-app .vd-node rect.plan { fill: #ffad7d; pointer-events: none; transition: width 0.7s ease; }
-#v-app .vd-node .vd-inplan rect { fill: #c2480b; } #v-app .vd-node .vd-inplan text { fill: #ffffff; font-size: 14px; font-weight: 600; }
+#v-app .vd-node rect.plan { fill: #c3ced7; pointer-events: none; transition: width 0.7s ease; }
+#v-app .vd-node .vd-inplan rect { fill: #3d4852; } #v-app .vd-node .vd-inplan text { fill: #ffffff; font-size: 14px; font-weight: 600; }
 #v-app .vd-key { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 12px; font-size: 14px; color: var(--ink-soft); }
 #v-app .vd-key b { color: var(--ink); font-weight: 600; }
-#v-app .vd-key i { display: inline-block; width: 26px; height: 14px; margin-right: 8px; border-radius: 4px; background: #ffad7d; vertical-align: -2px; }
+#v-app .vd-key i { display: inline-block; width: 26px; height: 14px; margin-right: 8px; border-radius: 4px; background: #c3ced7; vertical-align: -2px; }
 #v-app .vd-key i.line { height: 4px; border-radius: 2px; background: #3a8f5c; vertical-align: 3px; }
 #v-app .vd-node:hover rect.box, #v-app .vd-node:focus-visible rect.box { stroke: var(--gold); stroke-width: 2; }
 #v-app .vd-node:focus { outline: none; }
@@ -85,7 +92,7 @@ noindex: true
 #v-app .vd-out a { color: inherit; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.3); text-underline-offset: 4px; }
 #v-app .vd-out a:hover, #v-app .vd-out a:focus-visible { color: var(--gold); }
 #v-app .v-found { border-radius: 8px; animation: v-found 2.6s ease; }
-@keyframes v-found { 0%, 45% { background: #ffe9dc; box-shadow: 0 0 0 6px #ffe9dc; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
+@keyframes v-found { 0%, 45% { background: #e6ebef; box-shadow: 0 0 0 6px #e6ebef; } 100% { background: transparent; box-shadow: 0 0 0 6px transparent; } }
 #v-app .vd-row .when { flex: none; width: 92px; font-size: 14px; opacity: 0.65; text-align: right; }
 #v-app .vd-row .when:empty { display: none; }
 @media (max-width: 640px) { #v-app .vd-name { flex-basis: 150px; } #v-app .vd-out { display: block; margin-left: 0; } #v-app .vd-row .when { width: 100%; padding-left: 30px; text-align: left; } }
@@ -102,8 +109,7 @@ noindex: true
 #v-main { min-width: 0; }
 #v-app #v-expand-bar { height: auto; margin-bottom: 0.8rem; }
 #v-app #v-expand-bar[hidden] { display: none; }
-#v-page { max-width: 1320px; }
-#v-toc { margin: 0 0 18px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 12px; }
+#v-toc { margin: 0 0 18px; padding: 10px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 #v-app #v-toc > summary { font-size: var(--t-16); font-weight: 600; cursor: pointer; }
 #v-toc-list { margin-top: 8px; max-height: 50vh; overflow-y: auto; overscroll-behavior: contain; }
 #v-app .toc-group { margin: 10px 0 2px; color: var(--gold); font-size: var(--t-14); font-weight: 600; }
@@ -112,7 +118,7 @@ noindex: true
 #v-app .toc-link.on { color: var(--ink); border-left-color: var(--gold); background: rgba(54,55,55,0.1); }
 @media (min-width: 900px) {
   #v-layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 28px; align-items: start; }
-  #v-toc { position: sticky; top: 84px; margin: 0; }
+  #v-toc { position: sticky; top: 84px; margin: 0; padding: 0; border: 0; }
   #v-toc-list { max-height: calc(100vh - 170px); }
 }
 </style>
@@ -137,11 +143,11 @@ noindex: true
     </div>
     <p id="v-note" role="status" style="margin-top:12px;min-height:1.5em"></p>
     <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-      <button id="v-add-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add section</button>
-      <button id="v-addtable-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add table</button>
-      <button id="v-addlist-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Add list</button>
-      <button id="v-tidy-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Tidy up</button>
-      <button id="v-out-btn" type="button" style="padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer">Sign out</button>
+      <button id="v-add-btn" type="button" style="padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer">Add section</button>
+      <button id="v-addtable-btn" type="button" style="padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer">Add table</button>
+      <button id="v-addlist-btn" type="button" style="padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer">Add list</button>
+      <button id="v-tidy-btn" type="button" style="padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer">Tidy up</button>
+      <button id="v-out-btn" type="button" style="padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer">Sign out</button>
     </div>
   </div>
 </section>
@@ -160,7 +166,7 @@ const FIRST_TITLE = "New section";
 
 const $ = function (id) { return document.getElementById(id); };
 const show = function (id, on) { $(id).hidden = !on; };
-const BTN = "padding:4px 10px;font:inherit;color:inherit;background:transparent;border:1px solid rgba(54,55,55,0.35);border-radius:999px;cursor:pointer";
+const BTN = "padding:5px 13px;font:inherit;font-weight:500;color:inherit;background:#ffffff;border:1px solid #d4d4d4;border-radius:999px;cursor:pointer";
 
 if (!CONFIG.apiKey || !CONFIG.projectId) {
   $("v-status").textContent = "Not set up yet.";
@@ -475,7 +481,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
   }
   // cards: each top line is one card ("@wide" makes it full width), next level is a heading, level after is its points
-  const CARD_COLOURS = ["#ff6719", "#3a8f5c", "#4a86c8", "#d9a020", "#2a9d8a", "#7d6bd0"];
+  const CARD_COLOURS = ["#3d4852", "#3a8f5c", "#4a86c8", "#d9a020", "#2a9d8a", "#7d6bd0"];
   function drawCards(box, text) {
     box.textContent = "";
     const grid = el("div", "vc-grid");
@@ -509,6 +515,95 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       }
     });
     box.appendChild(grid);
+  }
+  // course curriculum: text starts with "@curriculum". "#" title, "##" subtopic, "###" topic,
+  // then one line of keywords with ";" between them. first sign of a keyword: "+" asked often, "-" asked rarely, no sign asked sometimes
+  // every heading takes colour that most things inside it have, so it changes by itself after an edit
+  const ASKED = { "+": "f-high", "-": "f-low", "": "f-mid" };
+  function mostly(counts, tie) {
+    const most = Math.max(counts["+"], counts[""], counts["-"]);
+    let same = ["+", "", "-"].filter(function (k) { return counts[k] === most; });
+    if (tie) {
+      const top = Math.max.apply(null, same.map(function (k) { return tie[k]; }));
+      same = same.filter(function (k) { return tie[k] === top; });
+    }
+    return same[0];
+  }
+  function drawCurriculum(box, text) {
+    const none = function () { return { "+": 0, "": 0, "-": 0 }; };
+    const titles = [];
+    let topic = null;
+    text.split("\n").slice(1).forEach(function (raw) {
+      const line = raw.trim();
+      const mark = line.match(/^(#{1,3})\s+(.+)$/);
+      if (!line) return;
+      if (mark && mark[1] === "#") titles.push({ name: mark[2], kids: [], words: none(), votes: none() });
+      else if (mark && mark[1] === "##" && titles.length) titles[titles.length - 1].kids.push({ name: mark[2], kids: [], words: none(), votes: none() });
+      else if (mark && titles.length && titles[titles.length - 1].kids.length) {
+        const subs = titles[titles.length - 1].kids;
+        topic = { name: mark[2], list: [], words: none() };
+        subs[subs.length - 1].kids.push(topic);
+      } else if (topic) line.split(";").forEach(function (w) {
+        let word = w.trim();
+        const sign = word[0] === "+" || word[0] === "-" ? word[0] : "";
+        if (sign) word = word.slice(1).trim();
+        if (word) { topic.list.push([sign, word]); topic.words[sign]++; }
+      });
+    });
+    const add = function (a, b) { ["+", "", "-"].forEach(function (k) { a[k] += b[k]; }); };
+    let subs = 0, topics = 0, words = 0;
+    titles.forEach(function (t) {
+      t.kids.forEach(function (s) {
+        s.kids.forEach(function (p) { p.level = mostly(p.words); s.votes[p.level]++; add(s.words, p.words); topics++; words += p.list.length; });
+        s.level = mostly(s.votes, s.words); t.votes[s.level]++; add(t.words, s.words); subs++;
+      });
+      t.level = mostly(t.votes, t.words);
+    });
+    const fold = function (number, item, kind) {
+      const d = el("details", "ol " + kind + " " + ASKED[item.level]);
+      const summary = el("summary");
+      summary.appendChild(el("span", "ol-dot")); summary.appendChild(el("span", "ol-num", number)); summary.appendChild(el("span", "ol-text", item.name));
+      const kids = el("div", "ol-kids");
+      d.appendChild(summary); d.appendChild(kids);
+      return d;
+    };
+    const wordSpan = function (sign, word) {
+      const whole = word.match(/^`([^`]+)`$/);
+      if (whole) return el("span", "kw code " + ASKED[sign], whole[1]);
+      const span = el("span", "kw " + ASKED[sign]);
+      word.split(/`([^`]+)`/g).forEach(function (part, i) {
+        if (part) span.appendChild(i % 2 ? el("span", "kw code", part) : document.createTextNode(part));
+      });
+      return span;
+    };
+    box.textContent = "";
+    box.appendChild(el("p", "cc-count", titles.length + " titles, " + subs + " subtopics, " + topics + " topics, " + words.toLocaleString("en-IE") + " keywords"));
+    const key = el("ul", "cc-key");
+    [["f-high", "Green: asked often"], ["f-mid", "Orange: asked sometimes"], ["f-low", "Yellow: asked rarely"]].forEach(function (k) { key.appendChild(el("li", k[0], k[1])); });
+    box.appendChild(key);
+    titles.forEach(function (t, i) {
+      const a = fold(String(i + 1), t, "ol-title");
+      t.kids.forEach(function (s, j) {
+        const b = fold((i + 1) + "." + (j + 1), s, "ol-sub");
+        s.kids.forEach(function (p, k) {
+          const c = fold((i + 1) + "." + (j + 1) + "." + (k + 1), p, "ol-topic");
+          c.open = true;
+          const line = el("p", "ol-words");
+          p.list.forEach(function (w, n) {
+            if (n) { line.appendChild(el("span", "kw-sep", ",")); line.appendChild(document.createTextNode(" ")); }
+            line.appendChild(wordSpan(w[0], w[1]));
+          });
+          c.lastChild.appendChild(line);
+          b.lastChild.appendChild(c);
+        });
+        // one click on a subtopic shows all its topics and keywords
+        b.addEventListener("toggle", function (e) {
+          if (e.target === b && b.open) b.querySelectorAll(".ol-topic").forEach(function (x) { x.open = true; });
+        });
+        a.lastChild.appendChild(b);
+      });
+      box.appendChild(a);
+    });
   }
   function render(box, text, prefix) {
     box.textContent = "";
@@ -547,9 +642,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Suffering Room", "Strategy", "DSA", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
+  const GROUPS = ["Suffering Room", "Strategy", "DSA", "Course Curriculum", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Suffering Room", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["Course Curriculum", /^Course Curriculum/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Cleanup", /^Empty box/]
   ];
@@ -841,7 +936,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     present.forEach(function (g) {
       const n = sections.filter(function (sec) { return sec.group === g; }).length;
       const b = button(g + " " + n);
-      if (g === activeGroup) b.style.background = "rgba(54,55,55,0.18)";
+      if (g === activeGroup) { b.style.background = "var(--ink)"; b.style.borderColor = "var(--ink)"; b.style.color = "#ffffff"; b.setAttribute("aria-current", "true"); }
       b.addEventListener("click", function () {
         activeGroup = g;
         tocPicked = "";
@@ -953,7 +1048,8 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     function paint() {
       hideTip();
       helpOn = sec.group === "Strategy"; // callouts only in this tab
-      if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
+      if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
+      else if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
       helpOn = false; helpPart = null;
       if (expandedTabs[sec.group]) openInside(view);
       linkDsa();
@@ -1914,7 +2010,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       topics.forEach(function (t, i) {
         const g = svg("g", { "class": "vd-node", tabindex: 0, role: "button" });
         g.appendChild(svg("rect", { "class": "box", x: t.x - 106, y: t.y - 29, width: 212, height: 58, rx: 8 }));
-        // orange part: share of this topic that is in plan, cut to rounded shape of the box
+        // grey part: share of this topic that is in plan, cut to rounded shape of the box
         const clip = svg("clipPath", { id: "vd-clip-" + i });
         clip.appendChild(svg("rect", { x: t.x - 105, y: t.y - 28, width: 210, height: 56, rx: 7 }));
         t.planFill = svg("rect", { "class": "plan", x: t.x - 105, y: t.y - 28, width: 0, height: 56 });
@@ -1948,7 +2044,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     // flowchart: nodes are [id, kind, x, y, width, height, lines], arrows are [from, to, label, route, lane]
     function drawFlow(chart, name) {
       const FILL = { start: "#fff0e8", step: "#ffffff", ask: "#edf4fb", yes: "#edf7ef", no: "#fdeeec" };
-      const LINE = { start: "#ff6719", step: "#b5b5b5", ask: "#4a86c8", yes: "#3a8f5c", no: "#d0564c" };
+      const LINE = { start: "#14181c", step: "#b5b5b5", ask: "#4a86c8", yes: "#3a8f5c", no: "#d0564c" };
       const pic = svg("svg", { viewBox: "0 0 " + chart.w + " " + chart.h, role: "img", "aria-label": "Flowchart: " + name });
       const at = {};
       chart.nodes.forEach(function (n) { at[n[0]] = { x: n[2], y: n[3], w: n[4] / 2, h: n[5] / 2 }; });
@@ -1979,7 +2075,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         const dx = Math.sign(end[0] - from[0]), dy = Math.sign(end[1] - from[1]);
         const back = [end[0] - dx * 9, end[1] - dy * 9];
         pic.appendChild(svg("polygon", { points: [end, [back[0] + dy * 5, back[1] + dx * 5], [back[0] - dy * 5, back[1] - dx * 5]].join(" "), fill: "#868787" }));
-        if (r[2]) write(label[0], label[1], r[2], "#c2480b");
+        if (r[2]) write(label[0], label[1], r[2], "#3d4852");
       });
       chart.nodes.forEach(function (n) {
         const p = at[n[0]], look = { fill: FILL[n[1]], stroke: LINE[n[1]], "stroke-width": 1.5 };

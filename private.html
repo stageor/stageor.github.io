@@ -55,7 +55,7 @@ noindex: true
 #v-app .v-head .v-ic { min-width: 28px; height: 28px; padding: 0 6px; margin-left: 1px; vertical-align: super; }
 #v-app .v-head .v-ic svg { width: 14px; height: 14px; }
 /* list of tasks in Application Status: no name, no bin, no move buttons */
-#v-app .v-bare > .v-move, #v-app .v-bare > .v-bar { display: none !important; }
+#v-app .v-bare > .v-move, #v-app .v-bare > .v-bar, #v-app .v-bare > .v-tools { display: none !important; }
 /* microphone inside the new task box */
 :is(#v-app, #v-thread) .v-say { position: relative; flex: 1 1 200px; min-width: 0; display: flex; }
 :is(#v-app, #v-thread) .v-say input { width: 100%; padding-right: 46px !important; }
@@ -776,10 +776,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // course curriculum shows only its list: no name, no buttons, no Expand
   function isCourse(sec) { return sec.group === "Course Curriculum" && /^Course Curriculum/.test(sec.title || ""); }
+  // list of QS universities too: only its items, no name, no buttons, no filter
+  function isQsList(sec) { return sec.type === "list" && /^QS top 500/i.test(sec.title || ""); }
   function applyGroup() {
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
-      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec));
+      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec) || isQsList(sec));
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     if (thread && thread.sec.group !== activeGroup) closeThread();
@@ -1275,6 +1277,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const wrap = document.createElement("div");
     wrap.style.cssText = "margin-bottom:22px";
     const bar = document.createElement("div");
+    bar.className = "v-bar";
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
     title.textContent = sec.title;
@@ -1291,6 +1294,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     [makeHead(title, renameBtn), titleInput, renameSave, addBtn, importBtn, delBtn].forEach(function (el) { bar.appendChild(el); });
 
     const tools = document.createElement("div");
+    tools.className = "v-tools";
     tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
     const filter = document.createElement("input");
     filter.type = "search";

@@ -658,8 +658,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   // ---- contents bar on right side of an article: made when first line is "@article side" ----
   const sides = {}; // section id, and function that shows where reader is
   function goToRow(row) {
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: window.scrollY + row.getBoundingClientRect().top - 90, behavior: calm ? "auto" : "smooth" });
+    const far = row.getBoundingClientRect().top - 90; // long way is a direct jump, sliding there takes seconds
+    const calm = Math.abs(far) > 1500 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: window.scrollY + far, behavior: calm ? "instant" : "smooth" });
   }
   function closeSides(e) {
     document.querySelectorAll(".va-side.open").forEach(function (box) {

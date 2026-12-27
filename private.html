@@ -42,13 +42,13 @@ noindex: true
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
 /* small icon buttons: pencil and bin. bin turns red and asks once more */
-#v-app .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
-#v-app .v-ic[hidden] { display: none; }
-#v-app .v-ic svg { width: 17px; height: 17px; flex: none; }
-#v-app .v-ic:hover, #v-app .v-ic:focus-visible { color: var(--ink); background: var(--accent-soft); }
-#v-app .v-ic.bin:not(.sure):hover { color: #c0392b; }
-#v-app .v-ic.sure { color: #ffffff; background: #c0392b; }
-#v-app .v-ic.sure::after { content: "Sure?"; }
+:is(#v-app, #v-thread) .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
+:is(#v-app, #v-thread) .v-ic[hidden] { display: none; }
+:is(#v-app, #v-thread) .v-ic svg { width: 17px; height: 17px; flex: none; }
+:is(#v-app, #v-thread) .v-ic:hover, :is(#v-app, #v-thread) .v-ic:focus-visible { color: var(--ink); background: var(--accent-soft); }
+:is(#v-app, #v-thread) .v-ic.bin:not(.sure):hover { color: #c0392b; }
+:is(#v-app, #v-thread) .v-ic.sure { color: #ffffff; background: #c0392b; }
+:is(#v-app, #v-thread) .v-ic.sure::after { content: "Sure?"; }
 /* title with tiny pencil at its top right corner, like a superscript */
 #v-app .v-head { flex: 1 1 200px; min-width: 0; }
 #v-app .v-head:has(strong[hidden]) { display: none; }
@@ -57,23 +57,72 @@ noindex: true
 /* list of tasks in Application Status: no name, no bin, no move buttons */
 #v-app .v-bare > .v-move, #v-app .v-bare > .v-bar { display: none !important; }
 /* microphone inside the new task box */
-#v-app .v-say { position: relative; flex: 1 1 200px; min-width: 0; display: flex; }
-#v-app .v-say input { width: 100%; padding-right: 46px !important; }
-#v-app .v-say .v-ic { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); height: 30px; }
-#v-app .v-say .v-ic.live { color: #ffffff; background: #c0392b; animation: v-live 1.4s ease-in-out infinite; }
+:is(#v-app, #v-thread) .v-say { position: relative; flex: 1 1 200px; min-width: 0; display: flex; }
+:is(#v-app, #v-thread) .v-say input { width: 100%; padding-right: 46px !important; }
+:is(#v-app, #v-thread) .v-say .v-ic { position: absolute; right: 3px; top: 50%; transform: translateY(-50%); height: 30px; }
+:is(#v-app, #v-thread) .v-say .v-ic.live { color: #ffffff; background: #c0392b; animation: v-live 1.4s ease-in-out infinite; }
 @keyframes v-live { 50% { box-shadow: 0 0 0 6px rgba(192, 57, 43, 0.18); } }
-@media (prefers-reduced-motion: reduce) { #v-app .v-say .v-ic.live { animation: none; } }
+@media (prefers-reduced-motion: reduce) { :is(#v-app, #v-thread) .v-say .v-ic.live { animation: none; } }
 /* tags of a task, and filter by tag */
-#v-app .v-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
-#v-app .v-tag { padding: 3px 12px; border: 1px solid #d4d4d4; border-radius: 999px; background: #ffffff; color: var(--ink-soft); font: inherit; font-weight: 500; line-height: 1.4; cursor: pointer; }
-#v-app .v-tag:hover, #v-app .v-tag:focus-visible { border-color: var(--ink-soft); color: var(--ink); }
-#v-app .v-tag.on { border-color: var(--ink); background: var(--ink); color: #ffffff; }
-#v-app .v-tag.job.on { border-color: #1f5f9e; background: #1f5f9e; }
-#v-app .v-tag.phd.on { border-color: #6b3fa0; background: #6b3fa0; }
-#v-app .v-tag.fixed { padding: 1px 10px; border-color: transparent; cursor: default; }
-#v-app .v-tag.fixed.job { background: #e6f0fa; color: #1f5f9e; }
-#v-app .v-tag.fixed.phd { background: #f0e9f9; color: #6b3fa0; }
+:is(#v-app, #v-thread) .v-tags { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+:is(#v-app, #v-thread) .v-tag { padding: 3px 12px; border: 1px solid #d4d4d4; border-radius: 999px; background: #ffffff; color: var(--ink-soft); font: inherit; font-weight: 500; line-height: 1.4; cursor: pointer; }
+:is(#v-app, #v-thread) .v-tag:hover, :is(#v-app, #v-thread) .v-tag:focus-visible { border-color: var(--ink-soft); color: var(--ink); }
+:is(#v-app, #v-thread) .v-tag.on { border-color: var(--ink); background: var(--ink); color: #ffffff; }
+:is(#v-app, #v-thread) .v-tag.job.on { border-color: #1f5f9e; background: #1f5f9e; }
+:is(#v-app, #v-thread) .v-tag.phd.on { border-color: #6b3fa0; background: #6b3fa0; }
+:is(#v-app, #v-thread) .v-tag.fixed { padding: 1px 10px; border-color: transparent; cursor: default; }
+:is(#v-app, #v-thread) .v-tag.fixed.job { background: #e6f0fa; color: #1f5f9e; }
+:is(#v-app, #v-thread) .v-tag.fixed.phd { background: #f0e9f9; color: #6b3fa0; }
 #v-app .v-filter { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0 4px; }
+/* line under a task that opens its thread, like in Slack */
+#v-app .v-replies { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; margin: 2px 0 3px -7px; padding: 4px 7px; border: 1px solid transparent; border-radius: 9px; background: transparent; color: var(--ink-soft); font: inherit; line-height: 1.35; text-align: left; cursor: pointer; }
+#v-app .v-replies:hover, #v-app .v-replies:focus-visible, #v-app .v-replies.on { border-color: var(--rule); background: #ffffff; box-shadow: 0 1px 4px rgba(20,24,28,0.08); }
+#v-app .v-replies img { width: 22px; height: 22px; border-radius: 6px; object-fit: cover; }
+#v-app .v-replies svg { width: 16px; height: 16px; }
+#v-app .v-replies b { color: #1264a3; font-weight: 600; }
+/* thread panel: right side on a computer, whole screen on a phone */
+#v-thread { position: fixed; z-index: 80; top: 0; right: 0; bottom: 0; width: 430px; display: flex; flex-direction: column; background: #ffffff; border-left: 1px solid var(--rule); box-shadow: -8px 0 28px rgba(20,24,28,0.08); color: var(--ink); font-family: var(--font-sans); font-size: 15px; line-height: 1.5; }
+#v-thread[hidden] { display: none; }
+#v-thread .th-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 14px 20px; border-bottom: 1px solid var(--rule); }
+#v-thread .th-top h2 { margin: 0; font-family: var(--font-sans); font-size: 17px; font-weight: 600; letter-spacing: 0; line-height: 1.3; }
+#v-thread .th-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 8px 0 14px; }
+#v-thread .th-msg { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 11px; padding: 9px 20px; }
+#v-thread .th-msg:hover { background: #f7f8f9; }
+#v-thread .th-msg > img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; }
+#v-thread .th-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 30px; }
+#v-thread .th-who b { font-weight: 600; }
+#v-thread .th-who time { color: var(--ink-soft); font-size: 14px; }
+#v-thread .th-acts { display: flex; margin-left: auto; }
+#v-thread .th-acts .v-ic { height: 30px; min-width: 30px; padding: 0 6px; }
+#v-thread .th-text { display: flex; gap: 10px; align-items: flex-start; }
+#v-thread .th-text input[type=checkbox] { width: 18px; height: 18px; margin: 3px 0 0; flex: none; accent-color: #3a8f5c; cursor: pointer; }
+#v-thread .th-text label { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; cursor: pointer; }
+#v-thread .closed .th-text label { text-decoration: line-through; opacity: 0.65; }
+#v-thread .th-times { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 10px; margin: 6px 0 2px; padding: 7px 11px; border-radius: 9px; background: #f3f5f6; font-size: 14px; }
+#v-thread .th-times dt { color: var(--ink-soft); } #v-thread .th-times dd { margin: 0; }
+#v-thread dt, #v-thread dd, #v-thread p, #v-thread label { font-family: var(--font-sans); font-size: inherit; line-height: inherit; }
+#v-thread .th-times .is-open { color: #a86200; font-weight: 500; } #v-thread .th-times .is-closed { color: #2e7d4f; font-weight: 500; }
+#v-thread .th-line { display: flex; align-items: center; gap: 12px; margin: 10px 20px; color: var(--ink-soft); font-size: 14px; }
+#v-thread .th-line::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+#v-thread .th-line.day { justify-content: center; } #v-thread .th-line.day::before { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+#v-thread textarea { display: block; width: 100%; resize: none; font: inherit; font-size: 16px; line-height: 1.4; color: inherit; border: 0; outline: 0; background: transparent; }
+#v-thread .th-edit { width: 100%; padding: 8px 10px; border: 1px solid var(--ink-soft); border-radius: 9px; }
+#v-thread .th-row { display: flex; gap: 8px; margin-top: 8px; }
+#v-thread .th-new { margin: 0 16px; padding: 10px 10px 6px 13px; border: 1px solid #b9c0c6; border-radius: 12px; }
+#v-thread .th-new:focus-within { border-color: var(--ink); }
+#v-thread .th-tools { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 4px; }
+#v-thread .v-say { position: static; flex: none; }
+#v-thread .v-say .v-ic { position: static; transform: none; height: 32px; }
+#v-thread .th-send { background: #007a5a; color: #ffffff; height: 32px; min-width: 38px; }
+#v-thread .th-send:hover, #v-thread .th-send:focus-visible { background: #00664b; color: #ffffff; }
+#v-thread .th-note { min-height: 1.5em; margin: 5px 20px 10px; color: var(--ink-soft); font-size: 14px; }
+@media (max-width: 760px) { #v-thread { width: 100%; border: 0; } }
+@media (min-width: 1000px) {
+  body.v-threading #v-page { padding-right: 460px !important; max-width: none; }
+  body.v-threading #v-layout { grid-template-columns: minmax(0, 1fr); }
+  body.v-threading #v-toc { display: none; }
+  body.v-threading #v-app #v-title { font-size: clamp(44px, 7vw, 100px); }
+}
 /* course curriculum: colour says how often it is asked */
 #v-app { --f-high: #35b04a; --f-mid: #ec7200; --f-low: #d8a200; }
 #v-app .cc-count { margin: 0 0 0.55rem; font-family: var(--font-sans); color: var(--ink-soft); }
@@ -672,6 +721,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   const ICONS = {
     pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4.2L16.6 4.2a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L8.2 19z"/><path d="M14.5 6.3l3.2 3.2"/></svg>',
     mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>',
+    talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg>',
+    close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    send: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4.5l17 7.5-17 7.5 2.2-6.3L14 12l-7.8-1.2z"/></svg>',
     bin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.2 7l.9 12.5h9.8L17.8 7M10 11v5M14 11v5"/></svg>'
   };
   function iconButton(kind, label) {
@@ -736,6 +788,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (w) w.classList.toggle("v-bare", isBare(sec));
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
+    if (thread && thread.sec.group !== activeGroup) closeThread();
     placeCharts();
     placePermitCharts();
     renderToc();
@@ -1827,14 +1880,15 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return d.toLocaleDateString("en-IE", { day: "numeric", month: "long", year: "numeric" }) + ", " +
       d.toLocaleTimeString("en-IE", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
   }
-  function hoursBetween(from, to) {
+  function openTime(from, to) {
     const mins = Math.max(0, Math.floor((to - from) / 60000));
-    return (Math.max(0, to - from) / 3600000).toFixed(2) + " hours (" + Math.floor(mins / 60) + " h " + (mins % 60) + " min)";
+    const days = Math.floor(mins / 1440);
+    return days + (days === 1 ? " day " : " days ") + Math.floor(mins / 60) % 24 + " h " + (mins % 60) + " min";
   }
   function timeLine(t) {
     const parts = ["Added: " + fullTime(t.added)];
-    if (t.done) parts.push("Done: " + fullTime(t.done), "Time taken: " + hoursBetween(t.added, t.done));
-    else parts.push("Open for: " + hoursBetween(t.added, Date.now()));
+    if (t.done) parts.push("Closed: " + fullTime(t.done), "Was open for: " + openTime(t.added, t.done));
+    else parts.push("Open for: " + openTime(t.added, Date.now()));
     return parts.join(" | ");
   }
   // every task in Application Status can have one tag
@@ -1862,6 +1916,159 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     paint();
     return box;
   }
+  // ---- thread of a task, like in Slack: every reply is a small task with its own dates ----
+  const MY_PHOTO = "/assets/images/profile.jpg";
+  let thread = null; // open thread: which list, which task
+  const panel = el("aside");
+  panel.id = "v-thread"; panel.hidden = true;
+  panel.setAttribute("aria-label", "Thread");
+  document.body.appendChild(panel);
+  function closeThread() {
+    if (!thread) return;
+    const old = thread;
+    thread = null;
+    old.voice.stop();
+    panel.hidden = true; panel.textContent = "";
+    document.body.classList.remove("v-threading");
+    old.after();
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeThread(); });
+  setInterval(function () { panel.querySelectorAll(".is-live").forEach(function (x) { x.textContent = openTime(x.since, Date.now()); }); }, 30000);
+  function dayName(ms) {
+    const day = function (d) { return new Date(d).toDateString(); };
+    if (day(ms) === day(Date.now())) return "Today";
+    if (day(ms) === day(Date.now() - 86400000)) return "Yesterday";
+    return new Date(ms).toLocaleDateString("en-IE", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  }
+  function clock(ms) { return new Date(ms).toLocaleTimeString("en-IE", { hour: "2-digit", minute: "2-digit", hour12: false }); }
+  function timesBox(t) {
+    const box = el("dl", "th-times");
+    const add = function (name, text, cls) { box.appendChild(el("dt", "", name)); const d = el("dd", cls || "", text); box.appendChild(d); return d; };
+    add("Added", fullTime(t.added));
+    if (t.done) {
+      add("Closed", fullTime(t.done), "is-closed");
+      add("Was open for", openTime(t.added, t.done));
+    } else {
+      add("Closed", "Not yet, still open", "is-open");
+      add("Open for", openTime(t.added, Date.now()), "is-live").since = t.added;
+    }
+    return box;
+  }
+  // tools: find() gives task as it is now, save(values) changes task, saveReplies(make) changes its replies, after() draws list again
+  function openThread(id, tools) {
+    closeThread();
+    thread = Object.assign({ id: id, editId: "" }, tools);
+    const here = thread;
+    const top = el("div", "th-top");
+    top.appendChild(el("h2", "", "Thread"));
+    const close = iconButton("close", "Close thread");
+    close.addEventListener("click", closeThread);
+    top.appendChild(close);
+    here.list = el("div", "th-list");
+    here.note = el("p", "th-note");
+    here.note.setAttribute("role", "status");
+    const form = el("form", "th-new");
+    const box = el("textarea");
+    box.rows = 2; box.placeholder = "Reply..."; box.setAttribute("aria-label", "Reply");
+    const bottom = el("div", "th-tools"), say = el("span", "v-say");
+    const send = iconButton("send", "Send reply");
+    send.type = "submit"; send.classList.add("th-send");
+    const tell = function (text) { here.note.textContent = text; };
+    here.voice = addVoice(say, box, tell, function () { tell(""); });
+    bottom.appendChild(say); bottom.appendChild(send);
+    form.appendChild(box); form.appendChild(bottom);
+    // Enter sends, Shift and Enter makes a new line
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }
+    });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const text = box.value.trim();
+      if (!text) return;
+      here.voice.stop();
+      tell("");
+      box.value = "";
+      here.saveReplies(function (list) { return list.concat([{ id: newId(), text: text, added: Date.now(), done: 0 }]); }).then(function (ok) {
+        if (ok) here.list.scrollTop = here.list.scrollHeight;
+        else { tell("Could not save. Try again."); if (!box.value) box.value = text; }
+      });
+    });
+    panel.textContent = "";
+    [top, here.list, form, here.note].forEach(function (x) { panel.appendChild(x); });
+    panel.hidden = false;
+    document.body.classList.add("v-threading");
+    paintThread();
+    here.after();
+    box.focus({ preventScroll: true });
+  }
+  function threadMessage(t, isTask) {
+    const here = thread;
+    const save = function (values) {
+      return isTask ? here.save(values) : here.saveReplies(function (list) { return list.map(function (r) { return r.id === t.id ? Object.assign({}, r, values) : r; }); });
+    };
+    const failed = function (ok) { if (!ok) { paintThread(); here.note.textContent = "Could not save. Try again."; } };
+    const msg = el("div", "th-msg" + (t.done ? " closed" : ""));
+    const photo = el("img");
+    photo.src = MY_PHOTO; photo.alt = "";
+    const body = el("div"), who = el("div", "th-who");
+    who.appendChild(el("b", "", "Stanley George"));
+    who.appendChild(el("time", "", isTask ? dayName(t.added) + " at " + clock(t.added) : clock(t.added)));
+    if (isTask && t.tag) who.appendChild(el("span", "v-tag fixed " + t.tag.toLowerCase(), t.tag));
+    body.appendChild(who);
+    if (!isTask && here.editId === t.id) {
+      const box = el("textarea", "th-edit");
+      box.rows = 2; box.value = t.text; box.setAttribute("aria-label", "Edit reply");
+      const row = el("div", "th-row"), ok = button("Save"), no = button("Cancel");
+      ok.addEventListener("click", function () {
+        const text = box.value.trim();
+        if (!text) return;
+        here.editId = "";
+        save({ text: text }).then(failed);
+      });
+      no.addEventListener("click", function () { here.editId = ""; paintThread(); });
+      row.appendChild(ok); row.appendChild(no);
+      body.appendChild(box); body.appendChild(row);
+    } else {
+      const line = el("div", "th-text"), tick = el("input"), words = el("label", "", t.text);
+      tick.type = "checkbox"; tick.checked = !!t.done; tick.id = "th-" + t.id;
+      tick.title = t.done ? "Open again" : "Close it";
+      words.htmlFor = tick.id;
+      tick.addEventListener("change", function () { tick.disabled = true; save({ done: tick.checked ? Date.now() : 0 }).then(failed); });
+      line.appendChild(tick); line.appendChild(words);
+      body.appendChild(line);
+      if (!isTask) {
+        const acts = el("div", "th-acts"), pen = iconButton("pen", "Edit reply"), bin = iconButton("bin", "Delete reply");
+        pen.addEventListener("click", function () { here.editId = ""; paintThread(); here.editId = t.id; paintThread(); const b = here.list.querySelector(".th-edit"); if (b) b.focus(); });
+        onSure(bin, function () { here.saveReplies(function (list) { return list.filter(function (r) { return r.id !== t.id; }); }).then(failed); });
+        acts.appendChild(pen); acts.appendChild(bin);
+        who.appendChild(acts);
+      }
+    }
+    body.appendChild(timesBox(t));
+    msg.appendChild(photo); msg.appendChild(body);
+    return msg;
+  }
+  function paintThread() {
+    if (!thread) return;
+    const t = thread.find();
+    if (!t) { closeThread(); return; }
+    const keep = thread.list.scrollTop, typing = thread.list.querySelector(".th-edit"), typed = typing ? typing.value : null;
+    thread.list.textContent = "";
+    thread.list.appendChild(threadMessage(t, true));
+    const replies = t.replies || [];
+    const closed = replies.filter(function (r) { return r.done; }).length;
+    thread.list.appendChild(el("div", "th-line", replies.length ? countReplies(replies.length) + ", " + closed + " closed, " + (replies.length - closed) + " open" : "No replies yet"));
+    let day = dayName(t.added);
+    replies.forEach(function (r) {
+      const d = dayName(r.added);
+      if (d !== day) { thread.list.appendChild(el("div", "th-line day", d)); day = d; }
+      thread.list.appendChild(threadMessage(r, false));
+    });
+    const again = thread.list.querySelector(".th-edit");
+    if (again && typed !== null) again.value = typed;
+    thread.list.scrollTop = keep;
+  }
+  function countReplies(n) { return n + (n === 1 ? " reply" : " replies"); }
   // microphone button: browser listens and writes words into the box. browsers that can not do it get no button
   function addVoice(place, box, tell, clear) {
     const Listener = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1993,6 +2200,40 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         return list.map(function (t) { return t.id === id ? Object.assign({}, t, values) : t; });
       });
     }
+    function patchReplies(id, make) {
+      return change(function (list) {
+        return list.map(function (t) { return t.id === id ? Object.assign({}, t, { replies: make(t.replies || []) }) : t; });
+      });
+    }
+    const isMine = function (id) { return thread && thread.sec === sec && (!id || thread.id === id); };
+    function repliesLine(t) {
+      const replies = t.replies || [];
+      const b = el("button", "v-replies" + (isMine(t.id) ? " on" : ""));
+      b.type = "button";
+      if (replies.length) {
+        const photo = el("img");
+        photo.src = MY_PHOTO; photo.alt = "";
+        const last = replies[replies.length - 1].added, open = replies.filter(function (r) { return !r.done; }).length;
+        b.appendChild(photo);
+        b.appendChild(el("b", "", countReplies(replies.length)));
+        b.appendChild(el("span", "", open ? open + " open" : "all closed"));
+        b.appendChild(el("span", "", "Last reply " + dayName(last).replace(/^(Today|Yesterday)$/, function (x) { return x.toLowerCase(); }) + " at " + clock(last)));
+      } else {
+        b.innerHTML = ICONS.talk;
+        b.appendChild(el("span", "", "Reply in thread"));
+      }
+      b.addEventListener("click", function () {
+        if (isMine(t.id)) { closeThread(); return; }
+        openThread(t.id, {
+          sec: sec,
+          find: function () { return items.filter(function (x) { return x.id === t.id; })[0]; },
+          save: function (values) { return patch(t.id, values); },
+          saveReplies: function (make) { return patchReplies(t.id, make); },
+          after: draw
+        });
+      });
+      return b;
+    }
     function draw() {
       const kept = editId && listBox.querySelector("input[type=text]") ? listBox.querySelector("input[type=text]").value : null;
       listBox.textContent = "";
@@ -2032,6 +2273,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
           else tagRow.appendChild(tagPicker("", function (v) { patch(t.id, { tag: v }); })); // old task without tag: one click is enough
           body.appendChild(tagRow);
         }
+        if (hasTags()) body.appendChild(repliesLine(t));
         // times stay on one line; text shrinks on a phone so the line still fits
         const times = el("div", "", timeLine(t));
         times.style.cssText = "font-size:min(6pt,1.4vw);line-height:1.4;opacity:0.75;white-space:nowrap;overflow-x:auto";
@@ -2053,6 +2295,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         listBox.appendChild(row);
       });
       count();
+      if (isMine()) paintThread();
     }
     const timer = setInterval(function () {
       if (!wrap.isConnected) { clearInterval(timer); return; }
@@ -2373,6 +2616,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
 
   async function load() {
+    closeThread();
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
@@ -2399,6 +2643,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
   authMod.onAuthStateChanged(auth, function (user) {
     if (!user) {
+      closeThread();
       show("v-status", false); show("v-app", false); show("v-signin", true);
       return;
     }

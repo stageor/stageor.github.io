@@ -41,6 +41,40 @@ noindex: true
 #v-app .vb th, #v-app .vb td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 90px; }
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
+/* article: long text with parts, "@article" on first line. looks like a blog post */
+#v-app .v-article > .v-move { display: none !important; }
+#v-app .v-article > .v-bar { max-width: 47rem; margin: 0 auto 6px !important; }
+#v-app .v-article > .v-bar strong { font-size: var(--s-title) !important; line-height: 1.16; }
+#v-app .va { max-width: 47rem; margin: 0 auto; color: var(--ink); font-size: var(--s-read); line-height: 1.75; overflow-wrap: anywhere; }
+#v-app .va p, #v-app .va li, #v-app .va blockquote { font-size: var(--s-read) !important; line-height: 1.75; }
+#v-app .va p { margin: 0 0 1.15em; }
+#v-app .va .va-meta { margin: 0 0 1.6em; color: var(--ink-soft); font-size: var(--t-14) !important; }
+#v-app .va h2 { margin: 2.6em 0 0.7em; padding-top: 1.1em; border-top: 1px solid var(--rule); font-family: var(--font-show); font-size: var(--s-sub); font-weight: 400; letter-spacing: -0.013em; line-height: 1.28; scroll-margin-top: 90px; }
+#v-app .va h3 { margin: 1.9em 0 0.5em; font-family: var(--font-show); font-size: calc(var(--s-read) + 2px); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+#v-app .va ul, #v-app .va ol { margin: 0 0 1.25em; padding-left: 1.35em; }
+#v-app .va ul { list-style: disc; } #v-app .va ol { list-style: decimal; }
+#v-app .va li { margin: 0.3em 0; padding-left: 0.15em; } #v-app .va li::marker { color: var(--ink-soft); }
+#v-app .va li > ul, #v-app .va li > ol { margin: 0.25em 0 0.4em; }
+#v-app .va b { font-weight: 600; }
+#v-app .va mark { padding: 0.06em 0.16em; border-radius: 3px; background: #fff2ad; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: #c79a00; text-decoration-thickness: 2px; text-underline-offset: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#v-app .va .va-box { margin: 1.4em 0 1.6em; padding: 14px 18px; border: 1px solid #ead98f; border-left: 4px solid #d9b11c; border-radius: 10px; background: #fffbe6; }
+#v-app .va .va-box > b { display: block; margin-bottom: 2px; font-size: var(--t-14); color: #7a6200; }
+#v-app .va .va-box p { margin: 0 0 0.35em; } #v-app .va .va-box p:last-child { margin: 0; }
+#v-app .va blockquote { margin: 0.5em 0 1.3em; padding: 12px 18px; border: 0; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); color: var(--ink); font-style: normal; }
+#v-app .va .va-list { margin: 0 0 1.8em; padding: 16px 20px; border: 1px solid var(--rule); border-radius: 14px; }
+#v-app .va .va-list > b { display: block; margin-bottom: 4px; font-size: var(--t-15); }
+#v-app .va .va-list ol { margin: 0; } #v-app .va .va-list li { margin: 0.1em 0; font-size: var(--t-15) !important; line-height: 1.6; }
+#v-app .va .va-list a { color: inherit; text-decoration: none; } #v-app .va .va-list a:hover, #v-app .va .va-list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+#v-app .va .va-fold { margin: 0 0 10px; border: 1px solid var(--rule); border-radius: 12px; }
+#v-app .va .va-fold > summary { padding: 10px 16px; font-size: var(--t-15); font-weight: 600; line-height: 1.5; cursor: pointer; }
+#v-app .va .va-fold > summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; } #v-app .va .va-fold > summary::-webkit-details-marker { display: none; }
+#v-app .va .va-fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 6px 4px 0 0; border: solid var(--ink-soft); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 0.2s; }
+#v-app .va .va-fold[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+#v-app .va .va-no { color: var(--ink-soft); }
+#v-app .va .va-fold[open] > summary { border-bottom: 1px solid var(--rule); }
+#v-app .va .va-fold > div { padding: 10px 16px 6px; } #v-app .va .va-fold li { font-size: var(--t-15) !important; line-height: 1.6; }
+#v-app .va .va-fold + :not(.va-fold) { margin-top: 1.6em; }
+@media (max-width: 600px) { #v-app .va .va-box, #v-app .va blockquote { padding: 12px 14px; } #v-app .va h2 { margin-top: 2em; } }
 /* small icon buttons: pencil and bin. bin turns red and asks once more */
 :is(#v-app, #v-thread) .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
 :is(#v-app, #v-thread) .v-ic[hidden] { display: none; }
@@ -596,6 +630,87 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
     box.appendChild(grid);
   }
+  // ---- article: first line is "@article". "##" part, "###" heading inside a part, empty line ends a paragraph.
+  // "- " list, "1. " numbered list (two spaces for a list inside it), "> " words to say or send, "! " box to remember,
+  // "+++ name" starts a folded box and "+++" ends it. "__words__" important line, "**words**" bold. @flow, @bars, @table work too ----
+  function addRich(span, text) {
+    text.split(/__(.+?)__/g).forEach(function (part, i) {
+      if (!part) return;
+      let to = span;
+      if (i % 2) { to = el("mark"); span.appendChild(to); }
+      part.split(/\*\*(.+?)\*\*/g).forEach(function (bit, j) {
+        if (!bit) return;
+        if (j % 2) { const b = el("b"); addText(b, bit); to.appendChild(b); } else addText(to, bit);
+      });
+    });
+  }
+  function drawArticle(box, text) {
+    box.textContent = "";
+    const page = el("div", "va");
+    const lines = text.split("\n").slice(1);
+    const parts = [];
+    let to = page, para = [], lists = [], tip = null;
+    const endPara = function () { if (para.length) { const p = el("p"); addRich(p, para.join(" ")); to.appendChild(p); para = []; } };
+    const endAll = function () { endPara(); lists = []; tip = null; };
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], t = raw.trim();
+      if (!t) { endAll(); continue; }
+      const draw = t.match(/^@(flow|bars|table)\b\s*(.*)$/);
+      const item = raw.match(/^(\s*)(-|\d+\.)\s+(.+)$/);
+      if (draw) {
+        endAll();
+        const node = { draw: draw[1], text: draw[2], lines: [] };
+        for (i++; i < lines.length && lines[i].trim() !== "@end"; i++) if (lines[i].trim()) node.lines.push(lines[i].trim());
+        to.appendChild(drawing(node));
+      } else if (/^###\s/.test(t)) {
+        endAll(); const h = el("h3"); addRich(h, t.slice(4)); to.appendChild(h);
+      } else if (/^##\s/.test(t)) {
+        endAll(); to = page;
+        const name = t.slice(3).trim(), h = el("h2");
+        parts.push({ row: h, name: name });
+        h.appendChild(el("span", "va-no", parts.length + ". ")); h.appendChild(document.createTextNode(name)); page.appendChild(h);
+      } else if (/^\+\+\+/.test(t)) {
+        endAll(); to = page;
+        const name = t.slice(3).trim();
+        if (name) {
+          const d = el("details", "va-fold"), inside = el("div");
+          d.appendChild(el("summary", "", name)); d.appendChild(inside); page.appendChild(d); to = inside;
+        }
+      } else if (/^>\s/.test(t)) {
+        endAll(); const q = el("blockquote"); addRich(q, t.slice(2)); to.appendChild(q);
+      } else if (/^!\s/.test(t)) {
+        endPara(); lists = [];
+        if (!tip) { tip = el("div", "va-box"); tip.appendChild(el("b", "", "\u092f\u093e\u0926 \u0930\u0916\u094b")); to.appendChild(tip); }
+        const p = el("p"); addRich(p, t.slice(2)); tip.appendChild(p);
+      } else if (item) {
+        endPara(); tip = null;
+        const deep = Math.min(Math.floor(item[1].length / 2), lists.length), tag = item[2] === "-" ? "ul" : "ol";
+        lists = lists.slice(0, deep + 1);
+        if (!lists[deep] || lists[deep].tagName.toLowerCase() !== tag) {
+          const list = el(tag), under = deep ? lists[deep - 1].lastChild : to;
+          under.appendChild(list); lists[deep] = list;
+        }
+        const li = el("li"), txt = el("span", "va-t"); addRich(txt, item[3]); li.appendChild(txt); lists[deep].appendChild(li);
+      } else { lists = []; tip = null; para.push(t); }
+    }
+    endAll();
+    const words = page.textContent.split(/\s+/).length;
+    const list = el("nav", "va-list"), names = el("ol");
+    list.appendChild(el("b", "", "\u0907\u0938 \u0932\u0947\u0916 \u092e\u0947\u0902"));
+    parts.forEach(function (part) {
+      const li = el("li"), a = el("a", "", part.name);
+      a.href = "#";
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: window.scrollY + part.row.getBoundingClientRect().top - 90, behavior: "smooth" });
+      });
+      li.appendChild(a); names.appendChild(li);
+    });
+    list.appendChild(names);
+    page.insertBefore(list, page.firstChild);
+    page.insertBefore(el("p", "va-meta", "\u092a\u0922\u093c\u0928\u0947 \u092e\u0947\u0902 \u0932\u0917\u092d\u0917 " + Math.max(1, Math.round(words / 200)) + " \u092e\u093f\u0928\u091f"), list);
+    box.appendChild(page);
+  }
   // course curriculum: text starts with "@curriculum". "#" title, "##" subtopic, "###" topic,
   // then one line of keywords with ";" between them. first sign of a keyword: "+" asked often, "-" asked rarely, no sign asked sometimes
   // every heading takes colour that most things inside it have, so it changes by itself after an edit
@@ -752,7 +867,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Application Status", "Strategy", "DSA", "Course Curriculum", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
+  const GROUPS = ["Application Status", "Strategy", "DSA", "Course Curriculum", "Thesis", "PhD", "Jobs", "Old notes", "Other", "Cleanup"];
   const GROUP_RULES = [
     ["Application Status", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["Course Curriculum", /^Course Curriculum/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
@@ -792,11 +907,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // Expand button, same as on notes page: opens or closes everything in current tab
   const expandedTabs = {};
+  const articles = {}; // sections that are shown as an article
   function openInside(box) { box.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
   function showExpand() {
-    // a tab that has only checklists or tables has nothing to open
+    // a tab that has only checklists, tables or articles has no Expand button
     $("v-expand-bar").hidden = !sections.some(function (sec) {
-      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && !isCourse(sec);
+      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && !isCourse(sec) && !articles[sec.id];
     });
     $("v-expand").textContent = expandedTabs[activeGroup] ? "Collapse" : "Expand";
     const header = document.querySelector(".site-header");
@@ -857,7 +973,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     planRows = {};
     sections.forEach(function (sec) {
       if (sec.type || !wraps[sec.id]) return;
-      wraps[sec.id].querySelectorAll(".ol-leaf > .ol-text").forEach(function (txt) {
+      wraps[sec.id].querySelectorAll(".ol-leaf > .ol-text, .va-fold li > .va-t").forEach(function (txt) {
         const key = txt.textContent.trim().toLowerCase();
         if (!dsaRows[key]) return;
         if (!planRows[key]) planRows[key] = { sec: sec, row: txt.parentNode };
@@ -1174,11 +1290,16 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     function paint() {
       hideTip();
       helpOn = sec.group === "Strategy"; // callouts only in this tab
-      if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
+      const isArticle = /^\s*@article\b/.test(current);
+      wrap.classList.toggle("v-article", isArticle);
+      articles[sec.id] = isArticle;
+      if (isArticle) drawArticle(view, current.trim());
+      else if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
       else if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
       helpOn = false; helpPart = null;
       if (expandedTabs[sec.group]) openInside(view);
       linkDsa();
+      if (sec.group === activeGroup) showExpand();
     }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;

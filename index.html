@@ -191,13 +191,14 @@ body_class: home
     </svg>
     <div>
       <h3>AI Incident Investigator</h3>
-      <span class="stack">Python · FastAPI · Ollama · Git</span>
+      <span class="stack">Python · FastAPI · Ollama · Docker</span>
       <p>
         When an app breaks, the error message shows where it broke, and that is often not where
-        the mistake is. This tool finds the guilty line, explains the reason in simple words and
-        suggests a fix. I tested it on an app by Real Python that I did not write. In three runs it
-        found the guilty line 32 times out of 33. Blaming the line that broke gets 15 out of 33.
-        It runs on a laptop with a free local model.
+        the mistake is. This tool finds the guilty line, writes a repair, tests it in a closed box
+        and tries again if it fails. On an app by Real Python that I did not write, it found the
+        guilty line 32 times out of 33. In a repair exam on a new app, 55 of 60 repairs were right.
+        Hidden checks caught 4 that looked fine but gave a wrong answer. It runs on a laptop with
+        a free local model.
       </p>
       <div class="links"><a class="underline" href="https://stageor.github.io/ai-incident-investigator/">Try it live</a> <a class="underline" href="https://github.com/stageor/ai-incident-investigator" style="margin-left: 1.4rem;">View code</a></div>
     </div>

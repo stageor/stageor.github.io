@@ -1,5 +1,5 @@
 ---
-title: "Believe the world is working in your favor"
+title: "World loves you"
 excerpt: "Your interpretation of events influences what you do next. Your mindset is shaping your reality."
 ---
 

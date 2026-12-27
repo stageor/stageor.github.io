@@ -1,5 +1,5 @@
 ---
-title: "Become a serious person"
+title: "Grow up now"
 excerpt: "Hating 80% of your life while you wait for the weekend isn't a strategy. It's just slow-motion quitting."
 ---
 

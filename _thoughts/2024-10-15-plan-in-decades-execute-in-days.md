@@ -1,5 +1,5 @@
 ---
-title: "Plan in decades, execute in days"
+title: "Think in decades"
 excerpt: "Most people underestimate what they can accomplish in ten years and overestimate what they can accomplish in a week."
 ---
 

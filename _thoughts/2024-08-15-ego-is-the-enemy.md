@@ -1,5 +1,5 @@
 ---
-title: "Ego is the enemy"
+title: "Kill your ego"
 excerpt: "Your ego is a tax on your potential. You don't know as much as you think."
 ---
 

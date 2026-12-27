@@ -1,5 +1,5 @@
 ---
-title: "Daily embarrassment is the price of high performance"
+title: "Get embarrassed daily"
 excerpt: "You don't get good quietly. You get good in public, badly, over and over, until it stops being embarrassing."
 ---
 

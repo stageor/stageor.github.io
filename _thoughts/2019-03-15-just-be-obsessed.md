@@ -1,5 +1,5 @@
 ---
-title: "Just be obsessed"
+title: "Be gloriously obsessed"
 excerpt: "Balance is a nice idea until you're trying to outwork people who never needed convincing to work at all."
 ---
 

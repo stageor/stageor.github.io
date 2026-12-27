@@ -1,5 +1,5 @@
 ---
-title: "Study neuroplasticity"
+title: "Rewire your brain"
 excerpt: "Your brain is not a finished product. It physically changes in response to what you repeatedly do."
 ---
 

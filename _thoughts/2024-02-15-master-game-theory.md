@@ -1,5 +1,5 @@
 ---
-title: "Master game theory"
+title: "Outthink the room"
 excerpt: "Intelligence without strategic thinking is wasted potential. Your outcomes depend on what other people do just as much as what you do."
 ---
 

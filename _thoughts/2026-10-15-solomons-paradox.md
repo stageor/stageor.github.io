@@ -1,5 +1,5 @@
 ---
-title: "Do work that doesn't feel like work"
+title: "Work as play"
 excerpt: "You don't need to escape work. You need to escape work that drains you without giving anything back."
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: "Hang around high performers"
+title: "Steal their standards"
 excerpt: "Your social circle is either raising your standards or lowering them. Your environment is programming you."
 ---
 

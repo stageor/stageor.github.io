@@ -1,5 +1,5 @@
 ---
-title: "Don't worry about publishing a book"
+title: "Skip the book"
 excerpt: "A book is a terrible business model if nobody knows who you are. Writing is easy. Distribution is hard."
 ---
 

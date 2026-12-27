@@ -95,10 +95,10 @@ a.underline:hover, .post-body a:hover, .page-body a:hover, .prose-text p a:hover
 
 /* photos and logos in their own colours again */
 .prose .avatar, .ambassador-photo, .project-art, .book-cover, .post-body img, .page-body img,
-.edu-logo, .plogo, #v-app #v-banner { filter: none; }
+.edu-logo, .plogo { filter: none; }
 
 /* soft shadow under photos, covers, logos and badges */
-.prose .avatar, .ambassador-photo, .project-art, .book-cover, .post-body img, .page-body img, #v-app #v-banner {
+.prose .avatar, .ambassador-photo, .project-art, .book-cover, .post-body img, .page-body img {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 12px 28px rgba(0, 0, 0, 0.18);
 }
 .project:hover .project-art { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14), 0 18px 38px rgba(0, 0, 0, 0.24); }

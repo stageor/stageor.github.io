@@ -32,7 +32,7 @@
 
   var REST = 34;                                   /* size of the glass pointer when free */
   var HOLD = ".btn, .plink, .ts-cloud li, .site-header nav a, .site-footer .links a, .ol-toggle, button, .project .links a, .see-all";
-  var PHOTOS = ".avatar, .ambassador-photo, .project-art, .book-cover, #v-banner";
+  var PHOTOS = ".avatar, .ambassador-photo, .project-art, .book-cover";
   var CARDS = ".prose, .project, .entry-card, .ambassador, .edu-row, .book-card, .folder-bar";
 
   var glass = document.createElement("div"), light = document.createElement("div");

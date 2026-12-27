@@ -50,8 +50,8 @@
   .lit.is-lit::before { opacity: 1; }
 
   /* photos: lean a little, with a soft light moving over the surface */
-  .avatar, .ambassador-photo, .project .project-art, .book-cover, #v-app #v-banner { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, opacity 0.6s ease; }
-  .prose .avatar.is-leaning, .ambassador-photo.is-leaning, .project .project-art.is-leaning, .book-cover.is-leaning, #v-app #v-banner.is-leaning {
+  .avatar, .ambassador-photo, .project .project-art, .book-cover { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s ease, opacity 0.6s ease; }
+  .prose .avatar.is-leaning, .ambassador-photo.is-leaning, .project .project-art.is-leaning, .book-cover.is-leaning {
     transition: box-shadow 0.6s ease, opacity 0.6s ease;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12), 0 26px 50px -8px rgba(0, 0, 0, 0.3);
   }

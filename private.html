@@ -244,6 +244,20 @@ noindex: true
 #v-app .vd-flow text { fill: var(--ink); font-size: 15px; text-anchor: middle; dominant-baseline: central; }
 @media (max-width: 640px) { #v-app .vd-flow { margin-left: 0; } }
 #v-app .vd-level { flex: none; width: 62px; font-size: 14px; text-align: right; }
+#v-app .cv-row { border-bottom: 1px solid var(--rule); }
+#v-app .cv-name { display: flex; align-items: center; gap: 12px; width: 100%; padding: 15px 4px; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; font-weight: 500; text-align: left; cursor: pointer; }
+#v-app .cv-name::before { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); transition: transform 0.18s ease; }
+#v-app .cv-name[aria-expanded="true"]::before { transform: rotate(45deg); }
+#v-app .cv-name:hover, #v-app .cv-name:focus-visible { background: rgba(54,55,55,0.05); }
+#v-app .cv-day { margin-left: auto; color: var(--ink-soft); font-size: 14px; font-weight: 400; white-space: nowrap; }
+#v-app .cv-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+#v-app .cv-paper { height: min(82vh, 1100px); margin: 0 0 18px; padding: 14px; overflow: auto; overscroll-behavior: contain; background: #ececec; border: 1px solid var(--rule); border-radius: 10px; }
+#v-app .cv-page { position: relative; max-width: 900px; margin: 0 auto 14px; background: #ffffff; box-shadow: 0 1px 6px rgba(0,0,0,0.16); }
+#v-app .cv-page:last-child { margin-bottom: 0; }
+#v-app .cv-page canvas { display: block; width: 100%; height: auto; }
+#v-app .cv-page a { position: absolute; }
+#v-app .cv-page a:hover, #v-app .cv-page a:focus-visible { background: rgba(0,0,0,0.08); }
+@media (max-width: 640px) { #v-app .cv-paper { height: 74vh; padding: 6px; } #v-app .cv-name { font-size: 16px; } }
 #v-app #v-title { margin: 0 0 1.6rem; font-family: var(--font-show); font-weight: 400; font-size: clamp(44px, 11vw, 124px); line-height: 1; letter-spacing: -0.02em; text-align: center; white-space: nowrap; color: #000000; }
 #v-app #v-title span { color: #e10600; }
 #v-main { min-width: 0; }
@@ -970,9 +984,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Application Status", "Strategy", "DSA", "What you must know?", "Mental Models", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
+  const GROUPS = ["Application Status", "My CV", "Strategy", "DSA", "What you must know?", "Mental Models", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
   const GROUP_RULES = [
-    ["Application Status", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["What you must know?", /^Course Curriculum/], ["Mental Models", /^Mental Models/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
+    ["Application Status", /^Today|^Things to accomplish/], ["My CV", /^My CV$/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["What you must know?", /^Course Curriculum/], ["Mental Models", /^Mental Models/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
     ["Cleanup", /^Empty box/]
   ];
@@ -998,7 +1012,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function applyGroup() {
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
-      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec) || isQsList(sec));
+      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec) || isQsList(sec) || sec.type === "cv");
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     if (thread && thread.sec.group !== activeGroup) closeThread();
@@ -1014,7 +1028,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   function showExpand() {
     // a tab that has only checklists, tables or articles has no Expand button
     $("v-expand-bar").hidden = !sections.some(function (sec) {
-      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && !isCourse(sec) && !articles[sec.id];
+      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && sec.type !== "cv" && !isCourse(sec) && !articles[sec.id];
     });
     $("v-expand").textContent = expandedTabs[activeGroup] ? "Collapse" : "Expand";
     const header = document.querySelector(".site-header");
@@ -1277,7 +1291,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const present = GROUPS.filter(function (g) { return sections.some(function (sec) { return sec.group === g; }); });
     if (present.indexOf(activeGroup) === -1) activeGroup = present[0] || "";
     present.forEach(function (g) {
-      const n = sections.filter(function (sec) { return sec.group === g; }).length;
+      const n = g === "My CV" ? CVS.length : sections.filter(function (sec) { return sec.group === g; }).length;
       const b = button(g + " " + n);
       if (g === activeGroup) { b.style.background = "var(--ink)"; b.style.borderColor = "var(--ink)"; b.style.color = "#ffffff"; b.setAttribute("aria-current", "true"); }
       b.addEventListener("click", function () {
@@ -2840,12 +2854,180 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
+  // ---- My CV: list of CVs, click on a name opens its PDF right under it ----
+  // PDFs are kept in database, behind sign in. They are never in the public files of this site.
+  const CVS = [
+    { id: "ai", name: "AI Software Engineer", file: /AI_Software_Engineer/i },
+    { id: "phd", name: "PhD Research, fully funded", file: /_PhD( ?\(\d+\))?\.pdf$/i },
+    { id: "ba", name: "IT Business Analyst", file: /Business_Analyst/i }
+  ];
+  const CV_LIMIT = 700000; // one document in database can hold about 1 MB
+  let pdfTool = null;
+  function loadPdfTool() {
+    if (!pdfTool) pdfTool = import("/assets/js/pdf/pdf.min.mjs").then(function (tool) {
+      tool.GlobalWorkerOptions.workerSrc = "/assets/js/pdf/pdf.worker.min.mjs";
+      return tool;
+    }).catch(function (e) { pdfTool = null; throw e; });
+    return pdfTool;
+  }
+  function toBytes(text) {
+    const raw = atob(text), bytes = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+    return bytes;
+  }
+  function toText(bytes) {
+    let raw = "";
+    for (let i = 0; i < bytes.length; i += 8192) raw += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192));
+    return btoa(raw);
+  }
+  async function drawPdf(box, bytes) {
+    const tool = await loadPdfTool();
+    const pdf = await tool.getDocument({ data: bytes.slice() }).promise;
+    for (let n = 1; n <= pdf.numPages; n++) {
+      const page = await pdf.getPage(n);
+      const size = page.getViewport({ scale: 1 });
+      const sheet = el("div", "cv-page");
+      sheet.style.aspectRatio = size.width + " / " + size.height;
+      box.appendChild(sheet);
+      const sharp = Math.min(3, Math.max(2, window.devicePixelRatio || 1));
+      const view = page.getViewport({ scale: Math.max(1, sheet.clientWidth / size.width) * sharp });
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.floor(view.width); canvas.height = Math.floor(view.height);
+      canvas.setAttribute("role", "img");
+      canvas.setAttribute("aria-label", "Page " + n + " of " + pdf.numPages);
+      sheet.appendChild(canvas);
+      await page.render({ canvasContext: canvas.getContext("2d"), viewport: view }).promise;
+      // links of the PDF stay clickable
+      (await page.getAnnotations()).forEach(function (x) {
+        if (!x.url || !/^(https?:|mailto:)/i.test(x.url)) return;
+        const r = size.convertToViewportRectangle(x.rect);
+        const a = document.createElement("a");
+        a.href = x.url; a.target = "_blank"; a.rel = "noopener"; a.title = x.url.replace(/^mailto:/, "");
+        a.setAttribute("aria-label", a.title);
+        a.style.left = Math.min(r[0], r[2]) / size.width * 100 + "%";
+        a.style.top = Math.min(r[1], r[3]) / size.height * 100 + "%";
+        a.style.width = Math.abs(r[2] - r[0]) / size.width * 100 + "%";
+        a.style.height = Math.abs(r[3] - r[1]) / size.height * 100 + "%";
+        sheet.appendChild(a);
+      });
+    }
+  }
+  function makeCvSection() {
+    const listRef = fsMod.doc(db, "private", "cv_list");
+    const cvRef = function (id) { return fsMod.doc(db, "private", "cv_" + id); };
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "margin-bottom:22px";
+    const picker = document.createElement("input");
+    picker.type = "file"; picker.accept = "application/pdf,.pdf"; picker.hidden = true;
+    const addAll = button("Choose the 3 PDFs", true);
+    const note = el("p"); note.setAttribute("role", "status"); note.style.cssText = "margin:10px 0;min-height:1.5em";
+    wrap.appendChild(picker); wrap.appendChild(addAll);
+    let saved = {};   // id of CV -> its file name and day
+    let only = null;  // CV that gets the next chosen file, or null for all three
+    const rows = CVS.map(function (cv) {
+      const row = el("div", "cv-row");
+      const name = el("button", "cv-name", cv.name);
+      name.type = "button"; name.setAttribute("aria-expanded", "false");
+      const day = el("span", "cv-day");
+      name.appendChild(day);
+      const panel = el("div"); panel.hidden = true; panel.id = "cv-panel-" + cv.id;
+      name.setAttribute("aria-controls", panel.id);
+      row.appendChild(name); row.appendChild(panel);
+      wrap.appendChild(row);
+      const x = { cv: cv, name: name, day: day, panel: panel, turn: 0 };
+      name.addEventListener("click", function () { if (panel.hidden) open(x); else close(x); });
+      return x;
+    });
+    wrap.appendChild(note);
+
+    function showDays() {
+      rows.forEach(function (x) {
+        const s = saved[x.cv.id];
+        x.day.textContent = s ? new Date(s.day).toLocaleDateString("en-IE", { day: "numeric", month: "short", year: "numeric" }) : "No PDF yet";
+      });
+      addAll.hidden = !CVS.some(function (cv) { return !saved[cv.id]; });
+    }
+    function close(x) {
+      x.turn++; // a PDF that is still loading is not shown any more
+      x.panel.hidden = true; x.panel.textContent = "";
+      x.name.setAttribute("aria-expanded", "false");
+    }
+    async function open(x) {
+      rows.forEach(function (y) { if (!y.panel.hidden) close(y); });
+      const turn = ++x.turn;
+      note.textContent = "";
+      x.panel.hidden = false; x.panel.textContent = "";
+      x.name.setAttribute("aria-expanded", "true");
+      const tools = el("div", "cv-tools");
+      const swap = button(saved[x.cv.id] ? "Replace PDF" : "Add PDF");
+      swap.addEventListener("click", function () { choose(x.cv); });
+      x.panel.appendChild(tools);
+      if (!saved[x.cv.id]) { tools.appendChild(swap); return; }
+      const paper = el("div", "cv-paper", "Loading...");
+      paper.tabIndex = 0; paper.setAttribute("aria-label", x.cv.name + " PDF");
+      x.panel.appendChild(paper);
+      // start at name of this CV, also when the one above it was just closed
+      const top = x.name.getBoundingClientRect().top;
+      if (top < 84 || top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + top - 84, behavior: "instant" });
+      try {
+        const snap = await fsMod.getDoc(cvRef(x.cv.id));
+        if (turn !== x.turn) return;
+        const bytes = toBytes(snap.data().pdf);
+        const down = button("Download");
+        down.addEventListener("click", function () {
+          const link = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+          const a = document.createElement("a");
+          a.href = link; a.download = saved[x.cv.id].file; a.click();
+          setTimeout(function () { URL.revokeObjectURL(link); }, 5000);
+        });
+        tools.appendChild(down); tools.appendChild(swap);
+        paper.textContent = "";
+        await drawPdf(paper, bytes);
+      } catch (e) {
+        if (turn !== x.turn) return;
+        paper.textContent = "Could not show this PDF. Reload the page and try again.";
+        if (!swap.isConnected) tools.appendChild(swap);
+      }
+    }
+    function choose(cv) { only = cv; picker.multiple = !cv; picker.value = ""; picker.click(); }
+    addAll.addEventListener("click", function () { choose(null); });
+    picker.addEventListener("change", async function () {
+      const files = Array.from(picker.files);
+      const done = [], bad = [];
+      note.textContent = "Saving...";
+      for (let i = 0; i < files.length; i++) {
+        const f = files[i];
+        const cv = only || CVS.filter(function (c) { return c.file.test(f.name); })[0];
+        if (!cv) { bad.push(f.name + " does not match a CV in this list"); continue; }
+        if (f.size > CV_LIMIT) { bad.push(f.name + " is too large, limit is 700 KB"); continue; }
+        try {
+          const bytes = new Uint8Array(await f.arrayBuffer());
+          if (String.fromCharCode.apply(null, bytes.subarray(0, 5)) !== "%PDF-") { bad.push(f.name + " is not a PDF"); continue; }
+          await fsMod.setDoc(cvRef(cv.id), { pdf: toText(bytes) });
+          const next = Object.assign({}, saved);
+          next[cv.id] = { file: f.name, day: Date.now() };
+          await fsMod.setDoc(listRef, next);
+          saved = next; done.push(cv);
+        } catch (e) { bad.push(f.name + " could not be saved"); }
+      }
+      showDays();
+      if (done.length) await open(rows.filter(function (x) { return x.cv === done[0]; })[0]);
+      note.textContent = (done.length ? "Saved: " + done.map(function (c) { return c.name; }).join("; ") + ". " : "") + (bad.length ? bad.join(". ") + "." : "");
+    });
+    $("v-sections").appendChild(wrap);
+    fsMod.getDoc(listRef).then(function (snap) { saved = snap.exists() ? snap.data() : {}; showDays(); })
+      .catch(function () { note.textContent = "Could not load CVs."; });
+    return wrap;
+  }
+
   async function load() {
     closeThread();
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
       $("v-sections").textContent = "";
+      // tab with CVs is always there
+      if (!sections.some(function (s) { return s.type === "cv"; })) sections.push({ id: "mycv", title: "My CV", type: "cv", group: "My CV" });
       sections.forEach(function (s) {
         if (!s.group) s.group = defaultGroup(s);
         s.group = NEW_NAMES[s.group] || s.group;
@@ -2854,7 +3036,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
       wraps = {}; dsaRows = {}; planRows = {}; paintPlan = null;
       sections.forEach(function (s) {
-        const w = s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : s.type === "dsa" ? makeDsaSection(s) : makeSection(s, false);
+        const w = s.type === "cv" ? makeCvSection() : s.type === "list" ? makeListSection(s) : s.type === "table" ? makeTableSection(s) : s.type === "checklist" ? makeChecklistSection(s) : s.type === "dsa" ? makeDsaSection(s) : makeSection(s, false);
         register(s, w);
       });
       renderTabs(); applyGroup();

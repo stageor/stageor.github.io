@@ -18,7 +18,7 @@ section: thoughts
     {% assign sorted_thoughts = site.thoughts | sort: 'date' | reverse %}
     {% for post in sorted_thoughts %}
     <a class="entry-card" href="{{ post.url | relative_url }}">
-      <div class="meta">{{ post.date | date: "%b %Y" }}</div>
+      <div class="meta">{{ post.date | date: "%b %Y" }} · {% include read-time.html text=post.content %}</div>
       <h3>{{ post.title }}</h3>
       <p>{{ post.excerpt | strip_html | truncate: 120 }}</p>
       <span class="tag opinion">rant</span>

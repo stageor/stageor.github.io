@@ -251,13 +251,21 @@ noindex: true
 #v-app .cv-name:hover, #v-app .cv-name:focus-visible { background: rgba(54,55,55,0.05); }
 #v-app .cv-day { margin-left: auto; color: var(--ink-soft); font-size: 14px; font-weight: 400; white-space: nowrap; }
 #v-app .cv-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+#v-app .cv-tech { margin: 4px 0 22px 34px; }
+#v-app .cv-tech h3 { margin: 18px 0 6px; font-family: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; }
+#v-app .cv-tech h3:first-child { margin-top: 4px; }
+#v-app .cv-tech :is(ul, li) { font-family: inherit; }
+#v-app .cv-tech ul { margin: 0; padding-left: 20px; list-style: disc; }
+#v-app .cv-tech li { margin: 3px 0; font-size: 16px; line-height: 1.5; }
+#v-app .cv-area { display: block; width: 100%; margin: 0 0 14px; padding: 10px 12px; font: inherit; font-size: 16px; color: inherit; background: #ffffff; border: 1px solid var(--rule); border-radius: 10px; }
+#v-app .cv-area[hidden] { display: none; }
 #v-app .cv-paper { height: min(82vh, 1100px); margin: 0 0 18px; padding: 14px; overflow: auto; overscroll-behavior: contain; background: #ececec; border: 1px solid var(--rule); border-radius: 10px; }
 #v-app .cv-page { position: relative; max-width: 900px; margin: 0 auto 14px; background: #ffffff; box-shadow: 0 1px 6px rgba(0,0,0,0.16); }
 #v-app .cv-page:last-child { margin-bottom: 0; }
 #v-app .cv-page canvas { display: block; width: 100%; height: auto; }
 #v-app .cv-page a { position: absolute; }
 #v-app .cv-page a:hover, #v-app .cv-page a:focus-visible { background: rgba(0,0,0,0.08); }
-@media (max-width: 640px) { #v-app .cv-paper { height: 74vh; padding: 6px; } #v-app .cv-name { font-size: 16px; } }
+@media (max-width: 640px) { #v-app .cv-paper { height: 74vh; padding: 6px; } #v-app .cv-name { font-size: 16px; } #v-app .cv-tech { margin-left: 8px; } }
 #v-app #v-title { margin: 0 0 1.6rem; font-family: var(--font-show); font-weight: 400; font-size: clamp(44px, 11vw, 124px); line-height: 1; letter-spacing: -0.02em; text-align: center; white-space: nowrap; color: #000000; }
 #v-app #v-title span { color: #e10600; }
 #v-main { min-width: 0; }
@@ -2924,7 +2932,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     wrap.appendChild(picker); wrap.appendChild(addAll);
     let saved = {};   // id of CV -> its file name and day
     let only = null;  // CV that gets the next chosen file, or null for all three
-    const rows = CVS.map(function (cv) {
+    const makeRow = function (cv, openIt) {
       const row = el("div", "cv-row");
       const name = el("button", "cv-name", cv.name);
       name.type = "button"; name.setAttribute("aria-expanded", "false");
@@ -2935,9 +2943,11 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       row.appendChild(name); row.appendChild(panel);
       wrap.appendChild(row);
       const x = { cv: cv, name: name, day: day, panel: panel, turn: 0 };
-      name.addEventListener("click", function () { if (panel.hidden) open(x); else close(x); });
+      name.addEventListener("click", function () { if (panel.hidden) openIt(x); else close(x); });
       return x;
-    });
+    };
+    const rows = CVS.map(function (cv) { return makeRow(cv, open); });
+    const tech = makeRow({ id: "tech", name: "Master these technologies" }, openTech);
     wrap.appendChild(note);
 
     function showDays() {
@@ -2952,8 +2962,56 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       x.panel.hidden = true; x.panel.textContent = "";
       x.name.setAttribute("aria-expanded", "false");
     }
+    function closeOthers() { rows.concat([tech]).forEach(function (y) { if (!y.panel.hidden) close(y); }); }
+    // list of technologies: a line with "- " is one item, any other line is a heading
+    function drawTech(box, text) {
+      box.textContent = "";
+      let list = null;
+      text.split("\n").forEach(function (line) {
+        line = line.trim();
+        if (!line) return;
+        const item = line.match(/^[-\u2022*]\s*(.+)$/);
+        if (!item) { box.appendChild(el("h3", "", line)); list = null; return; }
+        if (!list) { list = el("ul"); box.appendChild(list); }
+        list.appendChild(el("li", "", item[1]));
+      });
+      if (!box.firstChild) box.textContent = "Nothing here yet.";
+    }
+    async function openTech(x) {
+      closeOthers();
+      const turn = ++x.turn;
+      note.textContent = "";
+      x.panel.hidden = false; x.panel.textContent = "";
+      x.name.setAttribute("aria-expanded", "true");
+      const view = el("div", "cv-tech", "Loading...");
+      x.panel.appendChild(view);
+      const techRef = cvRef("tech");
+      try {
+        const snap = await fsMod.getDoc(techRef);
+        if (turn !== x.turn) return;
+        let text = snap.exists() ? snap.data().text || "" : "";
+        const tools = el("div", "cv-tools");
+        const edit = button("Edit"), save = button("Save", true), cancel = button("Cancel", true);
+        const area = el("textarea", "cv-area"); area.hidden = true; area.setAttribute("aria-label", x.cv.name);
+        const editing = function (on) { area.hidden = !on; view.hidden = on; edit.hidden = on; save.hidden = !on; cancel.hidden = !on; };
+        edit.addEventListener("click", function () { area.value = text; area.rows = Math.max(10, text.split("\n").length + 1); editing(true); area.focus({ preventScroll: true }); });
+        cancel.addEventListener("click", function () { editing(false); });
+        save.addEventListener("click", async function () {
+          const next = area.value;
+          try { await fsMod.setDoc(techRef, { text: next }); text = next; drawTech(view, text); editing(false); note.textContent = "Saved."; }
+          catch (e) { note.textContent = "Could not save."; }
+        });
+        [edit, save, cancel].forEach(function (b) { tools.appendChild(b); });
+        drawTech(view, text);
+        x.panel.insertBefore(tools, view); x.panel.insertBefore(area, view);
+        const top = x.name.getBoundingClientRect().top;
+        if (top < 84 || top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + top - 84, behavior: "instant" });
+      } catch (e) {
+        if (turn === x.turn) view.textContent = "Could not load this list. Reload the page and try again.";
+      }
+    }
     async function open(x) {
-      rows.forEach(function (y) { if (!y.panel.hidden) close(y); });
+      closeOthers();
       const turn = ++x.turn;
       note.textContent = "";
       x.panel.hidden = false; x.panel.textContent = "";

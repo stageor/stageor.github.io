@@ -255,3 +255,4 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
 @media (max-width: 415px) { .site-header .brand { font-size: 12px; } }
 @media (max-width: 380px) { .site-header .brand { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .home .code-line, .code-cursor { animation: none; } }
+.outline .ol-num { display: none; }

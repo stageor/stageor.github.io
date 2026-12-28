@@ -78,3 +78,17 @@ section: notes
   });
 })();
 </script>
+<script>
+(function () {
+  var outline = document.getElementById('ol-outline');
+  var all = outline.querySelectorAll('details.ol');
+  for (var i = 0; i < all.length; i++) {
+    (function (d) {
+      d.addEventListener('toggle', function () {
+        var nested = d.querySelectorAll('details');
+        for (var j = 0; j < nested.length; j++) nested[j].open = d.open;
+      });
+    })(all[i]);
+  }
+})();
+</script>

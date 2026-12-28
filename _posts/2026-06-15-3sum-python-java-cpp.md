@@ -1,7 +1,7 @@
 ---
-title: "Python vs Java vs C++ on two LeetCode problems: code size, syntax and speed"
+title: "3Sum Benchmarked: Python, Java, C++ Runtime"
 tags: [python, java, cpp, algorithms]
-excerpt: "3Sum compared in Python, Java and C++ for code size and syntax, then Container With Most Water compared for speed and memory, with the algorithm and Big-O identical in each language."
+excerpt: "Identical O(n²) two-pointer algorithm profiled for memory footprint, bytecode overhead, and wall-clock latency across three runtimes."
 ---
 
 I compared Python, Java and C++ using two LeetCode problems, keeping the algorithm the same in every language so the differences come only from the language itself.

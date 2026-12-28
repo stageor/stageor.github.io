@@ -1,7 +1,7 @@
 ---
-title: "The multivariate Gaussian, and why the covariance matrix is the whole story"
+title: "Multivariate Gaussian: Covariance Matrix Decomposition"
 tags: [statistics, ml]
-excerpt: "Extending the normal distribution to many dimensions, and what the mean vector and covariance matrix actually encode."
+excerpt: "Mean vector and covariance matrix parameterizing a joint density function; eigendecomposition reveals the distribution's principal axes."
 ---
 
 The one-dimensional normal distribution is defined by two numbers: a mean and a variance. The multivariate Gaussian is the natural extension of that to many correlated variables at once, and almost everything interesting about it comes from a single object: the covariance matrix.

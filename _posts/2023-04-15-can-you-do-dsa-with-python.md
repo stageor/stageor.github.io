@@ -1,7 +1,7 @@
 ---
-title: "Can you do DSA with Python?"
+title: "Python DSA: Time Complexity Parity Proof"
 tags: [dsa, python, interviews]
-excerpt: "Many students are told Python is the wrong choice for DSA. Looking at competitive programming, interview preparation and what companies actually expect, the answer is yes."
+excerpt: "Asymptotic complexity in Python interview solutions matches C++ and Java; interpreter overhead is a constant-factor cost, not a Big-O difference."
 ---
 
 There is one question that keeps coming up in classrooms, online batches and YouTube comment sections: can you actually do DSA (data structures and algorithms) with Python? Many students have been told, somewhere along the way, that Python is the wrong choice and that serious DSA is only done in C++ or Java. It sounds like a settled fact, but it is really a mix of half truths. To clear it up properly, we need to look at three separate things that often get lumped together: competitive programming, DSA for interviews, and what companies actually expect from you.

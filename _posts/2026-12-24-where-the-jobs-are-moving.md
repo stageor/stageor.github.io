@@ -1,7 +1,7 @@
 ---
-title: "Where the jobs are moving: a data reading of the Future of Jobs Report 2027"
+title: "Future of Jobs 2027: Role-Level Displacement"
 tags: [future-of-work, data, career]
-excerpt: "Employers expect 89 million more jobs by 2032. A role by role look at what that means for developers, business analysts and anyone choosing what to learn next."
+excerpt: "A quantitative, role-by-role decomposition of projected net job creation and displacement across the 2027 to 2032 horizon."
 ---
 
 <link rel="stylesheet" href="{{ '/assets/css/future-of-jobs-2027.css' | relative_url }}?v={{ site.time | date: '%s' }}">

@@ -257,6 +257,32 @@ noindex: true
 #v-app .cv-tech :is(ul, li) { font-family: inherit; }
 #v-app .cv-tech ul { margin: 0; padding-left: 20px; list-style: disc; }
 #v-app .cv-tech li { margin: 3px 0; font-size: 16px; line-height: 1.5; }
+#v-app .yt-tool { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+#v-app .yt-tool b { font-weight: 600; text-decoration: underline; text-decoration-color: rgba(54,55,55,0.35); text-underline-offset: 4px; }
+#v-app .yt-tool:hover b, #v-app .yt-tool:focus-visible b { text-decoration-color: currentColor; }
+#v-app .yt-soft { color: var(--ink-soft); font-size: 14px; }
+#v-app .yt-box { margin: 10px 0 18px; }
+#v-app .yt-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; align-items: start; max-width: 700px; }
+#v-app .yt-card { display: block; padding: 0 0 6px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+#v-app .yt-pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 7px; border: 1px solid var(--rule); border-radius: 10px; background: #ececec center / cover no-repeat; overflow: hidden; }
+#v-app .yt-pic span { position: absolute; right: 6px; bottom: 6px; padding: 1px 7px; border-radius: 6px; background: rgba(0,0,0,0.78); color: #ffffff; font-size: 14px; }
+#v-app .yt-card .yt-name { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+#v-app .yt-card[aria-expanded="true"] .yt-pic { outline: 2px solid var(--ink); outline-offset: 2px; }
+#v-app .yt-card:hover .yt-name { text-decoration: underline; text-underline-offset: 3px; }
+#v-app .yt-play { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+#v-app .yt-screen { aspect-ratio: 16 / 9; background: #000000; border-radius: 10px; overflow: hidden; }
+#v-app .yt-screen iframe { display: block; width: 100%; height: 100%; border: 0; }
+#v-app .yt-screen:fullscreen { width: 100vw; height: 100vh; border-radius: 0; }
+#v-app .yt-under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+#v-app .yt-rows { max-height: 320px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--rule); border-radius: 10px; }
+#v-app .yt-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 2px 8px; width: 100%; padding: 9px 12px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.4; text-align: left; cursor: pointer; }
+#v-app .yt-row:last-child { border-bottom: 0; }
+#v-app .yt-row:hover, #v-app .yt-row:focus-visible { background: rgba(54,55,55,0.05); }
+#v-app .yt-row.on { background: rgba(54,55,55,0.1); font-weight: 600; }
+#v-app .yt-row .yt-soft { font-weight: 400; }
+#v-app .yt-row .yt-days { grid-column: 2 / -1; }
+#v-app .yt-row .yt-days.done { color: #2e7d4f; }
+@media (max-width: 760px) { #v-app .yt-play { grid-template-columns: minmax(0, 1fr); } #v-app .yt-lists { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); } }
 #v-app .cv-area { display: block; width: 100%; margin: 0 0 14px; padding: 10px 12px; font: inherit; font-size: 16px; color: inherit; background: #ffffff; border: 1px solid var(--rule); border-radius: 10px; }
 #v-app .cv-area[hidden] { display: none; }
 #v-app .cv-paper { height: min(82vh, 1100px); margin: 0 0 18px; padding: 14px; overflow: auto; overscroll-behavior: contain; background: #ececec; border: 1px solid var(--rule); border-radius: 10px; }
@@ -1024,6 +1050,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     if (thread && thread.sec.group !== activeGroup) closeThread();
+    if (activeGroup !== "My CV") pauseVideo();
     placeCharts();
     placePermitCharts();
     renderToc();
@@ -2862,6 +2889,224 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return wrap;
   }
 
+  // ---- playlists under a technology: small player, and a count of full watches with dates ----
+  // names of playlists are in "cv_learn"; what was watched is in one document for each playlist
+  let player = null;        // YouTube player that is open now
+  let pauseVideo = function () {};
+  let ytLoad = null;
+  function loadYouTube() {
+    if (!ytLoad) ytLoad = new Promise(function (yes, no) {
+      if (window.YT && window.YT.Player) { yes(window.YT); return; }
+      window.onYouTubeIframeAPIReady = function () { yes(window.YT); };
+      const code = document.createElement("script");
+      code.src = "https://www.youtube.com/iframe_api";
+      code.onerror = function () { ytLoad = null; no(new Error("YouTube")); };
+      document.head.appendChild(code);
+    });
+    return ytLoad;
+  }
+  function dayText(ms) { return new Date(ms).toLocaleDateString("en-IE", { day: "numeric", month: "short", year: "numeric" }); }
+  function secondsOf(len) { return len.split(":").reduce(function (a, x) { return a * 60 + Number(x); }, 0); }
+  function timeText(sec) { const m = Math.round(sec / 60); return m < 60 ? m + " min" : Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : ""); }
+  // parts of a video that really played, in seconds: [[0, 40], [65, 120]]
+  function addPart(parts, from, to) {
+    const all = parts.concat([[from, to]]).sort(function (a, b) { return a[0] - b[0]; });
+    const out = [];
+    all.forEach(function (p) {
+      const last = out[out.length - 1];
+      if (last && p[0] <= last[1] + 1) last[1] = Math.max(last[1], p[1]); else out.push([p[0], p[1]]);
+    });
+    return out;
+  }
+  function playedShare(parts, length) {
+    return length ? parts.reduce(function (a, p) { return a + p[1] - p[0]; }, 0) / length : 0;
+  }
+  function howMany(lists) {
+    const one = lists.filter(function (l) { return l.single; }).length, many = lists.length - one, out = [];
+    if (many) out.push(many === 1 ? "1 playlist" : many + " playlists");
+    if (one) out.push(one === 1 ? "1 video" : one + " videos");
+    return out.join(", ");
+  }
+  function makePlaylists(lists, whenChanged) {
+    const watchRef = function (id) { return fsMod.doc(db, "private", "yt_" + id); };
+    const seen = {}; // playlist id -> video id -> { days: [times of full watches], parts: [], at: second }
+    const of = function (list, v) { const all = seen[list.id]; return all[v.id] || (all[v.id] = { days: [], parts: [], at: 0 }); };
+    const readDoc = async function (id) { const snap = await fsMod.getDoc(watchRef(id)); return snap.exists() ? JSON.parse(snap.data().text || "{}") : {}; };
+    const ready = Promise.all(lists.map(async function (list) { seen[list.id] = await readDoc(list.id); }));
+    // dates saved by another device in the meantime are kept
+    let line = Promise.resolve();
+    function save(list) {
+      line = line.then(async function () {
+        const old = await readDoc(list.id), mine = seen[list.id];
+        Object.keys(old).forEach(function (id) {
+          if (!mine[id]) mine[id] = old[id];
+          else mine[id].days = Array.from(new Set(mine[id].days.concat(old[id].days))).sort(function (a, b) { return a - b; });
+        });
+        await fsMod.setDoc(watchRef(list.id), { text: JSON.stringify(mine) });
+      });
+      return line.catch(function () { line = Promise.resolve(); throw new Error("save"); });
+    }
+    const watched = function (list) { return list.videos.filter(function (v) { return of(list, v).days.length; }).length; };
+    // whole playlist is done once when its least watched video has one date
+    function fullDays(list) {
+      const times = Math.min.apply(null, list.videos.map(function (v) { return of(list, v).days.length; }));
+      const out = [];
+      for (let k = 0; k < times; k++) out.push(Math.max.apply(null, list.videos.map(function (v) { return of(list, v).days[k]; })));
+      return out;
+    }
+    const countText = function (days) { return "Watched " + (days.length === 1 ? "1 time" : days.length + " times") + ": " + days.map(dayText).join(", "); };
+
+    const box = el("div", "yt-box");
+    const cards = el("div", "yt-lists"), stage = el("div");
+    box.appendChild(cards); box.appendChild(stage);
+    let openList = null, closeStage = function () {};
+    const cardOf = {};
+    function paintCards() {
+      lists.forEach(function (list) {
+        const days = fullDays(list), n = watched(list);
+        cardOf[list.id].info.textContent = days.length ? countText(days) : list.single ? "Not watched yet" : n + " of " + list.videos.length + " watched";
+      });
+      whenChanged(lists.reduce(function (a, l) { return a + watched(l); }, 0), lists.reduce(function (a, l) { return a + l.videos.length; }, 0));
+    }
+    lists.forEach(function (list) {
+      const card = el("button", "yt-card"); card.type = "button"; card.setAttribute("aria-expanded", "false");
+      const pic = el("span", "yt-pic");
+      pic.style.backgroundImage = "url(https://i.ytimg.com/vi/" + list.videos[0].id + "/mqdefault.jpg)";
+      pic.appendChild(el("span", "", list.single ? list.videos[0].len : list.videos.length + " videos"));
+      const info = el("span", "yt-soft", " ");
+      card.appendChild(pic); card.appendChild(el("span", "yt-name", list.title));
+      card.appendChild(el("span", "yt-soft", (list.single ? "Single video, " : "Playlist, ") + timeText(list.videos.reduce(function (a, v) { return a + secondsOf(v.len); }, 0))));
+      card.appendChild(document.createElement("br")); card.appendChild(info);
+      cardOf[list.id] = { card: card, info: info };
+      card.addEventListener("click", function () { if (openList === list) closeStage(); else openStage(list); });
+      cards.appendChild(card);
+    });
+
+    async function openStage(list) {
+      closeStage();
+      openList = list;
+      cardOf[list.id].card.setAttribute("aria-expanded", "true");
+      const play = el("div", "yt-play"), left = el("div"), screen = el("div", "yt-screen"), hole = el("div");
+      const under = el("div", "yt-under"), full = button("Full view"), msg = el("span", "yt-soft");
+      const out = el("a", "yt-soft", "Open in YouTube");
+      out.href = "https://www.youtube.com/" + (list.single ? "watch?v=" + encodeURIComponent(list.videos[0].id) : "playlist?list=" + encodeURIComponent(list.id)); out.target = "_blank"; out.rel = "noopener";
+      full.hidden = !screen.requestFullscreen;
+      full.addEventListener("click", function () { screen.requestFullscreen().catch(function () { msg.textContent = "Use full screen button inside the video."; }); });
+      const shut = button("Close"); shut.addEventListener("click", function () { closeStage(); });
+      msg.setAttribute("role", "status");
+      [full, shut, out, msg].forEach(function (x) { under.appendChild(x); });
+      screen.appendChild(hole); left.appendChild(screen); left.appendChild(under);
+      const rowsBox = el("div", "yt-rows");
+      play.appendChild(left); play.appendChild(rowsBox); stage.appendChild(play);
+
+      let now = list.videos.filter(function (v) { return !of(list, v).days.length; })[0] || list.videos[0];
+      let gone = false, pl = null, tick = null, last = null, lastClock = 0, counted = false, unsaved = false, savedAt = Date.now();
+      const rowOf = {};
+      list.videos.forEach(function (v, i) {
+        const row = el("button", "yt-row"); row.type = "button";
+        const days = el("span", "yt-soft yt-days");
+        row.appendChild(el("span", "yt-soft", String(i + 1))); row.appendChild(el("span", "", v.title)); row.appendChild(el("span", "yt-soft", v.len)); row.appendChild(days);
+        row.addEventListener("click", function () { go(v, true); });
+        rowOf[v.id] = { row: row, days: days };
+        rowsBox.appendChild(row);
+      });
+      function paint() {
+        list.videos.forEach(function (v) {
+          const w = of(list, v), x = rowOf[v.id];
+          const share = Math.floor(playedShare(w.parts, secondsOf(v.len)) * 100);
+          x.days.textContent = (w.days.length ? countText(w.days) : "Not watched yet") + (share > 0 ? "; now at " + Math.min(share, 99) + "%" : "");
+          x.days.classList.toggle("done", w.days.length > 0);
+          x.row.classList.toggle("on", v === now);
+          if (v === now) x.row.setAttribute("aria-current", "true"); else x.row.removeAttribute("aria-current");
+        });
+        paintCards();
+      }
+      function store() {
+        if (!unsaved) return;
+        unsaved = false; savedAt = Date.now();
+        save(list).then(function () { if (!gone) { paint(); if (msg.textContent === "Could not save. Check internet.") msg.textContent = ""; } })
+          .catch(function () { unsaved = true; if (!gone) msg.textContent = "Could not save. Check internet."; });
+      }
+      function count() {
+        const w = of(list, now);
+        w.days.push(Date.now()); w.parts = []; w.at = 0;
+        counted = true; unsaved = true;
+        paint(); store();
+      }
+      // adds only time that really played: a jump forward is not counted
+      function look() {
+        if (gone || !pl || !pl.getCurrentTime) return;
+        const t = pl.getCurrentTime() || 0, clock = performance.now(), length = pl.getDuration() || 0;
+        const playing = pl.getPlayerState() === 1;
+        const real = pl.getVideoUrl ? pl.getVideoUrl().indexOf(now.id) !== -1 : true;
+        if (last !== null && real && playing) {
+          const step = t - last, most = (clock - lastClock) / 1000 * (pl.getPlaybackRate() || 1) + 1.5;
+          if (step < -2) counted = false; // went back, so a new watch starts
+          if (step > 0 && step <= most && !counted) {
+            const w = of(list, now);
+            w.parts = addPart(w.parts, Math.round(last * 10) / 10, Math.round(t * 10) / 10); w.at = t; unsaved = true;
+            if (length && playedShare(w.parts, length) >= 0.98) count();
+          }
+          if (Date.now() - savedAt > 20000) store();
+        }
+        last = playing ? t : null; lastClock = clock;
+      }
+      function go(v, start) {
+        look(); store();
+        now = v; last = null; counted = false; msg.textContent = "";
+        paint();
+        rowsBox.scrollTop = Math.max(0, rowOf[v.id].row.offsetTop - rowsBox.offsetTop - 60);
+        if (!pl) return;
+        const w = of(list, v), from = w.at > 5 && w.at < secondsOf(v.len) - 5 ? Math.floor(w.at) : 0;
+        if (start) pl.loadVideoById({ videoId: v.id, startSeconds: from }); else pl.cueVideoById({ videoId: v.id, startSeconds: from });
+      }
+      function changed(e) {
+        if (gone) return;
+        if (e.data === 1 && last === null) { last = pl.getCurrentTime() || 0; lastClock = performance.now(); } // first second counts too
+        if (e.data === 0) { // end of video
+          const w = of(list, now), length = pl.getDuration() || secondsOf(now.len);
+          if (last !== null && !counted && length - last < 3) w.parts = addPart(w.parts, last, length);
+          const share = playedShare(w.parts, length);
+          if (!counted && (share >= 0.98 || length * (1 - share) <= 3)) count(); // all of it, give or take a few seconds
+          else if (!counted) { w.at = 0; unsaved = true; store(); paint(); }
+          const wasFull = counted, next = list.videos[list.videos.indexOf(now) + 1];
+          last = null;
+          if (!wasFull) { msg.textContent = "Not counted: only " + Math.floor(share * 100) + "% of this video was played. Play the skipped parts to finish it."; return; }
+          if (next) go(next, true); else msg.textContent = list.single ? "Counted." : "Counted. That was the last video of this playlist.";
+        } else if (e.data === 2) { look(); store(); paint(); last = null; }
+      }
+      const hide = function () { if (document.visibilityState === "hidden") { look(); store(); } };
+      document.addEventListener("visibilitychange", hide);
+      pauseVideo = function () { if (pl && pl.pauseVideo) pl.pauseVideo(); };
+      closeStage = function () {
+        look(); store();
+        gone = true; clearInterval(tick); document.removeEventListener("visibilitychange", hide);
+        if (pl && pl.destroy) pl.destroy();
+        if (player === pl) player = null;
+        pauseVideo = function () {}; closeStage = function () {};
+        stage.textContent = ""; openList = null;
+        cardOf[list.id].card.setAttribute("aria-expanded", "false");
+      };
+      paint();
+      try {
+        const YT = await loadYouTube();
+        if (gone) return;
+        const w = of(list, now), from = w.at > 5 ? Math.floor(w.at) : 0;
+        pl = player = new YT.Player(hole, {
+          width: "100%", height: "100%", videoId: now.id,
+          playerVars: { rel: 0, playsinline: 1, start: from },
+          events: {
+            onReady: function () { if (gone) return; tick = setInterval(look, 500); if (pl.getVideoUrl && pl.getVideoUrl().indexOf(now.id) === -1) go(now, false); },
+            onStateChange: changed,
+            onError: function () { msg.textContent = "YouTube could not play this video. Use Open in YouTube."; }
+          }
+        });
+      } catch (e) { msg.textContent = "Could not load YouTube. Check internet, or use Open in YouTube."; }
+    }
+    ready.then(paintCards).catch(function () { box.textContent = "Could not load what you watched. Reload the page and try again."; });
+    return { box: box, ready: ready, stop: function () { closeStage(); } };
+  }
+
   // ---- My CV: list of CVs, click on a name opens its PDF right under it ----
   // PDFs are kept in database, behind sign in. They are never in the public files of this site.
   const CVS = [
@@ -2959,12 +3204,16 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     }
     function close(x) {
       x.turn++; // a PDF that is still loading is not shown any more
+      if (x.stop) { x.stop(); x.stop = null; }
       x.panel.hidden = true; x.panel.textContent = "";
       x.name.setAttribute("aria-expanded", "false");
     }
     function closeOthers() { rows.concat([tech]).forEach(function (y) { if (!y.panel.hidden) close(y); }); }
     // list of technologies: a line with "- " is one item, any other line is a heading
-    function drawTech(box, text) {
+    function drawTech(box, text, learn, x) {
+      if (x.stop) { x.stop(); x.stop = null; }
+      const opened = [];
+      x.stop = function () { opened.forEach(function (p) { p.stop(); }); };
       box.textContent = "";
       let list = null;
       text.split("\n").forEach(function (line) {
@@ -2973,7 +3222,23 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
         const item = line.match(/^[-\u2022*]\s*(.+)$/);
         if (!item) { box.appendChild(el("h3", "", line)); list = null; return; }
         if (!list) { list = el("ul"); box.appendChild(list); }
-        list.appendChild(el("li", "", item[1]));
+        const lists = learn[item[1].toLowerCase()];
+        const li = el("li", "", lists ? "" : item[1]);
+        list.appendChild(li);
+        if (!lists) return;
+        // technology with playlists: click opens them under its name
+        const name = el("button", "yt-tool"); name.type = "button"; name.setAttribute("aria-expanded", "false");
+        const info = el("span", "yt-soft", howMany(lists));
+        name.appendChild(el("b", "", item[1])); name.appendChild(info);
+        li.appendChild(name);
+        let made = null;
+        name.addEventListener("click", function () {
+          if (!made) {
+            made = makePlaylists(lists, function (n, all) { info.textContent = n + " of " + all + " videos watched"; });
+            opened.push(made); li.appendChild(made.box);
+          } else { if (!made.box.hidden) made.stop(); made.box.hidden = !made.box.hidden; }
+          name.setAttribute("aria-expanded", String(!made.box.hidden));
+        });
       });
       if (!box.firstChild) box.textContent = "Nothing here yet.";
     }
@@ -2987,22 +3252,23 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       x.panel.appendChild(view);
       const techRef = cvRef("tech");
       try {
-        const snap = await fsMod.getDoc(techRef);
+        const both = await Promise.all([fsMod.getDoc(techRef), fsMod.getDoc(cvRef("learn"))]);
+        const snap = both[0], learn = both[1].exists() ? JSON.parse(both[1].data().text || "{}") : {};
         if (turn !== x.turn) return;
         let text = snap.exists() ? snap.data().text || "" : "";
         const tools = el("div", "cv-tools");
         const edit = button("Edit"), save = button("Save", true), cancel = button("Cancel", true);
         const area = el("textarea", "cv-area"); area.hidden = true; area.setAttribute("aria-label", x.cv.name);
         const editing = function (on) { area.hidden = !on; view.hidden = on; edit.hidden = on; save.hidden = !on; cancel.hidden = !on; };
-        edit.addEventListener("click", function () { area.value = text; area.rows = Math.max(10, text.split("\n").length + 1); editing(true); area.focus({ preventScroll: true }); });
+        edit.addEventListener("click", function () { pauseVideo(); area.value = text; area.rows = Math.max(10, text.split("\n").length + 1); editing(true); area.focus({ preventScroll: true }); });
         cancel.addEventListener("click", function () { editing(false); });
         save.addEventListener("click", async function () {
           const next = area.value;
-          try { await fsMod.setDoc(techRef, { text: next }); text = next; drawTech(view, text); editing(false); note.textContent = "Saved."; }
+          try { await fsMod.setDoc(techRef, { text: next }); text = next; drawTech(view, text, learn, x); editing(false); note.textContent = "Saved."; }
           catch (e) { note.textContent = "Could not save."; }
         });
         [edit, save, cancel].forEach(function (b) { tools.appendChild(b); });
-        drawTech(view, text);
+        drawTech(view, text, learn, x);
         x.panel.insertBefore(tools, view); x.panel.insertBefore(area, view);
         const top = x.name.getBoundingClientRect().top;
         if (top < 84 || top > window.innerHeight * 0.4) window.scrollTo({ top: window.scrollY + top - 84, behavior: "instant" });
@@ -3079,7 +3345,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
 
   async function load() {
-    closeThread();
+    closeThread(); pauseVideo();
     try {
       const snap = await fsMod.getDoc(indexRef);
       sections = snap.exists() && snap.data().list ? snap.data().list : [{ id: "void", title: FIRST_TITLE }];
@@ -3108,7 +3374,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
   authMod.onAuthStateChanged(auth, function (user) {
     if (!user) {
-      closeThread();
+      closeThread(); pauseVideo();
       show("v-status", false); show("v-app", false); show("v-signin", true);
       return;
     }

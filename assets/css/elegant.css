@@ -199,6 +199,14 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
 .kw.has-m { border-bottom-color: #aab2b9; }
 .outline .kw-cite { color: #8a6646; }
 .outline .kw-formula { color: #2f5f66; }
+.outline .kw-algo { color: #6b4a7a; }
+.outline .kw-metric { color: #a0552c; }
+.outline .kw-dataset { color: #3f6b3f; }
+.outline .kw-arch { color: #44497a; }
+.outline .kw-tool { color: #335c7a; }
+.outline .kw-domain { color: #8a4a5a; }
+.outline .kw-process { color: #7a6b2c; }
+.outline .kw-numeric { color: #7a3d3d; }
 .outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(20, 24, 28, 0.14); }
 
 @media (max-width: 900px) {

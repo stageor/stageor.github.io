@@ -42,7 +42,7 @@ p, li, blockquote, .outline { line-height: 1.6; }
 
 /* labels, menus, buttons, tables, outline titles stay sans */
 .site-header nav a, .site-footer p, .btn, .plink, .ts-cloud li, .edu-list li, .edu-name, .book-meta strong,
-.outline summary .ol-text, .outline .ol-num, .eyebrow, .meta, .sub-meta, .tag, .stack, .kw-meta, .kw-count,
+.eyebrow, .meta, .sub-meta, .tag, .stack, .kw-meta, .kw-count,
 .folder-back, table, th, td, button, select, input { font-family: var(--font-sans); }
 .kw.code, .kw-code, pre, code, kbd, .mono { font-family: var(--font-mono); }
 .kw.code { font-size: var(--t-14); }

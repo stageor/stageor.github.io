@@ -207,6 +207,7 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
 .outline .kw-domain { color: #8a4a5a; }
 .outline .kw-process { color: #7a6b2c; }
 .outline .kw-numeric { color: #7a3d3d; }
+.outline summary .ol-text, .outline .ol-num { font-family: var(--font-show); }
 .outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(20, 24, 28, 0.14); }
 
 @media (max-width: 900px) {

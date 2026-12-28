@@ -1,7 +1,7 @@
 ---
-title: "What to know before starting an Azure data engineering project"
+title: "Azure Data Engineering: Baseline Prerequisite Stack"
 tags: [data-engineering, azure]
-excerpt: "The prerequisite stack, programming, cloud basics, and core concepts, that's worth having in place before a project like an end-to-end Spotify Azure pipeline, not something to learn mid-build."
+excerpt: "SQL fundamentals, distributed storage concepts, and orchestration primitives required before a medallion-architecture ADF and Databricks build."
 ---
 
 End-to-end Azure data engineering projects (Azure Data Factory, Databricks, ADLS Gen2, Unity Catalog, Delta Live Tables, and so on) tend to assume a baseline you're expected to already have. Here's what that baseline actually looks like, split from the tools you pick up while building the project itself.

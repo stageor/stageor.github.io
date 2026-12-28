@@ -1,7 +1,7 @@
 ---
-title: "K-fold cross-validation: getting an honest read on model performance"
+title: "K-Fold Cross-Validation: Variance-Reduced Performance Estimation"
 tags: [ml, evaluation]
-excerpt: "Why a single train/test split isn't enough, and how k-fold cross-validation gives a more reliable estimate of how a model generalises."
+excerpt: "Averaging held-out error across k partitions to reduce estimator variance versus a single stochastic train/test split."
 ---
 
 Splitting your data once into a training set and a test set is the obvious way to check whether a model generalises. It's also fragile: depending on which rows happen to land in the test set, the measured accuracy can swing noticeably, especially with a small or unevenly distributed dataset. K-fold cross-validation fixes this by evaluating the model several times on different splits and averaging the result.

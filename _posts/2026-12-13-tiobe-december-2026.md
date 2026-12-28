@@ -1,7 +1,7 @@
 ---
-title: "TIOBE index, December 2026: C# slips below 3% and the top five becomes a top four"
+title: "TIOBE Index Dec 2026: Rank Volatility"
 tags: [programming-languages, industry]
-excerpt: "What stood out in this month's TIOBE index: C# falling out of the leading pack, Rust and PHP back in the top 10, and Dart settling into the top 20."
+excerpt: "Market-share percentages and rank deltas across the index, with C# crossing below a 3% threshold this cycle."
 ---
 
 I read through the December 2026 [TIOBE Index](https://www.tiobe.com/tiobe-index/) and pulled out the points that stood out to me. TIOBE's own headline is that C# is losing ground, but the numbers behind it say a bit more than that.

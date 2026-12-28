@@ -1,7 +1,7 @@
 ---
-title: "Which language to use in coding interviews: why I would pick Python"
+title: "Interview Language Choice: An Expected-Value Argument"
 tags: [interviews, python, algorithms]
-excerpt: "If the rubric scores communication, problem solving, clean code and testing, the best language is the one that leaves the most time and attention for those. Worked through with 3Sum and Container With Most Water."
+excerpt: "Weighting communication, correctness, and testability against syntactic verbosity; Python's low ceremony maximizes rubric-relevant signal per minute."
 ---
 
 If you can choose any language for a coding interview, which should it be? I looked at it using two things: what interviewers typically score, and measurements from solving the same problems in Python, Java and C++.

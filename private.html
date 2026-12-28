@@ -189,6 +189,7 @@ noindex: true
 #v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
 #v-app .ol-words .kw { font-weight: 500; }
 #v-app .ol-words .kw .code { color: inherit; }
+#v-app .cc-time { margin: 0 0 0.8rem; font-family: var(--font-sans); font-size: 15px; color: var(--ink-soft); }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
 #v-app .vc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 #v-app .vc-card { padding: 16px; border: 1px solid rgba(54,55,55,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
@@ -870,6 +871,9 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       return span;
     };
     box.textContent = "";
+    // reading time, 200 words a minute
+    const count = text.replace(/^@curriculum/, "").split(/[;\s]+/).filter(function (w) { return /[\p{L}\p{N}]/u.test(w); }).length;
+    box.appendChild(el("p", "cc-time", Math.max(1, Math.round(count / 200)) + " min read"));
     titles.forEach(function (t, i) {
       const a = fold(String(i + 1), t, "ol-title");
       t.kids.forEach(function (s, j) {
@@ -988,7 +992,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return /^Things to accomplish/i.test(sec.title || "");
   }
   // course curriculum shows only its list: no name, no buttons, no Expand
-  function isCourse(sec) { return sec.group === "Course Curriculum" && /^Course Curriculum/.test(sec.title || ""); }
+  function isCourse(sec) { return /^Course Curriculum/.test(sec.title || ""); }
   // list of QS universities too: only its items, no name, no buttons, no filter
   function isQsList(sec) { return sec.type === "list" && /^QS top 500/i.test(sec.title || ""); }
   function applyGroup() {

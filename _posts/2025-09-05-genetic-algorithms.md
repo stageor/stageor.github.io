@@ -1,7 +1,7 @@
 ---
-title: "Genetic algorithms, explained from first principles"
+title: "Genetic Algorithms: Population-Based Stochastic Optimization"
 tags: [genetic-algorithms, ml]
-excerpt: "How evolution by natural selection becomes a search algorithm: populations, fitness, crossover, and mutation."
+excerpt: "Fitness-proportionate selection, crossover operators, and mutation rates driving convergence across a non-convex, gradient-free search space."
 ---
 
 A genetic algorithm (GA) is a search technique borrowed from biology: instead of computing an answer directly, you evolve one. You start with a population of rough, often random guesses, and repeatedly keep the better ones, combine them, and mutate them, until the population converges on something good. It's a useful tool whenever the search space is large, the fitness landscape is bumpy, and there's no clean gradient to follow.

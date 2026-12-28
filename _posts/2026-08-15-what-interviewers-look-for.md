@@ -1,7 +1,7 @@
 ---
-title: "What interviewers are actually looking for in a coding interview"
+title: "Coding Interviews: Algorithmic Reasoning Over Syntax"
 tags: [interviews, algorithms, career]
-excerpt: "In my Python, Java and C++ comparison the logic and Big-O came out identical across all three. That is the point: interviewers mostly score your thinking, not your language."
+excerpt: "Big-O and control-flow logic held constant across languages; evaluators score the solution-space traversal, not keyword fluency."
 ---
 
 In my [Python vs Java vs C++ comparison](/blog/) I solved the same problems in three languages. The code size, the syntax and the speed all differed, but the logic and the Big-O were identical in every language. That result says something useful about coding interviews: the part that carries over from one language to another is also the part interviewers care about most.

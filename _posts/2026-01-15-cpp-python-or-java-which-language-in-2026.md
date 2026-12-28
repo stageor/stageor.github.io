@@ -1,7 +1,7 @@
 ---
-title: "C++, Python or Java: which language to learn in 2026?"
+title: "C++ vs Python vs Java: Runtime Tradeoffs"
 tags: [programming-languages, career, python]
-excerpt: "A short answer and a long answer on which first language to pick in 2026: start with your goal, remember you are not stuck with one language, and build depth instead of chasing syntax."
+excerpt: "Compile-time typing, memory management models, and interpreter overhead compared across three paradigms before committing to a first stack."
 ---
 
 If you are starting out in tech, one question probably keeps going round in your head: should I learn C++, Python or Java in 2026? And with AI now writing so much code, you may even wonder whether you need to learn a language at all. Whether you want to become a software engineer, an ML engineer or a quantitative analyst, the choice can feel huge. The good news is that it is much smaller than it looks. There is a short answer and a long answer, and once you hear both, the decision becomes simple.

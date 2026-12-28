@@ -197,6 +197,8 @@ section.block.wrap { padding-left: var(--edge); padding-right: var(--edge); }
 .post-body h2, .page-body h2 { font-family: var(--font-show); font-weight: 400; font-size: var(--s-sub); letter-spacing: -0.013em; line-height: 1.2; }
 .post-body h3, .page-body h3 { font-family: var(--font-show); font-weight: 600; font-size: calc(var(--s-read) + 2px); letter-spacing: 0; }
 .kw.has-m { border-bottom-color: #aab2b9; }
+.outline .kw-cite { color: #8a6646; }
+.outline .kw-formula { color: #2f5f66; }
 .outline details.ol[open] > summary .ol-dot { box-shadow: 0 0 0 3px rgba(20, 24, 28, 0.14); }
 
 @media (max-width: 900px) {

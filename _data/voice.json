@@ -1,0 +1,466 @@
+{
+"/blog/2023/04/15/can-you-do-dsa-with-python/": {
+"at": [
+3.95,
+40.76,
+42.74,
+86.18,
+88.98,
+110.36,
+153.81,
+203.49,
+206.36,
+219.94,
+247.28,
+303.96,
+324.33,
+326.77,
+355.37,
+379.86,
+417.8,
+419.24,
+440.94,
+461.68
+],
+"key": "1e507870",
+"long": 494.5,
+"src": "/assets/audio/blog-2023-04-15-can-you-do-dsa-with-python.mp3?v=1e507870",
+"title": "Python DSA: Time Complexity Parity Proof"
+},
+"/thoughts/2019/03/15/just-be-obsessed/": {
+"at": [
+2.48,
+6.84,
+27.93,
+47.52,
+51.04,
+64.4
+],
+"key": "b474e001",
+"long": 82.9,
+"src": "/assets/audio/thoughts-2019-03-15-just-be-obsessed.mp3?v=b474e001",
+"title": "Be gloriously obsessed"
+},
+"/thoughts/2019/08/15/daily-embarrassment/": {
+"at": [
+2.29,
+6.63,
+25.77,
+42.62,
+47.1,
+60.53
+],
+"key": "84eccb7c",
+"long": 83.9,
+"src": "/assets/audio/thoughts-2019-08-15-daily-embarrassment.mp3?v=84eccb7c",
+"title": "Get embarrassed daily"
+},
+"/thoughts/2020/02/15/still-a-slave/": {
+"at": [
+2.04,
+7.32,
+24.05,
+41.48,
+47.52,
+59.86
+],
+"key": "73ddb709",
+"long": 78.2,
+"src": "/assets/audio/thoughts-2020-02-15-still-a-slave.mp3?v=73ddb709",
+"title": "Still a slave"
+},
+"/thoughts/2020/05/15/start-ugly/": {
+"at": [
+1.99,
+4.68,
+21.01,
+48.21,
+51.57,
+63.11
+],
+"key": "395ad073",
+"long": 83.7,
+"src": "/assets/audio/thoughts-2020-05-15-start-ugly.mp3?v=395ad073",
+"title": "Make it ugly"
+},
+"/thoughts/2020/06/15/rig-your-interpretation/": {
+"at": [
+2.43,
+7.17,
+26.46,
+47.1,
+54.24,
+67.22
+],
+"key": "c401523e",
+"long": 87.9,
+"src": "/assets/audio/thoughts-2020-06-15-rig-your-interpretation.mp3?v=c401523e",
+"title": "Rig your interpretation"
+},
+"/thoughts/2020/12/15/bite-your-tongue/": {
+"at": [
+1.98,
+6.43,
+26.64,
+48.67,
+61.76,
+72.06
+],
+"key": "2afa7864",
+"long": 89.6,
+"src": "/assets/audio/thoughts-2020-12-15-bite-your-tongue.mp3?v=2afa7864",
+"title": "Bite your tongue"
+},
+"/thoughts/2021/03/15/prove-it-daily/": {
+"at": [
+2.07,
+7.36,
+25.94,
+41.69,
+53.79,
+64.68
+],
+"key": "8b8dc6ec",
+"long": 82.6,
+"src": "/assets/audio/thoughts-2021-03-15-prove-it-daily.mp3?v=8b8dc6ec",
+"title": "Prove it daily"
+},
+"/thoughts/2021/06/15/dont-die-wondering/": {
+"at": [
+2.22,
+5.47,
+26.81,
+45.55,
+47.73,
+60.8
+],
+"key": "6710dca7",
+"long": 82.3,
+"src": "/assets/audio/thoughts-2021-06-15-dont-die-wondering.mp3?v=6710dca7",
+"title": "Don't die wondering"
+},
+"/thoughts/2021/08/15/trusted-not-liked/": {
+"at": [
+2.2,
+6.79,
+25.37,
+43.56,
+48.7,
+62.8
+],
+"key": "74e5d95a",
+"long": 82.4,
+"src": "/assets/audio/thoughts-2021-08-15-trusted-not-liked.mp3?v=74e5d95a",
+"title": "Trusted not liked"
+},
+"/thoughts/2022/03/15/educate-yourself-obsessively/": {
+"at": [
+2.75,
+6.0,
+23.26,
+45.84,
+51.35,
+62.53
+],
+"key": "9e8f28ef",
+"long": 78.9,
+"src": "/assets/audio/thoughts-2022-03-15-educate-yourself-obsessively.mp3?v=9e8f28ef",
+"title": "Educate yourself obsessively"
+},
+"/thoughts/2022/07/15/act-already-rigged/": {
+"at": [
+2.25,
+6.61,
+24.04,
+40.23,
+46.7,
+58.82
+],
+"key": "3306b354",
+"long": 77.2,
+"src": "/assets/audio/thoughts-2022-07-15-act-already-rigged.mp3?v=3306b354",
+"title": "Act already rigged"
+},
+"/thoughts/2023/06/15/i-practised-talking-to-clients/": {
+"at": [
+2.4,
+5.42,
+22.29,
+47.49,
+50.48,
+71.41,
+93.99
+],
+"key": "8b6d842d",
+"long": 113.8,
+"src": "/assets/audio/thoughts-2023-06-15-i-practised-talking-to-clients.mp3?v=8b6d842d",
+"title": "Practice until bored"
+},
+"/thoughts/2023/11/15/be-shamelessly-cringe/": {
+"at": [
+2.43,
+6.45,
+23.36,
+44.93,
+54.27,
+65.16
+],
+"key": "8d341605",
+"long": 84.2,
+"src": "/assets/audio/thoughts-2023-11-15-be-shamelessly-cringe.mp3?v=8d341605",
+"title": "Be shamelessly cringe"
+},
+"/thoughts/2024/01/15/study-neuroplasticity/": {
+"at": [
+2.15,
+4.96,
+19.55,
+36.19,
+43.52,
+45.71,
+57.64
+],
+"key": "b7dc65f8",
+"long": 75.1,
+"src": "/assets/audio/thoughts-2024-01-15-study-neuroplasticity.mp3?v=b7dc65f8",
+"title": "Rewire your brain"
+},
+"/thoughts/2024/02/15/master-game-theory/": {
+"at": [
+2.13,
+5.24,
+25.18,
+44.82,
+47.17,
+58.91
+],
+"key": "a73a5406",
+"long": 81.8,
+"src": "/assets/audio/thoughts-2024-02-15-master-game-theory.mp3?v=a73a5406",
+"title": "Outthink the room"
+},
+"/thoughts/2024/02/15/worship-the-simple/": {
+"at": [
+2.23,
+6.25,
+24.06,
+40.53,
+46.54,
+58.26
+],
+"key": "86d3b404",
+"long": 76.5,
+"src": "/assets/audio/thoughts-2024-02-15-worship-the-simple.mp3?v=86d3b404",
+"title": "Worship the simple"
+},
+"/thoughts/2024/03/15/make-decisions-reversible/": {
+"at": [
+2.54,
+5.44,
+19.82,
+40.2,
+43.04,
+54.96
+],
+"key": "5705c4d4",
+"long": 79.1,
+"src": "/assets/audio/thoughts-2024-03-15-make-decisions-reversible.mp3?v=5705c4d4",
+"title": "Decisions are reversible"
+},
+"/thoughts/2024/04/15/chase-your-obsession/": {
+"at": [
+2.19,
+4.53,
+21.28,
+44.61,
+47.1,
+60.83
+],
+"key": "a5076dd7",
+"long": 87.3,
+"src": "/assets/audio/thoughts-2024-04-15-chase-your-obsession.mp3?v=a5076dd7",
+"title": "Chase your obsession"
+},
+"/thoughts/2024/05/15/hang-around-high-performers/": {
+"at": [
+2.28,
+5.24,
+23.15,
+44.53,
+47.19,
+60.09
+],
+"key": "d56fffd4",
+"long": 85.7,
+"src": "/assets/audio/thoughts-2024-05-15-hang-around-high-performers.mp3?v=d56fffd4",
+"title": "Steal their standards"
+},
+"/thoughts/2024/06/15/believe-world-working-in-your-favor/": {
+"at": [
+2.19,
+5.29,
+22.46,
+45.63,
+48.46,
+63.8
+],
+"key": "6c0505fe",
+"long": 94.4,
+"src": "/assets/audio/thoughts-2024-06-15-believe-world-working-in-your-favor.mp3?v=6c0505fe",
+"title": "World loves you"
+},
+"/thoughts/2024/07/15/master-solomons-paradox/": {
+"at": [
+2.8,
+5.35,
+30.5,
+50.77,
+53.24,
+66.85
+],
+"key": "539af4e3",
+"long": 84.4,
+"src": "/assets/audio/thoughts-2024-07-15-master-solomons-paradox.mp3?v=539af4e3",
+"title": "Master Solomon's paradox"
+},
+"/thoughts/2024/08/15/ego-is-the-enemy/": {
+"at": [
+2.12,
+5.22,
+21.33,
+40.46,
+42.78,
+53.77
+],
+"key": "754bb210",
+"long": 82.1,
+"src": "/assets/audio/thoughts-2024-08-15-ego-is-the-enemy.mp3?v=754bb210",
+"title": "Kill your ego"
+},
+"/thoughts/2024/09/15/dont-worry-about-publishing-a-book/": {
+"at": [
+1.99,
+5.07,
+23.5,
+42.87,
+46.62,
+60.47
+],
+"key": "b7aa34a1",
+"long": 87.8,
+"src": "/assets/audio/thoughts-2024-09-15-dont-worry-about-publishing-a-book.mp3?v=b7aa34a1",
+"title": "Skip the book"
+},
+"/thoughts/2024/10/15/plan-in-decades-execute-in-days/": {
+"at": [
+2.18,
+4.74,
+21.85,
+41.17,
+44.39,
+58.65
+],
+"key": "265d0404",
+"long": 83.6,
+"src": "/assets/audio/thoughts-2024-10-15-plan-in-decades-execute-in-days.mp3?v=265d0404",
+"title": "Think in decades"
+},
+"/thoughts/2024/11/15/never-believe-someone-is-coming-to-save-you/": {
+"at": [
+2.08,
+5.19,
+24.03,
+46.59,
+49.52,
+61.82
+],
+"key": "31396faf",
+"long": 91.9,
+"src": "/assets/audio/thoughts-2024-11-15-never-believe-someone-is-coming-to-save-you.mp3?v=31396faf",
+"title": "No one's coming"
+},
+"/thoughts/2024/11/20/become-gloriously-boring/": {
+"at": [
+2.52,
+6.68,
+22.18,
+35.42,
+38.64,
+49.82
+],
+"key": "f30f051b",
+"long": 70.3,
+"src": "/assets/audio/thoughts-2024-11-20-become-gloriously-boring.mp3?v=f30f051b",
+"title": "Become gloriously boring"
+},
+"/thoughts/2024/12/15/write-online-daily/": {
+"at": [
+2.27,
+5.09,
+23.65,
+50.5,
+53.84,
+65.2
+],
+"key": "5890e68e",
+"long": 94.8,
+"src": "/assets/audio/thoughts-2024-12-15-write-online-daily.mp3?v=5890e68e",
+"title": "Write online daily"
+},
+"/thoughts/2026/02/15/reverse-your-plan/": {
+"at": [
+2.18,
+7.39,
+25.1,
+46.52,
+52.77,
+63.92
+],
+"key": "6b1416f2",
+"long": 84.0,
+"src": "/assets/audio/thoughts-2026-02-15-reverse-your-plan.mp3?v=6b1416f2",
+"title": "Reverse your plan"
+},
+"/thoughts/2026/10/15/solomons-paradox/": {
+"at": [
+2.09,
+5.39,
+27.0,
+50.73,
+52.87,
+66.26
+],
+"key": "3fe64db6",
+"long": 92.7,
+"src": "/assets/audio/thoughts-2026-10-15-solomons-paradox.mp3?v=3fe64db6",
+"title": "Work as play"
+},
+"/thoughts/2026/12/15/become-a-serious-person/": {
+"at": [
+1.97,
+6.28,
+26.49,
+44.38,
+46.9,
+61.31
+],
+"key": "b730cd4c",
+"long": 79.8,
+"src": "/assets/audio/thoughts-2026-12-15-become-a-serious-person.mp3?v=b730cd4c",
+"title": "Grow up now"
+},
+"/thoughts/2027/01/15/urgency-or-decades/": {
+"at": [
+2.51,
+7.27,
+25.98,
+42.26,
+48.36,
+59.58
+],
+"key": "fe7c427c",
+"long": 79.1,
+"src": "/assets/audio/thoughts-2027-01-15-urgency-or-decades.mp3?v=fe7c427c",
+"title": "Urgency or decades"
+}
+}

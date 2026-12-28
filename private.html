@@ -189,6 +189,8 @@ noindex: true
 #v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
 #v-app .ol-words .kw { font-weight: 500; }
 #v-app .ol-words .kw .code { color: inherit; }
+#v-app .cc-listen { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; margin: 0 0 1.2rem; font-family: var(--font-sans); font-size: 15px; color: var(--ink-soft); }
+#v-app .cc-listen .listen { margin: 0; flex: 1 1 auto; }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
 #v-app .vc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 #v-app .vc-card { padding: 16px; border: 1px solid rgba(54,55,55,0.2); border-top: 3px solid; border-radius: 12px; min-width: 0; overflow-wrap: anywhere; }
@@ -290,6 +292,7 @@ noindex: true
     </div>
   </div>
 </section>
+<script defer src="{{ '/assets/js/listen.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 {% raw %}
 <script type="module">
 // Firebase web settings (these are public identifiers, not secrets).
@@ -893,6 +896,61 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
       box.appendChild(a);
     });
+    listenToCourse(box, text);
+  }
+  // reading time and play button above course curriculum.
+  // recorded voice is a locked file: its name and its key are both made from text of that title, so only this page can open it.
+  // when text of a title changes, voice of browser reads that title
+  let courseVoice = null;
+  async function sha(text) { return new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text))); }
+  function listenToCourse(box, text) {
+    if (courseVoice) courseVoice.stop();
+    courseVoice = null;
+    if (!window.Listen) return;
+    const lines = text.split("\n").slice(1).map(function (l) { return l.trim(); }).filter(Boolean);
+    const chunks = [];
+    lines.forEach(function (l) { if (/^#\s/.test(l)) chunks.push([]); if (chunks.length) chunks[chunks.length - 1].push(l); });
+    const titles = Array.from(box.querySelectorAll(":scope > .ol-title"));
+    if (!titles.length || titles.length !== chunks.length) return;
+    const files = Promise.all(chunks.map(async function (c) {
+      const name = await sha("name|" + c.join("\n"));
+      return Array.from(name.slice(0, 12)).map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+    }));
+    const index = fetch("/assets/audio/p/index.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    const row = el("div", "cc-listen"), host = el("div", "listen");
+    row.appendChild(el("span", "", Math.max(1, Math.round(Listen.words(box.textContent) / 200)) + " min read"));
+    row.appendChild(host);
+    box.insertBefore(row, box.firstChild);
+    let opened = -1;
+    titles.forEach(function (d, i) { d.querySelector("summary").addEventListener("click", function () { opened = d.open ? -1 : i; }); });
+    Promise.all([files, index]).then(function (got) {
+      if (!row.isConnected) return;
+      const tracks = titles.map(function (d, i) {
+        const heads = Array.from(d.querySelectorAll("summary"));
+        const say = [];
+        heads.forEach(function (h) {
+          say.push({ el: h, text: h.querySelector(".ol-text").textContent, rest: 0.6 });
+          const w = h.parentNode.classList.contains("ol-topic") ? h.parentNode.querySelectorAll(".ol-words > .kw") : [];
+          Array.from(w).forEach(function (k, n) { say.push({ el: h, text: k.textContent, rest: n === w.length - 1 ? 0.7 : 0.3 }); });
+        });
+        const track = { lines: say }, info = got[1][got[0][i]];
+        if (info && info[1].length === heads.length) {
+          track.long = info[0]; track.at = info[1]; track.marks = heads;
+          track.url = async function () {
+            const data = new Uint8Array(await (await fetch("/assets/audio/p/" + got[0][i] + ".bin")).arrayBuffer());
+            const key = await crypto.subtle.importKey("raw", await sha("key|" + chunks[i].join("\n")), "AES-GCM", false, ["decrypt"]);
+            const sound = await crypto.subtle.decrypt({ name: "AES-GCM", iv: data.slice(0, 12) }, key, data.slice(12));
+            return URL.createObjectURL(new Blob([sound], { type: "audio/mpeg" }));
+          };
+        }
+        return track;
+      });
+      courseVoice = Listen.mount({
+        host: host, id: "course", title: "Course Curriculum", tracks: tracks,
+        startAt: function () { const i = opened; opened = -1; return i; },
+        enter: function (i) { titles[i].open = true; titles[i].querySelectorAll("details").forEach(function (x) { x.open = true; }); }
+      });
+    });
   }
   function render(box, text, prefix) {
     box.textContent = "";
@@ -988,7 +1046,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     return /^Things to accomplish/i.test(sec.title || "");
   }
   // course curriculum shows only its list: no name, no buttons, no Expand
-  function isCourse(sec) { return sec.group === "Course Curriculum" && /^Course Curriculum/.test(sec.title || ""); }
+  function isCourse(sec) { return /^Course Curriculum/.test(sec.title || ""); }
   // list of QS universities too: only its items, no name, no buttons, no filter
   function isQsList(sec) { return sec.type === "list" && /^QS top 500/i.test(sec.title || ""); }
   function applyGroup() {

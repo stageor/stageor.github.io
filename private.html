@@ -269,6 +269,8 @@ noindex: true
 #v-app .yt-tool:hover b, #v-app .yt-tool:focus-visible b { text-decoration-color: currentColor; }
 #v-app .yt-soft { color: var(--ink-soft); font-size: 14px; }
 #v-app .yt-box { margin: 10px 0 18px; }
+#v-app .yt-box .yt-head { margin: 0 0 12px; font-size: 20px; font-weight: 600; line-height: 1.35; }
+#v-app .yt-box:has(> .yt-head) { margin-bottom: 34px; }
 #v-app .yt-lists { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; align-items: start; max-width: 700px; }
 #v-app .yt-card { display: block; padding: 0 0 6px; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 #v-app .yt-pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-bottom: 7px; border: 1px solid var(--rule); border-radius: 10px; background: #ececec center / cover no-repeat; overflow: hidden; }
@@ -1411,6 +1413,18 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     await load();
   }
 
+  // videos on top of a section, same cards as in My CV. their names are in "vid_" document of this section
+  async function addVideos(sec, wrap, before, note) {
+    try {
+      const snap = await fsMod.getDoc(fsMod.doc(db, "private", "vid_" + sec.id));
+      const lists = snap.exists() ? JSON.parse(snap.data().text || "[]") : [];
+      if (!lists.length) return;
+      const box = makePlaylists(lists, function () {}).box;
+      if (snap.data().name) box.insertBefore(el("h2", "yt-head", snap.data().name), box.firstChild);
+      wrap.insertBefore(box, before);
+    } catch (e) { note.textContent = "Could not load videos."; }
+  }
+
   // one box per section: own title, own text, own Edit and Save
   function makeSection(sec, startEditing) {
     let current = "";
@@ -1501,22 +1515,13 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       }
     });
 
-    // videos above an article, same cards as in My CV. their names are in "vid_" document of this section
-    async function addVideos() {
-      try {
-        const snap = await fsMod.getDoc(fsMod.doc(db, "private", "vid_" + sec.id));
-        const lists = snap.exists() ? JSON.parse(snap.data().text || "[]") : [];
-        if (lists.length) wrap.insertBefore(makePlaylists(lists, function () {}).box, view);
-      } catch (e) { note.textContent = "Could not load videos."; }
-    }
-
     $("v-sections").appendChild(wrap);
     fsMod.getDoc(dataRef(sec.id)).then(async function (snap) {
       if (sec.group === "Strategy") await loadHelp();
       current = snap.exists() ? (snap.data().text || "") : "";
       paint();
       if (startEditing) editing(true);
-      if (articles[sec.id]) addVideos();
+      if (articles[sec.id]) addVideos(sec, wrap, view, note);
     }).catch(function () { note.textContent = "Could not load this section."; });
     return wrap;
   }
@@ -2661,6 +2666,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const map = el("div", "vd-map");
     const listBox = el("div", "outline");
     [bar, counts, note, key, map, listBox].forEach(function (x) { wrap.appendChild(x); });
+    addVideos(sec, wrap, bar, note);
 
     function read(text) {
       topics = [];

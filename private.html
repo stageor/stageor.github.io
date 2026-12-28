@@ -41,6 +41,65 @@ noindex: true
 #v-app .vb th, #v-app .vb td { padding: 7px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; min-width: 90px; }
 #v-app .vb th { color: var(--gold); font-weight: 600; }
 @media (max-width: 760px) { #v-app .vb { padding: 12px 10px; } #v-app .vb-bar { grid-template-columns: 38% 1fr 40px; gap: 8px; } }
+/* article: long text with parts, "@article" on first line. looks like a blog post */
+#v-app .v-article > .v-move { display: none !important; }
+#v-app .v-article > .v-bar { max-width: 47rem; margin: 0 auto 6px !important; }
+#v-app .v-article > .v-bar strong { font-size: var(--s-title) !important; line-height: 1.16; }
+#v-app .va { max-width: 47rem; margin: 0 auto; color: var(--ink); font-size: var(--s-read); line-height: 1.75; overflow-wrap: anywhere; }
+#v-app .va p, #v-app .va li, #v-app .va blockquote { font-size: var(--s-read) !important; line-height: 1.75; }
+#v-app .va p { margin: 0 0 1.15em; }
+#v-app .va .va-meta { margin: 0 0 1.6em; color: var(--ink-soft); font-size: var(--t-14) !important; }
+#v-app .va h2 { margin: 2.6em 0 0.7em; padding-top: 1.1em; border-top: 1px solid var(--rule); font-family: var(--font-show); font-size: var(--s-sub); font-weight: 400; letter-spacing: -0.013em; line-height: 1.28; scroll-margin-top: 90px; }
+#v-app .va h3 { margin: 1.9em 0 0.5em; font-family: var(--font-show); font-size: calc(var(--s-read) + 2px); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+#v-app .va ul, #v-app .va ol { margin: 0 0 1.25em; padding-left: 1.35em; }
+#v-app .va ul { list-style: disc; } #v-app .va ol { list-style: decimal; }
+#v-app .va li { margin: 0.3em 0; padding-left: 0.15em; } #v-app .va li::marker { color: var(--ink-soft); }
+#v-app .va li > ul, #v-app .va li > ol { margin: 0.25em 0 0.4em; }
+#v-app .va b { font-weight: 600; }
+#v-app .va mark { padding: 0.06em 0.16em; border-radius: 3px; background: #fff2ad; color: inherit; font-weight: 500; text-decoration: underline; text-decoration-color: #c79a00; text-decoration-thickness: 2px; text-underline-offset: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#v-app .va .va-box { margin: 1.4em 0 1.6em; padding: 14px 18px; border: 1px solid #ead98f; border-left: 4px solid #d9b11c; border-radius: 10px; background: #fffbe6; }
+#v-app .va .va-box > b { display: block; margin-bottom: 2px; font-size: var(--t-14); color: #7a6200; }
+#v-app .va .va-box p { margin: 0 0 0.35em; } #v-app .va .va-box p:last-child { margin: 0; }
+#v-app .va blockquote { margin: 0.5em 0 1.3em; padding: 12px 18px; border: 0; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--accent-soft); color: var(--ink); font-style: normal; }
+#v-app .va .va-list { margin: 0 0 1.8em; padding: 16px 20px; border: 1px solid var(--rule); border-radius: 14px; }
+#v-app .va .va-list > b { display: block; margin-bottom: 4px; font-size: var(--t-15); }
+#v-app .va .va-list ol { margin: 0; } #v-app .va .va-list li { margin: 0.1em 0; font-size: var(--t-15) !important; line-height: 1.6; }
+#v-app .va .va-list a { color: inherit; text-decoration: none; } #v-app .va .va-list a:hover, #v-app .va .va-list a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+#v-app .va .va-fold { margin: 0 0 10px; border: 1px solid var(--rule); border-radius: 12px; }
+#v-app .va .va-fold > summary { padding: 10px 16px; font-size: var(--t-15); font-weight: 600; line-height: 1.5; cursor: pointer; }
+#v-app .va .va-fold > summary { list-style: none; display: flex; justify-content: space-between; gap: 12px; } #v-app .va .va-fold > summary::-webkit-details-marker { display: none; }
+#v-app .va .va-fold > summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: 6px 4px 0 0; border: solid var(--ink-soft); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform 0.2s; }
+#v-app .va .va-fold[open] > summary::after { transform: translateY(4px) rotate(225deg); }
+#v-app .va .va-no { color: var(--ink-soft); }
+#v-app .va .va-fold[open] > summary { border-bottom: 1px solid var(--rule); }
+#v-app .va .va-fold > div { padding: 10px 16px 6px; } #v-app .va .va-fold li { font-size: var(--t-15) !important; line-height: 1.6; }
+#v-app .va .va-fold + :not(.va-fold) { margin-top: 1.6em; }
+@media (max-width: 600px) { #v-app .va .va-box, #v-app .va blockquote { padding: 12px 14px; } #v-app .va h2 { margin-top: 2em; } }
+/* small contents bar on right side of an article: names on a wide screen, short lines at the edge on a small one */
+#v-app .va-side { position: fixed; z-index: 30; top: 50%; right: 0; transform: translateY(-50%); font-family: var(--font-sans); }
+#v-app .va-dots { display: flex; flex-direction: column; align-items: flex-end; width: 20px; padding: 7px 4px 7px 0; border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; background: #ffffff; box-shadow: 0 2px 10px rgba(20,24,28,0.08); cursor: pointer; }
+#v-app .va-side li, #v-app .va-side a, #v-app .va-side b { font-family: var(--font-sans); }
+#v-app .va-dots { position: relative; } #v-app .va-dots::before { content: ""; position: absolute; inset: -8px 0 -8px -10px; } /* easier to tap */
+#v-app .va-dots i { width: 8px; height: 2px; margin: 5px 0; border-radius: 2px; background: #bcc3c9; transition: width 0.2s, background 0.2s; }
+#v-app .va-dots i.on { width: 14px; background: var(--ink); }
+#v-app .va-names { display: none; position: absolute; top: 50%; right: 26px; width: min(290px, calc(100vw - 56px)); max-height: 74vh; padding: 14px 16px; overflow-y: auto; overscroll-behavior: contain; transform: translateY(-50%); border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; box-shadow: 0 8px 30px rgba(20,24,28,0.16); }
+#v-app .va-side.open .va-names { display: block; }
+#v-app .va-names > b { display: block; margin-bottom: 6px; color: var(--gold); font-size: var(--t-14); font-weight: 600; }
+#v-app .va-names ul { margin: 0; padding: 0; list-style: none; }
+#v-app .va-names a { display: block; padding: 5px 0; color: var(--ink-soft); font-size: var(--t-14); line-height: 1.4; text-decoration: none; }
+#v-app .va-names a:hover, #v-app .va-names a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+#v-app .va-names li.on > a { color: var(--ink); font-weight: 600; }
+#v-app .va-names li > ul { display: none; margin: 0 0 6px 4px; padding-left: 11px; border-left: 1px solid var(--rule); }
+#v-app .va-names li.on > ul { display: block; } #v-app .va-names li > ul a { padding: 3px 0; }
+@media (min-width: 1000px) {
+  #v-app .v-side > .v-bar { margin-left: 0; }
+  #v-app .v-side > .outline:not([hidden]) { display: grid; grid-template-columns: minmax(0, 47rem) 172px; justify-content: space-between; gap: 26px; align-items: start; }
+  #v-app .v-side .va { width: 100%; margin: 0; } #v-app .v-side .va-list { display: none; }
+  #v-app .va-side { position: sticky; z-index: auto; top: 92px; transform: none; }
+  #v-app .va-dots { display: none; }
+  #v-app .va-names { display: block; position: static; width: auto; max-height: calc(100vh - 116px); padding: 0 4px 0 13px; transform: none; border: 0; border-left: 1px solid var(--rule); border-radius: 0; box-shadow: none; }
+}
+@media (min-width: 1240px) { #v-app .v-side > .outline:not([hidden]) { grid-template-columns: minmax(0, 47rem) 210px; gap: 36px; } }
 /* small icon buttons: pencil and bin. bin turns red and asks once more */
 :is(#v-app, #v-thread) .v-ic { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--ink-soft); font: inherit; font-weight: 500; cursor: pointer; }
 :is(#v-app, #v-thread) .v-ic[hidden] { display: none; }
@@ -55,7 +114,7 @@ noindex: true
 #v-app .v-head .v-ic { min-width: 28px; height: 28px; padding: 0 6px; margin-left: 1px; vertical-align: super; }
 #v-app .v-head .v-ic svg { width: 14px; height: 14px; }
 /* list of tasks in Application Status: no name, no bin, no move buttons */
-#v-app .v-bare > .v-move, #v-app .v-bare > .v-bar { display: none !important; }
+#v-app .v-bare > .v-move, #v-app .v-bare > .v-bar, #v-app .v-bare > .v-tools { display: none !important; }
 /* microphone inside the new task box */
 :is(#v-app, #v-thread) .v-say { position: relative; flex: 1 1 200px; min-width: 0; display: flex; }
 :is(#v-app, #v-thread) .v-say input { width: 100%; padding-right: 46px !important; }
@@ -123,14 +182,11 @@ noindex: true
   body.v-threading #v-toc { display: none; }
   body.v-threading #v-app #v-title { font-size: clamp(44px, 7vw, 100px); }
 }
-/* course curriculum: colour says how often it is asked */
+/* course curriculum: colour says how often it is asked. green often, orange sometimes, yellow rarely */
 #v-app { --f-high: #35b04a; --f-mid: #ec7200; --f-low: #d8a200; }
-#v-app .cc-count { margin: 0 0 0.55rem; font-family: var(--font-sans); color: var(--ink-soft); }
-#v-app .cc-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem; margin: 0 0 1.4rem; padding: 0; list-style: none; }
-#v-app .cc-key li { font-size: var(--t-15); font-weight: 500; }
-#v-app .cc-key .f-high, #v-app .kw.f-high, #v-app .ol.f-high > summary > .ol-num, #v-app .ol.f-high > summary > .ol-text { color: var(--f-high); }
-#v-app .cc-key .f-mid, #v-app .kw.f-mid, #v-app .ol.f-mid > summary > .ol-num, #v-app .ol.f-mid > summary > .ol-text { color: var(--f-mid); }
-#v-app .cc-key .f-low, #v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
+#v-app .kw.f-high, #v-app .ol.f-high > summary > .ol-num, #v-app .ol.f-high > summary > .ol-text { color: var(--f-high); }
+#v-app .kw.f-mid, #v-app .ol.f-mid > summary > .ol-num, #v-app .ol.f-mid > summary > .ol-text { color: var(--f-mid); }
+#v-app .kw.f-low, #v-app .ol.f-low > summary > .ol-num, #v-app .ol.f-low > summary > .ol-text { color: var(--f-low); }
 #v-app .ol-words .kw { font-weight: 500; }
 #v-app .ol-words .kw .code { color: inherit; }
 /* table of contents: side panel on wide screens, tap-to-open box on phones; list scrolls on its own */
@@ -599,6 +655,161 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     });
     box.appendChild(grid);
   }
+  // ---- contents bar on right side of an article: made when first line is "@article side" ----
+  const sides = {}; // section id, and function that shows where reader is
+  function goToRow(row) {
+    const far = row.getBoundingClientRect().top - 90; // long way is a direct jump, sliding there takes seconds
+    const calm = Math.abs(far) > 1500 || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: window.scrollY + far, behavior: calm ? "instant" : "smooth" });
+  }
+  function closeSides(e) {
+    document.querySelectorAll(".va-side.open").forEach(function (box) {
+      if (e && box.contains(e.target)) return;
+      box.classList.remove("open");
+      box.querySelector(".va-dots").setAttribute("aria-expanded", "false");
+    });
+  }
+  document.addEventListener("click", closeSides);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSides(); });
+  function makeSide(parts) {
+    const label = "\u0907\u0938 \u0932\u0947\u0916 \u092e\u0947\u0902";
+    const box = el("nav", "va-side"), dots = el("button", "va-dots"), names = el("div", "va-names"), list = el("ul");
+    box.setAttribute("aria-label", label);
+    dots.type = "button";
+    dots.setAttribute("aria-label", label);
+    dots.setAttribute("aria-expanded", "false");
+    dots.addEventListener("click", function () { dots.setAttribute("aria-expanded", String(box.classList.toggle("open"))); keepSeen(); });
+    const line = function (row, text) {
+      const li = el("li"), a = el("a", "", text);
+      a.href = "#";
+      a.addEventListener("click", function (e) { e.preventDefault(); closeSides(); goToRow(row); });
+      li.appendChild(a);
+      return li;
+    };
+    const spots = parts.map(function (part, i) {
+      const li = line(part.row, (i + 1) + ". " + part.name), dot = el("i"), inside = el("ul");
+      const subs = part.subs.map(function (h) { const x = line(h, h.textContent); inside.appendChild(x); return { row: h, li: x }; });
+      if (subs.length) li.appendChild(inside);
+      list.appendChild(li); dots.appendChild(dot);
+      return { row: part.row, li: li, dot: dot, subs: subs };
+    });
+    names.appendChild(el("b", "", label)); names.appendChild(list);
+    box.appendChild(dots); box.appendChild(names);
+    const lastAbove = function (rows) {
+      let at = -1;
+      rows.forEach(function (x, i) { if (x.row.getBoundingClientRect().top <= 130) at = i; });
+      return at;
+    };
+    let seen = "";
+    // moves only list of names, never whole page
+    function keepSeen() {
+      const now = names.querySelectorAll("li.on > a"), a = now[now.length - 1];
+      if (!a || !names.offsetHeight) return;
+      const r = a.getBoundingClientRect(), n = names.getBoundingClientRect();
+      if (r.top < n.top + 20) names.scrollTop -= n.top + 40 - r.top;
+      else if (r.bottom > n.bottom - 20) names.scrollTop += r.bottom - n.bottom + 40;
+    }
+    function mark() {
+      if (!box.offsetParent && getComputedStyle(box).position !== "fixed") return;
+      const at = Math.max(0, lastAbove(spots)), under = lastAbove(spots[at].subs), key = at + "." + under;
+      if (key === seen) return;
+      seen = key;
+      spots.forEach(function (x, i) {
+        x.li.classList.toggle("on", i === at); x.dot.classList.toggle("on", i === at);
+        x.subs.forEach(function (y, j) { y.li.classList.toggle("on", i === at && j === under); });
+      });
+      keepSeen();
+    }
+    return { box: box, mark: mark };
+  }
+  function markSide() { sections.forEach(function (sec) { if (sec.group === activeGroup && sides[sec.id]) sides[sec.id].mark(); }); }
+
+  // ---- article: first line is "@article". "##" part, "###" heading inside a part, empty line ends a paragraph.
+  // "- " list, "1. " numbered list (two spaces for a list inside it), "> " words to say or send, "! " box to remember,
+  // "+++ name" starts a folded box and "+++" ends it. "__words__" important line, "**words**" bold. @flow, @bars, @table work too ----
+  function addRich(span, text) {
+    text.split(/__(.+?)__/g).forEach(function (part, i) {
+      if (!part) return;
+      let to = span;
+      if (i % 2) { to = el("mark"); span.appendChild(to); }
+      part.split(/\*\*(.+?)\*\*/g).forEach(function (bit, j) {
+        if (!bit) return;
+        if (j % 2) { const b = el("b"); addText(b, bit); to.appendChild(b); } else addText(to, bit);
+      });
+    });
+  }
+  function drawArticle(box, text) {
+    box.textContent = "";
+    const page = el("div", "va");
+    const lines = text.split("\n").slice(1);
+    const withSide = /^@article\s+side\b/.test(text);
+    const parts = [];
+    let to = page, para = [], lists = [], tip = null;
+    const endPara = function () { if (para.length) { const p = el("p"); addRich(p, para.join(" ")); to.appendChild(p); para = []; } };
+    const endAll = function () { endPara(); lists = []; tip = null; };
+    for (let i = 0; i < lines.length; i++) {
+      const raw = lines[i], t = raw.trim();
+      if (!t) { endAll(); continue; }
+      const draw = t.match(/^@(flow|bars|table)\b\s*(.*)$/);
+      const item = raw.match(/^(\s*)(-|\d+\.)\s+(.+)$/);
+      if (draw) {
+        endAll();
+        const node = { draw: draw[1], text: draw[2], lines: [] };
+        for (i++; i < lines.length && lines[i].trim() !== "@end"; i++) if (lines[i].trim()) node.lines.push(lines[i].trim());
+        to.appendChild(drawing(node));
+      } else if (/^###\s/.test(t)) {
+        endAll(); const h = el("h3"); addRich(h, t.slice(4)); to.appendChild(h);
+        if (parts.length) parts[parts.length - 1].subs.push(h);
+      } else if (/^##\s/.test(t)) {
+        endAll(); to = page;
+        const name = t.slice(3).trim(), h = el("h2");
+        parts.push({ row: h, name: name, subs: [] });
+        h.appendChild(el("span", "va-no", parts.length + ". ")); h.appendChild(document.createTextNode(name)); page.appendChild(h);
+      } else if (/^\+\+\+/.test(t)) {
+        endAll(); to = page;
+        const name = t.slice(3).trim();
+        if (name) {
+          const d = el("details", "va-fold"), inside = el("div");
+          d.appendChild(el("summary", "", name)); d.appendChild(inside); page.appendChild(d); to = inside;
+        }
+      } else if (/^>\s/.test(t)) {
+        endAll(); const q = el("blockquote"); addRich(q, t.slice(2)); to.appendChild(q);
+      } else if (/^!\s/.test(t)) {
+        endPara(); lists = [];
+        if (!tip) { tip = el("div", "va-box"); tip.appendChild(el("b", "", "\u092f\u093e\u0926 \u0930\u0916\u094b")); to.appendChild(tip); }
+        const p = el("p"); addRich(p, t.slice(2)); tip.appendChild(p);
+      } else if (item) {
+        endPara(); tip = null;
+        const deep = Math.min(Math.floor(item[1].length / 2), lists.length), tag = item[2] === "-" ? "ul" : "ol";
+        lists = lists.slice(0, deep + 1);
+        if (!lists[deep] || lists[deep].tagName.toLowerCase() !== tag) {
+          const list = el(tag), under = deep ? lists[deep - 1].lastChild : to;
+          under.appendChild(list); lists[deep] = list;
+        }
+        const li = el("li"), txt = el("span", "va-t"); addRich(txt, item[3]); li.appendChild(txt); lists[deep].appendChild(li);
+      } else { lists = []; tip = null; para.push(t); }
+    }
+    endAll();
+    const words = page.textContent.split(/\s+/).length;
+    const list = el("nav", "va-list"), names = el("ol");
+    list.appendChild(el("b", "", "\u0907\u0938 \u0932\u0947\u0916 \u092e\u0947\u0902"));
+    parts.forEach(function (part) {
+      const li = el("li"), a = el("a", "", part.name);
+      a.href = "#";
+      a.addEventListener("click", function (e) {
+        e.preventDefault(); goToRow(part.row);
+      });
+      li.appendChild(a); names.appendChild(li);
+    });
+    list.appendChild(names);
+    page.insertBefore(list, page.firstChild);
+    page.insertBefore(el("p", "va-meta", "\u092a\u0922\u093c\u0928\u0947 \u092e\u0947\u0902 \u0932\u0917\u092d\u0917 " + Math.max(1, Math.round(words / 200)) + " \u092e\u093f\u0928\u091f"), list);
+    box.appendChild(page);
+    if (!withSide || !parts.length) return null;
+    const side = makeSide(parts);
+    box.appendChild(side.box);
+    return side;
+  }
   // course curriculum: text starts with "@curriculum". "#" title, "##" subtopic, "###" topic,
   // then one line of keywords with ";" between them. first sign of a keyword: "+" asked often, "-" asked rarely, no sign asked sometimes
   // every heading takes colour that most things inside it have, so it changes by itself after an edit
@@ -634,11 +845,10 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
     });
     const add = function (a, b) { ["+", "", "-"].forEach(function (k) { a[k] += b[k]; }); };
-    let subs = 0, topics = 0, words = 0;
     titles.forEach(function (t) {
       t.kids.forEach(function (s) {
-        s.kids.forEach(function (p) { p.level = mostly(p.words); s.votes[p.level]++; add(s.words, p.words); topics++; words += p.list.length; });
-        s.level = mostly(s.votes, s.words); t.votes[s.level]++; add(t.words, s.words); subs++;
+        s.kids.forEach(function (p) { p.level = mostly(p.words); s.votes[p.level]++; add(s.words, p.words); });
+        s.level = mostly(s.votes, s.words); t.votes[s.level]++; add(t.words, s.words);
       });
       t.level = mostly(t.votes, t.words);
     });
@@ -660,10 +870,6 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       return span;
     };
     box.textContent = "";
-    box.appendChild(el("p", "cc-count", titles.length + " titles, " + subs + " subtopics, " + topics + " topics, " + words.toLocaleString("en-IE") + " keywords"));
-    const key = el("ul", "cc-key");
-    [["f-high", "Green: asked often"], ["f-mid", "Orange: asked sometimes"], ["f-low", "Yellow: asked rarely"]].forEach(function (k) { key.appendChild(el("li", k[0], k[1])); });
-    box.appendChild(key);
     titles.forEach(function (t, i) {
       const a = fold(String(i + 1), t, "ol-title");
       t.kids.forEach(function (s, j) {
@@ -760,7 +966,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
 
 
   // ---- groups: each section lives in one tab; Tidy up sorts everything into them ----
-  const GROUPS = ["Application Status", "Strategy", "DSA", "What you must know?", "Mental Models", "Thesis", "PhD", "Jobs", "Other", "Cleanup"];
+  const GROUPS = ["Application Status", "Strategy", "DSA", "What you must know?", "Mental Models", "Thesis", "PhD", "Jobs", "Old notes", "Other", "Cleanup"];
   const GROUP_RULES = [
     ["Application Status", /^Today|^Things to accomplish/], ["Strategy", /^Strategy/], ["DSA", /^DSA/], ["What you must know?", /^Course Curriculum/], ["Mental Models", /^Mental Models/], ["Thesis", /^Thesis/], ["PhD", /^Funded PhD|^Professors|^QS /],
     ["Jobs", /^Companies in Ireland|^Jobs and|^People and|^Permit and visa|^Permits issued/],
@@ -781,10 +987,14 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     if (sec.group !== "Application Status" || sec.type !== "checklist") return false;
     return /^Things to accomplish/i.test(sec.title || "");
   }
+  // course curriculum shows only its list: no name, no buttons, no Expand
+  function isCourse(sec) { return sec.group === "Course Curriculum" && /^Course Curriculum/.test(sec.title || ""); }
+  // list of QS universities too: only its items, no name, no buttons, no filter
+  function isQsList(sec) { return sec.type === "list" && /^QS top 500/i.test(sec.title || ""); }
   function applyGroup() {
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
-      if (w) w.classList.toggle("v-bare", isBare(sec));
+      if (w) w.classList.toggle("v-bare", isBare(sec) || isCourse(sec) || isQsList(sec));
       if (w) w.style.display = sec.group === activeGroup ? "" : "none";
     });
     if (thread && thread.sec.group !== activeGroup) closeThread();
@@ -795,11 +1005,12 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // Expand button, same as on notes page: opens or closes everything in current tab
   const expandedTabs = {};
+  const articles = {}; // sections that are shown as an article
   function openInside(box) { box.querySelectorAll("details").forEach(function (d) { d.open = true; }); }
   function showExpand() {
-    // a tab that has only checklists or tables has nothing to open
+    // a tab that has only checklists, tables or articles has no Expand button
     $("v-expand-bar").hidden = !sections.some(function (sec) {
-      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table";
+      return sec.group === activeGroup && sec.type !== "checklist" && sec.type !== "table" && !isCourse(sec) && !articles[sec.id];
     });
     $("v-expand").textContent = expandedTabs[activeGroup] ? "Collapse" : "Expand";
     const header = document.querySelector(".site-header");
@@ -860,7 +1071,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     planRows = {};
     sections.forEach(function (sec) {
       if (sec.type || !wraps[sec.id]) return;
-      wraps[sec.id].querySelectorAll(".ol-leaf > .ol-text").forEach(function (txt) {
+      wraps[sec.id].querySelectorAll(".ol-leaf > .ol-text, .va-fold li > .va-t").forEach(function (txt) {
         const key = txt.textContent.trim().toLowerCase();
         if (!dsaRows[key]) return;
         if (!planRows[key]) planRows[key] = { sec: sec, row: txt.parentNode };
@@ -906,6 +1117,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
   }
   // highlights section being read and keeps it visible inside the panel
   function markToc() {
+    markSide();
     let now = "";
     sections.forEach(function (sec) {
       const w = wraps[sec.id];
@@ -1145,6 +1357,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     wrap.style.cssText = "margin-bottom:22px";
 
     const bar = document.createElement("div");
+    bar.className = "v-bar";
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
     title.textContent = sec.title;
@@ -1176,11 +1389,18 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     function paint() {
       hideTip();
       helpOn = sec.group === "Strategy"; // callouts only in this tab
-      if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
+      const isArticle = /^\s*@article\b/.test(current);
+      wrap.classList.toggle("v-article", isArticle);
+      articles[sec.id] = isArticle;
+      sides[sec.id] = isArticle ? drawArticle(view, current.trim()) : null;
+      wrap.classList.toggle("v-side", !!sides[sec.id]);
+      if (isArticle) markSide();
+      else if (/^\s*@curriculum\b/.test(current)) drawCurriculum(view, current.trim());
       else if (/^\s*@wide\s/.test(current)) drawCards(view, current); else render(view, current);
       helpOn = false; helpPart = null;
       if (expandedTabs[sec.group]) openInside(view);
       linkDsa();
+      if (sec.group === activeGroup) showExpand();
     }
     function editing(on) {
       area.hidden = !on; titleInput.hidden = !on; title.hidden = on; view.hidden = on;
@@ -1279,6 +1499,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     const wrap = document.createElement("div");
     wrap.style.cssText = "margin-bottom:22px";
     const bar = document.createElement("div");
+    bar.className = "v-bar";
     bar.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px";
     const title = document.createElement("strong");
     title.textContent = sec.title;
@@ -1295,6 +1516,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
     [makeHead(title, renameBtn), titleInput, renameSave, addBtn, importBtn, delBtn].forEach(function (el) { bar.appendChild(el); });
 
     const tools = document.createElement("div");
+    tools.className = "v-tools";
     tools.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px";
     const filter = document.createElement("input");
     filter.type = "search";

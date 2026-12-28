@@ -1,5 +1,5 @@
 ---
-title: "Never believe someone is coming to save you"
+title: "No one's coming"
 excerpt: "Nobody is as invested in your future as you are. Your future is your responsibility."
 ---
 

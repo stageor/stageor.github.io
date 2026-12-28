@@ -1,5 +1,5 @@
 ---
-title: "Start ugly"
+title: "Make it ugly"
 excerpt: "Your first pot is going to be lopsided. Make it anyway. The hundredth pot needs the first one to exist."
 ---
 

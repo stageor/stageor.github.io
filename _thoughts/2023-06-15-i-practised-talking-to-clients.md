@@ -1,5 +1,5 @@
 ---
-title: "I practised talking to clients until it got boring"
+title: "Practice until bored"
 excerpt: "I knew the system, and the client still left confused. Deliberate practice fixed it, and it was boring."
 ---
 

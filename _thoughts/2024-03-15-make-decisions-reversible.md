@@ -1,5 +1,5 @@
 ---
-title: "Make decisions because 99% are reversible"
+title: "Decisions are reversible"
 excerpt: "Indecision is expensive. Most decisions can be corrected, adjusted, or reversed once you have better information."
 ---
 

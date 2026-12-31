@@ -933,6 +933,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       li.appendChild(a); names.appendChild(li);
     });
     list.appendChild(names);
+    list.hidden = !parts.length; // no parts, no contents box
     page.insertBefore(list, page.firstChild);
     page.insertBefore(el("p", "va-meta", "\u092a\u0922\u093c\u0928\u0947 \u092e\u0947\u0902 \u0932\u0917\u092d\u0917 " + Math.max(1, Math.round(words / 200)) + " \u092e\u093f\u0928\u091f"), list);
     box.appendChild(page);

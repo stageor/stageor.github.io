@@ -82,6 +82,20 @@ noindex: true
 #v-app .va .va-fold > div { padding: 10px 16px 6px; } #v-app .va .va-fold li { font-size: var(--t-15) !important; line-height: 1.6; }
 #v-app .va .va-fold + :not(.va-fold) { margin-top: 1.6em; }
 @media (max-width: 600px) { #v-app .va .va-box, #v-app .va blockquote { padding: 12px 14px; } #v-app .va h2 { margin-top: 2em; } }
+/* diary: month with days to click, only one day is open. "@article calendar" on first line */
+#v-app .va .va-cal { margin: 0 0 18px; padding: 14px 16px 16px; border: 1px solid var(--rule); border-radius: 14px; }
+#v-app .va .va-month { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+#v-app .va .va-month b { font-family: var(--font-show); font-size: calc(var(--s-read) + 2px); }
+#v-app .va .va-month button { min-width: 40px; min-height: 36px; border: 1px solid var(--rule); border-radius: 10px; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
+#v-app .va .va-month button:disabled { visibility: hidden; }
+#v-app .va .va-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+#v-app .va .va-days span { color: var(--ink-soft); font-size: var(--t-14); line-height: 1.8; }
+#v-app .va .va-days button { min-height: 42px; padding: 0; border: 1px solid transparent; border-radius: 10px; background: var(--accent-soft); color: var(--ink); font: inherit; font-size: var(--t-15); cursor: pointer; }
+#v-app .va .va-days button.none { background: transparent; border: 1px dashed var(--rule); color: var(--ink-soft); }
+#v-app .va .va-days button:disabled { background: transparent; border-color: transparent; color: var(--ink-soft); opacity: 0.5; cursor: default; }
+#v-app .va .va-days button:not(:disabled):hover { border-color: var(--ink-soft); }
+#v-app .va .va-days button[aria-pressed="true"] { background: var(--ink); border: 1px solid var(--ink); color: #ffffff; }
+#v-app .va .va-fold[hidden] { display: none; }
 /* small contents bar on right side of an article: names on a wide screen, short lines at the edge on a small one */
 #v-app .va-side { position: fixed; z-index: 30; top: 50%; right: 0; transform: translateY(-50%); font-family: var(--font-sans); }
 #v-app .va-dots { display: flex; flex-direction: column; align-items: flex-end; width: 20px; padding: 7px 4px 7px 0; border: 1px solid var(--rule); border-right: 0; border-radius: 10px 0 0 10px; background: #ffffff; box-shadow: 0 2px 10px rgba(20,24,28,0.08); cursor: pointer; }
@@ -799,6 +813,61 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       });
     });
   }
+  // diary: "+++ 31 December 2026, day: name" boxes become a month. click on a day opens that day only
+  const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function addCalendar(page) {
+    const days = {}, months = [];
+    let first = null;
+    page.querySelectorAll(".va-fold").forEach(function (d) {
+      const m = d.firstChild.textContent.match(/^(\d{1,2}) ([A-Z][a-z]+) (\d{4})/), place = m ? MONTH_NAMES.indexOf(m[2]) : -1;
+      if (place === -1) return;
+      const month = Number(m[3]) * 12 + place;
+      if (months.indexOf(month) === -1) months.push(month);
+      days[month + "-" + Number(m[1])] = d;
+      if (!first) first = d;
+      d.hidden = true;
+    });
+    if (!first) return;
+    months.sort(function (a, b) { return a - b; });
+    const box = el("div", "va-cal"), top = el("div", "va-month"), grid = el("div", "va-days");
+    const back = el("button", "", "\u2039"), name = el("b"), next = el("button", "", "\u203a");
+    back.type = next.type = "button";
+    back.setAttribute("aria-label", "Month before"); next.setAttribute("aria-label", "Next month");
+    top.appendChild(back); top.appendChild(name); top.appendChild(next);
+    box.appendChild(top); box.appendChild(grid);
+    first.parentNode.insertBefore(box, first);
+    let at = months.length - 1, picked = "";
+    function pick(key) {
+      picked = key;
+      Object.keys(days).forEach(function (k) { days[k].hidden = k !== key; days[k].open = k === key; });
+      grid.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.day === key)); });
+    }
+    function draw() {
+      const month = months[at], year = Math.floor(month / 12), place = month % 12;
+      name.textContent = MONTH_NAMES[place] + " " + year;
+      back.disabled = at === 0; next.disabled = at === months.length - 1;
+      grid.textContent = "";
+      ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach(function (d) { grid.appendChild(el("span", "", d)); });
+      const count = new Date(year, place + 1, 0).getDate();
+      let last = "";
+      for (let d = 1; d <= count; d++) {
+        const key = month + "-" + d, b = el("button", "", String(d));
+        b.type = "button"; b.dataset.day = key;
+        if (d === 1) b.style.gridColumnStart = String((new Date(year, place, 1).getDay() + 6) % 7 + 1);
+        if (days[key]) {
+          last = key;
+          b.title = days[key].firstChild.textContent;
+          if (/record \u0928\u0939\u0940\u0902 \u092e\u093f\u0932\u093e$/.test(b.title)) b.className = "none";
+          b.addEventListener("click", function () { pick(key); });
+        } else b.disabled = true;
+        grid.appendChild(b);
+      }
+      pick(days[picked] && picked.indexOf(month + "-") === 0 ? picked : last);
+    }
+    back.addEventListener("click", function () { at--; draw(); });
+    next.addEventListener("click", function () { at++; draw(); });
+    draw();
+  }
   function drawArticle(box, text) {
     box.textContent = "";
     const page = el("div", "va");
@@ -851,6 +920,7 @@ if (!CONFIG.apiKey || !CONFIG.projectId) {
       } else { lists = []; tip = null; para.push(t); }
     }
     endAll();
+    if (/^@article\s+calendar\b/.test(text)) addCalendar(page);
     const words = page.textContent.split(/\s+/).length;
     const list = el("nav", "va-list"), names = el("ol");
     list.appendChild(el("b", "", "\u0907\u0938 \u0932\u0947\u0916 \u092e\u0947\u0902"));
